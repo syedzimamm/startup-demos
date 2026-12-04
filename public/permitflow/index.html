@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two inspection booking decisions for an example retail fit-out. An independent concept inspired by PermitFlow.">
+<title>Inspection Window | Independent PermitFlow concept</title>
+<style>
+:root{--paper:#ede9df;--sheet:#faf7ee;--ink:#172438;--muted:#505b66;--rule:#bfbdb2;--blue:#17324e;--light:#e6eff2;--amber:#ffd09a;--rust:#9a3d13;--display:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--text:"Aptos","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--text)}button,input,select{font:inherit}a{color:inherit;text-underline-offset:.23em}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bf511e;outline-offset:4px}button:disabled{cursor:default;opacity:.58}.frame{max-width:1400px;margin:auto;padding-inline:clamp(18px,5vw,76px)}.skip{position:absolute;left:18px;top:-100px;background:var(--sheet);z-index:2;padding:10px}.skip:focus{top:10px}
+.top{display:flex;min-height:70px;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule)}.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}.brand i{display:grid;place-items:center;width:28px;height:28px;border:1px solid currentColor;font-size:17px;font-style:normal}.top p,.top a{margin:0;font-size:.83rem}.top p{color:var(--muted)}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,290px);gap:22px;align-items:end;padding-block:clamp(30px,6vw,74px) clamp(24px,4vw,48px)}.project{margin:0 0 9px;color:var(--rust);font-size:.83rem;font-weight:700;letter-spacing:.05em}.hero h1{font:500 clamp(43px,6.4vw,94px)/.99 var(--display);letter-spacing:-.065em;margin:0}.hero .intro{margin:0 0 3px;color:var(--muted);max-width:33ch}.planner{background:var(--sheet);border:1px solid #aaa99f}.toolbar{display:grid;grid-template-columns:1.2fr .8fr auto;gap:24px;align-items:end;padding:19px 22px}.control{display:grid;gap:5px;min-width:0}.control label{font-size:.85rem;font-weight:700}.control select,.plain{min-height:42px;border:1px solid #9f9e94;background:transparent;padding:7px 11px}.slider-label{display:flex;align-items:center;justify-content:space-between;gap:6px}.slider-label output{font-size:.81rem;color:var(--rust);font-weight:700;white-space:nowrap}input[type=range]{width:100%;margin:0;min-height:42px;accent-color:var(--rust);cursor:pointer}
+.board{background:var(--blue);padding:clamp(14px,3vw,36px);color:var(--light)}.board-header{display:flex;justify-content:space-between;gap:14px;align-items:start;margin-bottom:22px}.board h2,.register h2,.export h2{font:500 clamp(26px,3.1vw,41px)/1.05 var(--display);letter-spacing:-.035em;margin:0}.board-header p{margin:5px 0 0;font-size:.85rem;color:#c0d4e0}.board-header button{border:1px solid #94a9ba;background:none;color:inherit;padding:6px 9px;white-space:nowrap;min-height:36px;font-size:.78rem}
+.scales,.lane{display:grid;grid-template-columns:143px minmax(0,1fr);gap:16px}.scale{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #8ca2b4;color:#c0d4e0;font-size:.76rem}.scale span{padding:0 0 5px 6px;border-left:1px solid #8ca2b4}.lane{position:relative;border-bottom:1px solid #688197}.lane h3{font-size:.91rem;margin:0;padding-block:16px;font-weight:700}.lane h3 small{display:block;font-weight:400;color:#c0d4e0;line-height:1.3;margin-top:3px}.track{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(3,26px);align-items:center;min-width:0;padding-block:6px;background-image:repeating-linear-gradient(to right,#7a9bb353 0 1px,transparent 1px calc(100% / 15));position:relative}.track::before,.track::after{content:"";pointer-events:none;position:absolute;top:0;bottom:0;border-left:1px solid #8ca2b4}.track::before{left:33.333%}.track::after{left:66.666%}.connector{height:1px;grid-row:2;background:#94adbf;z-index:1}.mark{z-index:2;display:grid;place-items:center;justify-self:center;width:25px;height:25px;padding:0;border:1px solid #d8e7ee;background:var(--blue);color:#f9fcff;font-weight:700;font-size:.72rem;line-height:1;transition:transform 140ms ease}.mark[data-code=I]{background:var(--light);color:var(--blue)}.mark[data-code=H]{border-radius:50%}.mark[data-code=M]{border-style:dashed;color:var(--amber);border-color:var(--amber)}.mark[data-code=I].late,.mark[data-code=H].late{border-color:var(--amber);background:var(--amber);color:#42290d}.mark.hot,.mark:hover,.mark:focus-visible{outline:2px solid var(--amber);outline-offset:2px;transform:translateY(-2px)}.motion-off .mark{transition:none;transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:7px 18px;margin:13px 0 0;font-size:.76rem;color:#c0d4e0}.legend b{color:white;margin-right:3px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;font-size:.85rem}.notes p{margin:0;padding-left:10px;border-left:2px solid #819caf}.notes p:first-child{border-color:var(--amber)}.explainer{padding:14px 22px;border-bottom:1px solid var(--rule);font-size:.88rem}.explainer summary{cursor:pointer;font-weight:700}.explainer p{max-width:88ch;margin:8px 0 4px;color:var(--muted)}
+.register,.export{padding-block:clamp(24px,4vw,46px)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:17px}.section-head label{font-size:.84rem}.section-head select{display:block;background:var(--sheet);border:1px solid #9f9e94;padding:6px 9px;min-height:36px}.entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.entries li{border-bottom:1px solid var(--rule)}.entry{width:100%;min-height:48px;padding:9px 5px;display:grid;grid-template-columns:3.5rem minmax(0,1fr) minmax(7rem,.32fr) 1rem;gap:8px;align-items:center;text-align:left;border:0;background:none}.entry:hover,.entry[aria-expanded=true]{background:var(--sheet)}.entry b{color:var(--rust);font-size:.83rem}.entry time{font-variant-numeric:tabular-nums;font-size:.84rem}.entry-note{margin:0;padding:5px 14px 13px;color:var(--muted);font-size:.91rem}.export{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;border-top:1px solid var(--rule)}.export p{max-width:58ch;margin:8px 0 0;color:var(--muted)}.export label{display:block;font-size:.81rem;font-weight:700}.export select{padding:8px;border:1px solid #9f9e94;min-height:42px;background:var(--sheet)}.download{min-height:42px;background:var(--blue);color:#fff;border:1px solid var(--blue);padding:8px 13px}.receipt{font-size:.82rem;min-height:1.5em}.foot{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-block:17px 26px;color:var(--muted);font-size:.81rem}
+@media(max-width:780px){.toolbar{gap:13px;padding:14px}.scales,.lane{grid-template-columns:106px minmax(0,1fr);gap:9px}.hero{grid-template-columns:1fr}.hero .intro{max-width:58ch}}
+@media(max-width:530px){.top{min-height:65px}.top a{display:none}.top p{max-width:140px;text-align:right;font-size:.74rem}.hero{gap:13px}.toolbar{grid-template-columns:1fr auto}.toolbar .control:first-child{grid-column:1 / -1}.board-header{margin-bottom:13px}.scales,.lane{display:block}.lane h3{padding:7px 0 2px}.lane h3 small{display:inline;margin-left:7px;font-size:.72rem}.track{grid-template-rows:repeat(3,21px);padding-block:4px}.mark{width:19px;height:20px;font-size:.62rem}.notes{grid-template-columns:1fr;gap:8px}.legend{column-gap:9px}.entry{grid-template-columns:2.25rem minmax(0,1fr) 5rem 1rem;font-size:.86rem}.entry time{font-size:.76rem}.export{grid-template-columns:1fr}.export select{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.mark.hot,.mark:hover,.mark:focus-visible{transform:none}}
+</style>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip" href="#planner">Skip to planner</a>
+<div class="frame">
+<header class="top">
+  <div class="brand"><i aria-hidden="true">⊞</i> Inspection Window</div>
+  <p>Independent concept for PermitFlow</p>
+  <a href="#register">Milestone register ↓</a>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="project">Retail fit-out · Example job BX-14</p>
+      <h1 id="title">Can we keep the inspection?</h1>
+    </div>
+    <p class="intro">Move a prerequisite and see whether the booked visit still works. Compare the next inspection slot and the tenant handoff date before you release it.</p>
+  </section>
+  <section class="planner" id="planner" aria-label="Inspection planner">
+    <div class="toolbar">
+      <div class="control"><label for="dependency">Prerequisite to move</label><select id="dependency"></select></div>
+      <div class="control">
+        <div class="slider-label"><label for="slip">Workday delay</label><output id="slip-value" for="slip">2 workdays</output></div>
+        <input id="slip" type="range" min="0" max="5" step="1" value="2">
+      </div>
+      <button type="button" class="plain" id="reset">Reset</button>
+    </div>
+    <div class="board">
+      <div class="board-header">
+        <div><h2>Booking forecast</h2><p>May 10–28, 2027 · Weekdays only</p></div>
+        <button type="button" id="motion" aria-pressed="false">Reduce motion</button>
+      </div>
+      <div class="scales" aria-hidden="true"><span></span><div class="scale"><span>May 10</span><span>May 17</span><span>May 24</span></div></div>
+      <div class="lane"><h3>Keep the booking<small>Use the May 13 slot if ready</small></h3><div class="track" id="keep"></div></div>
+      <div class="lane"><h3>Release and rebook<small>Take a later opening now</small></h3><div class="track" id="release"></div></div>
+      <div class="legend" aria-label="Timeline legend"><span><b>R</b> Ready</span><span><b>M</b> Missed slot</span><span><b>I</b> Inspection</span><span><b>C</b> Closeout</span><span><b>H</b> Handoff</span></div>
+      <div class="notes" aria-live="polite">
+        <p id="consequence"></p>
+        <p id="comparison"></p>
+      </div>
+    </div>
+    <details class="explainer">
+      <summary>How the dates are calculated</summary>
+      <p>Ready date = the latest of the three prerequisites, after applying your delay. The crew must be ready at least one workday before an inspection. The booked slot is May 13. If you release it now, you can use the first eligible opening on May 17, 19, 21, or 25. If you keep it and miss it, assume May 17 is already taken by the time you rebook. Closeout takes two workdays after inspection, then allow one more for handoff. The target is May 20. These are example slot and turnaround assumptions.</p>
+    </details>
+  </section>
+  <section class="register" id="register" aria-labelledby="register-title">
+    <div class="section-head">
+      <h2 id="register-title" tabindex="-1">Milestone register</h2>
+      <label for="filter">Show<select id="filter"><option value="all">All milestones</option><option value="pre">Prerequisites</option><option value="keep">Keep the booking</option><option value="release">Release and rebook</option><option value="missed">Missed slots</option></select></label>
+    </div>
+    <ul class="entries" id="entries"></ul>
+  </section>
+  <section class="export" aria-labelledby="export-title">
+    <div><h2 id="export-title">Take a plan to the site meeting</h2><p>Download the dates and field notes for the booking decision you want to review.</p></div>
+    <div>
+      <label for="export-plan">Plan to export</label>
+      <select id="export-plan"><option value="keep">Keep the booking</option><option value="release">Release and rebook</option></select>
+      <button type="button" class="download" id="download">Download CSV</button>
+      <p class="receipt" id="receipt" role="status"></p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><span>Independent concept by Zain Imam. Uses sample job data and has no affiliation with PermitFlow.</span><a href="https://www.permitflow.com/inspections">PermitFlow’s inspection workflow ↗</a></footer>
+</div>
+<script>
+"use strict";
+const prerequisites = [
+  {id:"EL-3", name:"Panel sign-off", day:1, note:"Electrician marked panel labels for review. Sign-off by field lead still due."},
+  {id:"FS-8", name:"Firestop photos", day:1, note:"Suite 2B photos queued. Last update was Friday."},
+  {id:"AC-2", name:"Site access", day:0, note:"Super has keys for the west entry. Backup contact pending."}
+];
+const days = [10,11,12,13,14,17,18,19,20,21,24,25,26,27,28];
+const booked = 3;
+const target = 8;
+const openings = [5,7,9,11];
+const plans = {keep:"Keep the booking", release:"Release and rebook"};
+const byId = (id) => document.getElementById(id);
+const fmt = (day) => "May " + days[day];
+const iso = (day) => "2027-05-" + days[day];
+const plural = (n) => n + " workday" + (n === 1 ? "" : "s");
+const dependency = byId("dependency");
+const slip = byId("slip");
+const entries = byId("entries");
+const filter = byId("filter");
+let selected = "";
+let schedule;
+
+function forecast(activeId, delay) {
+  const inputs = prerequisites.map((item) => ({...item, day:item.day + (item.id === activeId ? delay : 0), plan:"pre", code:"R"}));
+  const ready = Math.max(...inputs.map((item) => item.day));
+  const readyInputs = inputs.filter((item) => item.day === ready).map((item) => item.name).join(" and ");
+  const missed = ready + 1 > booked;
+  const makePlan = (key, visit) => {
+    const row = (code, name, day, note) => ({id:key + "-" + code, code, name, day, note, plan:key});
+    const milestones = [
+      row("R","Crew ready",ready,"Ready once complete: " + readyInputs + "."),
+      row("I","Inspection",visit,"The crew needs the ready date to precede the visit by at least one workday in this model."),
+      row("C","Closeout packet",visit + 2,"Allow two workdays after inspection to compile visit results and final paperwork."),
+      row("H","Tenant handoff",visit + 3,"Allow one workday after closeout. The handoff target is " + fmt(target) + ".")
+    ];
+    if (key === "keep" && missed) {
+      milestones.splice(1,0,row("M","Missed AHJ slot",booked,"The crew misses the readiness cutoff and loses the booked visit."));
+    }
+    return {visit, handoff:visit + 3, milestones};
+  };
+  return {
+    inputs, ready, missed, readyInputs,
+    keep:makePlan("keep", missed ? openings.slice(1).find((day) => day > ready) : booked),
+    release:makePlan("release", openings.find((day) => day > ready))
+  };
+}
+
+function makeTimeline(key) {
+  const track = byId(key);
+  const markers = schedule[key].milestones;
+  track.replaceChildren();
+  const line = document.createElement("div");
+  line.className = "connector";
+  line.style.gridColumn = (Math.min(...markers.map((item) => item.day)) + 1) + " / " + (schedule[key].handoff + 2);
+  track.append(line);
+  for (const item of markers) {
+    const mark = document.createElement("button");
+    mark.type = "button";
+    mark.className = "mark";
+    if ((item.code === "H" && item.day > target) || (item.code === "I" && key === "keep" && schedule.missed)) {
+      mark.classList.add("late");
+    }
+    mark.dataset.key = item.id;
+    mark.dataset.code = item.code;
+    mark.style.gridColumn = item.day + 1;
+    mark.style.gridRow = {R:1,M:3,I:2,C:1,H:2}[item.code];
+    mark.textContent = item.code;
+    mark.title = item.name + " · " + fmt(item.day);
+    mark.setAttribute("aria-label",plans[key] + ", " + mark.title);
+    mark.addEventListener("click", () => {
+      filter.value = key;
+      selected = item.id;
+      renderRegister();
+      entries.querySelector('[data-key="' + selected + '"]').focus();
+    });
+    track.append(mark);
+  }
+}
+
+function renderRegister(focusId) {
+  const all = [...schedule.inputs,...schedule.keep.milestones,...schedule.release.milestones];
+  const visible = all.filter((row) => filter.value === "all" || row.plan === filter.value || (filter.value === "missed" && row.code === "M"));
+  visible.sort((a,b) => a.day - b.day);
+  entries.replaceChildren();
+  if (!visible.length) {
+    const empty = document.createElement("li");
+    empty.className = "entry-note";
+    empty.textContent = "No missed slots in this scenario.";
+    entries.append(empty);
+  }
+  for (const item of visible) {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    const expanded = selected === item.id;
+    button.type = "button";
+    button.className = "entry";
+    button.dataset.key = item.id;
+    button.setAttribute("aria-expanded",String(expanded));
+    button.setAttribute("aria-controls","note-" + item.id);
+    const code = document.createElement("b");
+    code.textContent = item.plan === "pre" ? item.id : item.code;
+    const name = document.createElement("span");
+    name.textContent = item.name + (item.plan === "pre" ? "" : " · " + (item.plan === "keep" ? "Keep" : "Rebook"));
+    const date = document.createElement("time");
+    date.dateTime = iso(item.day);
+    date.textContent = fmt(item.day);
+    const sign = document.createElement("span");
+    sign.setAttribute("aria-hidden","true");
+    sign.textContent = expanded ? "−" : "+";
+    button.append(code,name,date,sign);
+    const note = document.createElement("p");
+    note.id = "note-" + item.id;
+    note.className = "entry-note";
+    note.hidden = !expanded;
+    note.textContent = item.note;
+    button.addEventListener("click", () => {
+      selected = expanded ? "" : item.id;
+      renderRegister(item.id);
+    });
+    button.addEventListener("pointerenter", () => highlight(item.id));
+    button.addEventListener("pointerleave", () => highlight(document.activeElement === button ? item.id : selected));
+    button.addEventListener("focus", () => highlight(item.id));
+    button.addEventListener("blur", () => highlight(selected));
+    li.append(button,note);
+    entries.append(li);
+  }
+  highlight(selected);
+  if (focusId) entries.querySelector('[data-key="' + focusId + '"]')?.focus();
+}
+
+function highlight(id) {
+  const setsReady = schedule.inputs.some((item) => item.id === id && item.day === schedule.ready);
+  document.querySelectorAll(".mark").forEach((mark) => {
+    mark.classList.toggle("hot",mark.dataset.key === id || (setsReady && mark.dataset.code === "R"));
+  });
+}
+
+function render() {
+  const delay = Number(slip.value);
+  byId("slip-value").textContent = plural(delay);
+  slip.setAttribute("aria-valuetext",plural(delay));
+  schedule = forecast(dependency.value,delay);
+  makeTimeline("keep");
+  makeTimeline("release");
+  byId("consequence").textContent = "The crew is ready on " + fmt(schedule.ready) + " after " + schedule.readyInputs.toLowerCase() + ". " + (schedule.missed ? "The May 13 slot misses the cutoff." : "The crew can keep the May 13 slot.");
+  const gap = schedule.keep.handoff - schedule.release.handoff;
+  const change = gap === 0 ? "Both plans reach handoff on " + fmt(schedule.keep.handoff) + ". Keeping the booking avoids rebooking now."
+    : (gap > 0 ? "Rebooking now gets the tenant in " : "Keeping the booking gets the tenant in ") +
+      plural(Math.abs(gap)) + " earlier, on " + fmt(Math.min(schedule.keep.handoff,schedule.release.handoff)) + ".";
+  const late = Math.min(schedule.keep.handoff,schedule.release.handoff) - target;
+  byId("comparison").textContent = change + (late > 0 ? " Even the earlier plan misses May 20 by " + plural(late) + "." : "");
+  byId("receipt").textContent = "";
+  renderRegister();
+}
+
+function downloadPlan() {
+  const key = byId("export-plan").value;
+  const rows = [["Job","Plan","Milestone","Date","Field note"],...[
+    ...schedule.inputs,...schedule[key].milestones
+  ].sort((a,b) => a.day - b.day).map((item) => ["BX-14",plans[key],item.name,iso(item.day),item.note])];
+  const csv = rows.map((row) => row.map((value) => '"' + value.replaceAll('"','""') + '"').join(",")).join("\r\n") + "\r\n";
+  const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "BX-14-" + key + "-inspection-plan.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  byId("receipt").textContent = "CSV prepared for " + plans[key].toLowerCase() + ".";
+}
+
+for (const item of prerequisites) dependency.add(new Option(item.name,item.id));
+dependency.addEventListener("change",render);
+slip.addEventListener("input",render);
+filter.addEventListener("change",() => { selected = ""; renderRegister(); });
+byId("reset").addEventListener("click",() => {
+  dependency.selectedIndex = 0;
+  slip.value = 2;
+  filter.value = "all";
+  byId("export-plan").value = "keep";
+  selected = "";
+  render();
+});
+byId("export-plan").addEventListener("change",() => { byId("receipt").textContent = ""; });
+byId("download").addEventListener("click",downloadPlan);
+const motion = byId("motion");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  motion.setAttribute("aria-pressed","true");
+  motion.textContent = "Motion reduced";
+  motion.disabled = true;
+}
+motion.addEventListener("click",() => {
+  const paused = document.body.classList.toggle("motion-off");
+  motion.setAttribute("aria-pressed",String(paused));
+  motion.textContent = paused ? "Restore motion" : "Reduce motion";
+});
+render();
+</script>
+</body>
+</html>
