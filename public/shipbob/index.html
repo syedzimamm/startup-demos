@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An interactive 3D carton fit check inspired by ShipBob’s box selection workflow."><link rel="icon" href="data:,"><title>Carton Fit | Independent ShipBob concept</title>
+<style>
+:root{--dark:#191914;--stage:#252419;--line:#575344;--text:#f4eddb;--muted:#c6baa1;--lime:#f7ca57;--ink:#271f17;--sheet:#f0e7d7;--body:"Aptos","Trebuchet MS",sans-serif;--head:"Franklin Gothic Medium","Arial Narrow","Aptos Narrow",sans-serif}*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:var(--dark);color:var(--text);font:16px/1.45 var(--body)}h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.wrap{max-width:1440px;margin:auto;padding-inline:clamp(15px,4.8vw,70px)}.skip{position:absolute;left:16px;top:-70px;background:var(--dark);padding:8px;z-index:5}.skip:focus{top:12px}.nav{display:flex;justify-content:space-between;align-items:center;min-height:55px;gap:12px;border-bottom:1px solid var(--line);font-size:.82rem}.nav b{display:flex;align-items:center;gap:9px;font-size:.95rem}.seal{width:20px;height:20px;border:2px solid var(--lime);position:relative;display:inline-block;transform:rotate(12deg)}.seal::after{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px solid var(--lime)}.nav span:last-child{color:var(--muted)}
+.hero{padding-block:clamp(22px,4vw,49px) 22px;display:flex;align-items:end;justify-content:space-between;gap:20px}.hero h1{font:700 clamp(54px,10vw,140px)/.79 var(--head);letter-spacing:-.084em}.hero p{max-width:30ch;font-size:clamp(.87rem,1.5vw,1.02rem);color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,285px);border:1px solid var(--line)}.model{min-width:0;background:var(--stage);position:relative}.model-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:16px 19px 0;position:absolute;top:0;left:0;right:0;z-index:1;pointer-events:none}.model-head p{margin-top:1px;font-size:.8rem;color:var(--muted)}.model-head strong{font-size:.9rem}.nav-button,.model button{background:#302c20;border:1px solid #74684e;font-size:.8rem;min-height:37px;padding:6px 10px}.model-head button{pointer-events:auto}.display{position:relative}.display canvas{display:block;width:100%;height:clamp(335px,38vw,550px);cursor:grab;touch-action:pan-y;outline-offset:-4px}.display canvas:active{cursor:grabbing}.model-foot{padding:11px 17px 14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;align-items:end;color:var(--muted);font-size:.8rem}.model-foot strong{color:var(--text);display:block}.model-foot label{display:flex;justify-content:space-between;gap:6px;color:var(--text)}.model-foot input{display:block;width:100%;height:28px;margin:0;accent-color:var(--lime)}
+.control{min-width:0;padding:15px 15px 19px;border-left:1px solid var(--line)}.control h2{font:700 1.18rem var(--head);letter-spacing:-.018em;margin-bottom:10px}.stack{display:grid;gap:5px}.stack label,.toggle{font-size:.82rem;font-weight:700}.stack select{padding:8px 6px;border:1px solid #776e5a;background:#2d2b22;min-height:42px;width:100%}fieldset{margin:14px 0 13px;padding:0;border:0}legend{font-size:.82rem;font-weight:700;padding:0 0 5px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.choice{padding:6px 3px;min-height:44px;background:#2c2a21;border:1px solid #776e5a;font-size:.78rem}.choice span{display:block;font-size:.65rem;color:var(--muted);white-space:nowrap}.choice[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}.choice[aria-pressed=true] span{color:var(--ink)}.toggle{display:flex;align-items:center;gap:6px;margin-bottom:13px}.toggle input{accent-color:var(--lime)}.result{border-top:1px solid var(--line);padding-top:10px}.result strong{font-size:1.03rem;color:var(--lime)}.result p{color:var(--muted);font-size:.8rem;margin-top:4px}.items{list-style:none;margin:10px 0 11px;padding:0;border-top:1px solid var(--line)}.items button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;padding:6px 3px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);font-size:.78rem;min-height:36px}.items button:hover,.items button[aria-pressed=true]{background:#342e20}.items small{font-size:.68rem;color:var(--muted)}.dot{width:8px;height:8px;background:var(--item)}.tools{display:flex;justify-content:space-between;gap:7px;align-items:center}.primary{background:var(--lime);color:var(--ink);border:1px solid var(--lime);min-height:38px;padding:5px 9px;font-size:.81rem;font-weight:700}.primary:disabled{opacity:.55;cursor:default}.note{background:var(--sheet);color:var(--ink);padding:22px clamp(14px,3vw,34px);margin-block:19px 0;display:grid;grid-template-columns:1fr 1.2fr;gap:15px}.note h2{font:700 clamp(27px,4vw,46px)/1 var(--head);letter-spacing:-.055em}.note p{max-width:66ch;font-size:.9rem}.note details{margin-top:10px;font-size:.85rem}.note summary{cursor:pointer;font-weight:700}.note details p{margin-top:5px}.note summary:focus-visible{outline-color:#9e4d14}.foot{font-size:.77rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px 13px;color:var(--muted);padding-block:14px 22px}.status:empty{display:none}#item-detail:not(:empty){padding:0 0 10px}.status{font-size:.79rem;color:var(--lime);padding-top:5px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.control{border-left:0;border-top:1px solid var(--line)}.hero{gap:13px}.display canvas{height:clamp(290px,65vw,440px)}.model-head{padding:10px 11px 0}.model-foot{padding:8px 10px;gap:10px}.stack{grid-template-columns:1fr 1.4fr;align-items:center}.items button{min-height:42px}.note{grid-template-columns:1fr}}
+@media(max-width:430px){.hero{align-items:start;flex-direction:column}.hero h1{font-size:clamp(54px,15vw,68px)}.hero p{max-width:44ch}.nav{font-size:.72rem}.nav span:last-child{text-align:right}.model-head p{font-size:.72rem}.model-head button{font-size:.72rem}.model-foot{font-size:.73rem}}
+</style></head>
+<body><a href="#packing" class="skip">Skip to the packing station</a>
+<div class="wrap"><header class="nav"><b><i class="seal" aria-hidden="true"></i> Carton Fit</b><span>Independent concept for ShipBob</span></header>
+<main><section class="hero"><h1>See what fits.</h1><p>Pack an order in 3D. Change the carton and pull the pieces apart to see where they sit before you seal it.</p></section>
+<section id="packing" class="layout" aria-label="3D packing station"><div class="model">
+<div class="model-head"><div><strong>Cutaway view</strong><p id="carton-size"></p></div><button id="home" type="button">Reset view</button></div>
+<div class="display"><canvas id="scene" tabindex="0" role="img" aria-label="3D cutaway of the packed carton. Use arrow keys to rotate. Item placements are also listed next to the viewer.">Carton and item placements are listed in the packing controls.</canvas></div>
+<div class="model-foot"><p><strong>Drag to orbit</strong>Use the arrow keys when the viewer has focus.</p><div><label for="explode">Separate pieces <output id="amount" for="explode">0%</output></label><input type="range" id="explode" min="0" max="100" value="0" step="5"></div></div>
+</div>
+<aside class="control"><h2>Packing station</h2><div class="stack"><label for="order">Sample order</label><select id="order"><option value="refill">Refill shipment · 6 pieces</option><option value="studio">Studio kit · 5 pieces</option></select></div>
+<fieldset><legend>Inside carton dimensions</legend><div id="cartons" class="choices"></div></fieldset>
+<label class="toggle"><input id="padding" type="checkbox"> Add clearance around the fragile item</label>
+<div class="result" aria-live="polite"><strong id="result"></strong><p id="explanation"></p></div><ul id="items" class="items" aria-label="Order items"></ul><p id="item-detail" class="status" aria-live="polite"></p>
+<div class="tools"><button type="button" id="best" class="nav-button">Find first fit</button><button type="button" id="export" class="primary">Export pack list</button></div><p id="status" class="status" role="status"></p>
+</aside></section>
+<section class="note"><h2>Check a smaller carton</h2><div><p>Switch the refill shipment to Slim to see which cases the model leaves out. Turn on clearance to reserve extra space around the glass case.</p><details><summary>How the fit check works</summary><p>The model tries each item from largest to smallest on a half-inch grid. It can rotate items on the floor. Each piece must fit within the carton and rest on the floor or on fully supported surfaces. Clearance reserves a half inch on all six sides of the fragile item. Fill equals the actual product volume packed divided by the inside carton volume. Fit is based on a first-fit layout for sample items. Other layouts may work.</p></details></div></section>
+</main><footer class="foot"><span>Independent concept by Zain Imam. Uses sample dimensions and has no affiliation with ShipBob.</span><a href="https://support.shipbob.com/s/article/Box-Selection-Process">ShipBob’s box selection process ↗</a></footer></div>
+<script>
+"use strict";
+const cartons = [{id:"slim",name:"Slim",size:[12,6,8]},{id:"std",name:"Standard",size:[14,8,10]},{id:"deep",name:"Deep",size:[16,10,11]}];
+const part = (id,name,size,color,fragile=false) => ({id,name,size,color,fragile});
+const orders = {
+  studio:[
+    part("BK-12","Notebook set",[8.5,1.5,5.5],"#f59e59"),
+    part("MK-04","Marker carton",[6,2.5,3],"#87d3bd"),
+    part("IN-17","Ink jar box",[4,4,4],"#ed8476",true),
+    part("TP-09","Tape pack",[3,2.5,2.5],"#dec478"),
+    part("CL-02","Cloth sleeve",[5.5,1,3.5],"#a0b7e8")
+  ],
+  refill:[
+    part("RF-03","Refill case A",[10,4,5],"#f59e59"),
+    part("RF-07","Refill case B",[9,3,4.5],"#87d3bd"),
+    part("BL-10","Glass bottle case",[6,6,6],"#ed8476",true),
+    part("LB-21","Label roll",[3,3,3],"#dec478"),
+    part("PS-08","Paper sleeve",[7.5,1,4],"#a0b7e8"),
+    part("KT-02","Cap kit",[3,2,2],"#d1a8d9")
+  ]
+};
+const volume = (size) => size.reduce((a,b) => a*b,1);
+const get = (id) => document.getElementById(id);
+const canvas = get("scene");
+const cx = canvas.getContext("2d");
+let boxIndex = 1;
+let selected = "";
+let result;
+let yaw = -.67;
+let tilt = .6;
+let drag;
+let pending = false;
+
+function pack(order,box,clearance) {
+  const sorted = [...order].sort((a,b) => volume(b.size)-volume(a.size));
+  const placed = [];
+  const missed = [];
+  const [width,height,depth] = box;
+  for (const item of sorted) {
+    const gap = item.fragile && clearance ? .5 : 0;
+    const [w,h,d] = item.size.map((n) => n+2*gap);
+    const levels = [...new Set([0,...placed.map((p) => p.y+p.h)])].sort((a,b) => a-b);
+    let point;
+    search:
+    for (const y of levels) {
+      if (y+h>height) continue;
+      for (const [pw,pd] of [[w,d],[d,w]]) {
+        for (let z=0;z+pd<=depth;z+=.5) {
+          for (let x=0;x+pw<=width;x+=.5) {
+            const collision = placed.some((p) => x<p.x+p.w && x+pw>p.x && y<p.y+p.h && y+h>p.y && z<p.z+p.d && z+pd>p.z);
+            if (collision) continue;
+            const support = placed.filter((p) => p.y+p.h===y).reduce((area,p) =>
+              area+Math.max(0,Math.min(x+pw,p.x+p.w)-Math.max(x,p.x))*Math.max(0,Math.min(z+pd,p.z+p.d)-Math.max(z,p.z)),0);
+            if (y && support<pw*pd) continue;
+            point={...item,x,y,z,w:pw,h,d:pd,gap};
+            break search;
+          }
+        }
+      }
+    }
+    if (point) placed.push(point);
+    else missed.push(item);
+  }
+  const fill = placed.reduce((total,item) => total+volume(item.size),0)/volume(box);
+  return {placed,missed,fill};
+}
+
+function render() {
+  const order = orders[get("order").value];
+  const box = cartons[boxIndex];
+  result = pack(order,box.size,get("padding").checked);
+  const [width,height,depth] = box.size;
+  get("carton-size").textContent = box.name+" · "+width+" × "+depth+" × "+height+" in";
+  get("result").textContent = result.placed.length+" of "+order.length+" pieces fit";
+  get("explanation").textContent = Math.round(result.fill*100)+"% product fill. "+(result.missed.length
+    ? result.missed.map((item) => item.name).join(", ")+" left out."
+    : "All pieces are inside the "+box.name.toLowerCase()+" carton.");
+  get("items").innerHTML = order.map((item) => {
+    const p = result.placed.find((point) => point.id===item.id);
+    const desc = p ? "At "+p.x+", "+p.z+", "+p.y+" inches from carton origin" : "Outside carton";
+    return '<li><button type="button" data-item="'+item.id+'" title="'+desc+'" aria-pressed="'+(selected===item.id)+'"><i class="dot" style="--item:'+item.color+'"></i><span>'+item.name+'</span><small>'+(p ? (p.y ? "Stacked" : "On floor") : "Left out")+'</small></button></li>';
+  }).join("");
+  get("items").querySelectorAll("button").forEach((button) => button.addEventListener("click",() => {
+    selected=selected===button.dataset.item ? "" : button.dataset.item;
+    render();
+    get("items").querySelector('[data-item="'+button.dataset.item+'"]').focus({preventScroll:true});
+  }));
+  const item = order.find((value)=>value.id===selected);
+  const point = result.placed.find((value)=>value.id===selected);
+  get("item-detail").textContent = item
+    ? item.id+" · "+item.size[0]+" × "+item.size[2]+" × "+item.size[1]+" in. "+(point ? "Placement X "+point.x+", depth "+point.z+", height "+point.y+" in." : "Outside carton.")
+    : "";
+  get("cartons").querySelectorAll("button").forEach((button,i) => button.setAttribute("aria-pressed",String(i===boxIndex)));
+  get("export").disabled=Boolean(result.missed.length);
+  requestDraw();
+}
+
+function requestDraw() {
+  if (pending) return;
+  pending=true;
+  requestAnimationFrame(() => {pending=false;draw();});
+}
+
+function draw() {
+  const bounds=canvas.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const ratio=Math.min(devicePixelRatio,2);
+  canvas.width=Math.round(bounds.width*ratio);
+  canvas.height=Math.round(bounds.height*ratio);
+  cx.setTransform(ratio,0,0,ratio,0,0);
+  const sw=bounds.width, sh=bounds.height;
+  const [w,h,d]=cartons[boxIndex].size;
+  const ex=Number(get("explode").value)/100;
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(tilt),se=Math.sin(tilt);
+  const scale=Math.min(sw/(w+d+5),sh/(h+(w+d)*.36+5));
+  const project=(x,y,z) => {
+    const dx=x-w/2,dz=z-d/2;
+    const side=dx*ca+dz*sa;
+    const back=-dx*sa+dz*ca;
+    return [sw/2+scale*side,sh*.59-scale*(y*ce-back*se),back*ce+y*se];
+  };
+
+  function poly(points,fill,stroke,lineWidth=1) {
+    cx.beginPath();
+    points.forEach(([x,y],i) => i ? cx.lineTo(x,y) : cx.moveTo(x,y));
+    cx.closePath();
+    if(fill){cx.fillStyle=fill;cx.fill();}
+    if(stroke){cx.lineWidth=lineWidth;cx.strokeStyle=stroke;cx.stroke();}
+  }
+  function line(a,b,color,width=1) {
+    cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.strokeStyle=color;cx.lineWidth=width;cx.stroke();
+  }
+  for(let x=-14;x<w+15;x+=2) line(project(x,-.65,-15),project(x,-.65,d+16),"#a4925a24");
+  for(let z=-14;z<d+15;z+=2) line(project(-15,-.65,z),project(w+16,-.65,z),"#a4925a24");
+  poly([project(-.55,-.42,-.1),project(w+.65,-.42,-.1),project(w+.75,-.42,d+.65),project(-.55,-.42,d+.65)],"#15140ebd");
+  const faces=[];
+  function shade(hex,factor) {
+    const n=parseInt(hex.slice(1),16);
+    const rgb=[n>>16,(n>>8)&255,n&255].map((c) => Math.min(255,Math.round(c*factor)));
+    return "rgb("+rgb.join(",")+")";
+  }
+  function cuboid(x,y,z,bw,bh,bd,color,mark="",lit=false) {
+    const corners=[[x,y,z],[x+bw,y,z],[x+bw,y,z+bd],[x,y,z+bd],[x,y+bh,z],[x+bw,y+bh,z],[x+bw,y+bh,z+bd],[x,y+bh,z+bd]].map(p=>project(...p));
+    const defs=[
+      {ids:[4,5,6,7],factor:1.1,show:true,top:true},
+      {ids:[0,1,5,4],factor:.87,show:ca<0},
+      {ids:[1,2,6,5],factor:.72,show:-sa>0},
+      {ids:[2,3,7,6],factor:.82,show:ca>0},
+      {ids:[3,0,4,7],factor:.66,show:sa>0}
+    ];
+    for(const f of defs) {
+      if(!f.show)continue;
+      const pts=f.ids.map((i)=>corners[i]);
+      const depth=pts.reduce((a,p)=>a+p[2],0)/4;
+      faces.push({pts,depth,fill:shade(color,f.factor),stroke:lit?"#fff1ba":"#292519a0",mark:f.top?mark:""});
+    }
+  }
+  cuboid(0,-.38,0,w,.38,d,"#ad793e");
+  const backZ=ca>0 ? 0 : d-.19, backX=sa<0 ? 0 : w-.19;
+  cuboid(0,0,backZ,w,h,.19,"#aa753f");
+  cuboid(backX,0,0,.19,h,d,"#936035");
+  result.placed.forEach((p,i) => {
+    const g=p.gap, lifted=ex*(.7+i*.72);
+    if(lifted) line(project(p.x+p.w/2,p.y,p.z+p.d/2),project(p.x+p.w/2,p.y+lifted,p.z+p.d/2),"#f9dc8e80",1);
+    if(g) {
+      const yf=p.y+lifted;
+      const locked=[[p.x,yf,p.z],[p.x+p.w,yf,p.z],[p.x+p.w,yf,p.z+p.d],[p.x,yf,p.z+p.d]];
+      cx.setLineDash([4,3]);
+      poly(locked.map(pos=>project(...pos)),null,"#fff0b7b0");
+      cx.setLineDash([]);
+    }
+    cuboid(p.x+g,p.y+g+lifted,p.z+g,p.w-2*g,p.h-2*g,p.d-2*g,p.color,p.id,selected===p.id);
+  });
+  faces.sort((a,b)=>a.depth-b.depth);
+  for(const f of faces) {
+    poly(f.pts,f.fill,f.stroke);
+    if(f.mark && sw>300) {
+      const x=f.pts.reduce((a,p)=>a+p[0],0)/4;
+      const y=f.pts.reduce((a,p)=>a+p[1],0)/4;
+      cx.font=(sw<420 ? 9 : 11)+"px Trebuchet MS";
+      cx.fillStyle="#2d241b";
+      cx.textAlign="center";
+      cx.textBaseline="middle";
+      cx.fillText(f.mark,x,y);
+    }
+  }
+  const rim=[[0,h,0],[w,h,0],[w,h,d],[0,h,d]];
+  cx.setLineDash([5,4]);
+  poly(rim.map(p=>project(...p)),null,"#f0ce8fb0");
+  for(const [x,z] of [[0,0],[w,0],[w,d],[0,d]]) line(project(x,0,z),project(x,h,z),"#d6aa6e78");
+  cx.setLineDash([]);
+  const ends = [[0,0,d+1.15],[w,0,d+1.15]];
+  line(project(...ends[0]),project(...ends[1]),"#cfb27b",1);
+  for(const [x,y,z] of ends) line(project(x,y,z-.25),project(x,y,z+.25),"#cfb27b",1);
+  const label=project(w/2,0,d+1.55);
+  cx.textBaseline="top";cx.textAlign="center";cx.fillStyle="#f2d5a1";cx.font="12px Trebuchet MS";cx.fillText(w+" in",label[0],label[1]+3);
+}
+
+const update = () => {get("status").textContent=""; render();};
+get("cartons").innerHTML=cartons.map((b,i)=>'<button type="button" class="choice" data-box="'+i+'">'+b.name+'<span>'+b.size[0]+'×'+b.size[2]+'×'+b.size[1]+'</span></button>').join("");
+get("cartons").querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>{boxIndex=i;update();}));
+get("order").addEventListener("change",()=>{selected="";update();});
+get("padding").addEventListener("change",update);
+get("best").addEventListener("click",()=>{
+  const order=orders[get("order").value];
+  const next=cartons.findIndex((box)=>!pack(order,box.size,get("padding").checked).missed.length);
+  if(next<0){get("status").textContent="The model could not fit this order in any of the three cartons.";return;}
+  boxIndex=next;render();
+  get("status").textContent=cartons[next].name+" is the first carton in the list that fits this order.";
+});
+get("explode").addEventListener("input",(e)=>{get("amount").textContent=e.target.value+"%";requestDraw();});
+get("home").addEventListener("click",()=>{yaw=-.67;tilt=.6;get("explode").value="0";get("amount").textContent="0%";requestDraw();});
+canvas.addEventListener("pointerdown",(e)=>{
+  if(e.button!==0)return;
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",(e)=>{
+  if(drag?.id!==e.pointerId)return;
+  yaw+=(e.clientX-drag.x)*.013;
+  tilt=Math.min(1.22,Math.max(.22,tilt+(e.clientY-drag.y)*.009));
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId};requestDraw();
+});
+canvas.addEventListener("lostpointercapture",()=>{drag=null;});
+canvas.addEventListener("keydown",(e)=>{
+  const moves={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]};
+  const move=moves[e.key];
+  if(!move)return;
+  e.preventDefault();
+  yaw+=move[0];tilt=Math.min(1.22,Math.max(.22,tilt+move[1]));requestDraw();
+});
+get("export").addEventListener("click",()=>{
+  if(result.missed.length)return;
+  const rows=[["Carton","Item","SKU","X in","Depth in","Height in","Packed width in","Packed depth in","Packed height in","Clearance per side in"],...result.placed.map(p=>[cartons[boxIndex].name,p.name,p.id,p.x,p.z,p.y,p.w,p.d,p.h,p.gap])];
+  const csv=rows.map(row=>row.join(",")).join("\r\n")+"\r\n";
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="carton-fit-pack-list.csv";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);get("status").textContent="Pack list exported.";
+});
+new ResizeObserver(requestDraw).observe(canvas);
+render();
+</script></body></html>
