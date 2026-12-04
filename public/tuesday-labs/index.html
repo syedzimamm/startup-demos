@@ -3,41 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e8def3">
+<meta name="theme-color" content="#fdfcf9">
 <title>Where’s the wallet? · A Tuesday Labs concept</title>
 <style>
-:root{color-scheme:light;--bg:#e8def3;--ink:#25213b;--lav:#cbc0df;--paper:#faf6ee;--acid:#f6ed81;--red:#d34b32;--mono:ui-monospace,Consolas,monospace;--sans:'Arial',system-ui,sans-serif}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 var(--sans)}a,button{color:inherit}button{font:inherit}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #4025bb;outline-offset:4px}a{text-underline-offset:4px}.label{font:600 11px/1.5 var(--mono);letter-spacing:.10em;text-transform:uppercase}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(18px,5vw,80px);border-bottom:1px solid #33264d50}.mark{display:flex;align-items:center;gap:9px;letter-spacing:-.04em;text-decoration:none;font-size:20px;font-weight:750}.mark i{width:19px;height:19px;border:1px solid;border-radius:4px;position:relative;transform:rotate(-10deg)}.mark i::after{content:"";position:absolute;inset:6px 4px 7px;border-inline:2px solid}.head-link{font-size:13px}
-.intro{padding:clamp(27px,3.3vw,58px) clamp(18px,5vw,80px) 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,20rem);column-gap:24px;align-items:end}.intro .label{grid-column:1/-1;margin:0 0 9px}.intro h1{font-size:clamp(3.5rem,7.35vw,8.8rem);font-weight:760;letter-spacing:-.10em;line-height:.85;margin:0 0 9px}.intro h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.09em;color:#522f79}.try-view{display:inline-block;margin-top:8px;font-size:.82em;font-weight:700;text-decoration-thickness:1px}.intro .brief{margin:0 0 10px;max-width:33ch;font-size:clamp(14px,1.45vw,19px);line-height:1.36}
-.stage{position:relative;isolation:isolate;height:clamp(420px,44vw,625px);overflow:hidden;background:radial-gradient(ellipse at 52% 44%,#f0e9f5 0%,#dfd3eb 58%,#cdc0df 100%)}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-5px}.stage canvas:active{cursor:grabbing}.stage[data-view]:not([data-view=orbit]) canvas{cursor:default}.hud{position:absolute;top:23px;left:clamp(18px,5vw,80px);pointer-events:none}.hud strong{display:block;margin:4px 0 0;font-size:17px}.stage[data-view]:not([data-view=orbit]) .hud{background:#eee5f5e8;padding:9px 13px;border-left:2px solid var(--ink);top:16px}.stage-mark{position:absolute;bottom:16px;right:clamp(15px,5vw,80px);font:11px/1.45 var(--mono);background:#ede5f3e8;padding:6px 10px;pointer-events:none}.orbit-tools{position:absolute;bottom:18px;left:clamp(18px,5vw,80px);display:flex;align-items:center;gap:5px}.orbit-tools button,.reset{border:1px solid #514665;background:#ebdff3;padding:6px 11px;min-height:38px;cursor:pointer}.orbit-tools button:hover,.reset:hover{background:white}
-.controls{padding:0 clamp(18px,5vw,80px) clamp(26px,4vw,58px);background:var(--bg)}.sightline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #716582;gap:0}.sightline button{min-height:64px;padding:9px clamp(7px,1.7vw,23px);text-align:left;border:0;border-right:1px solid #716582;background:none;cursor:pointer;line-height:1.15}.sightline button:last-child{border-right:0}.sightline button:hover,.places button:hover{background:#f2e9fa}.sightline button[aria-pressed=true]{background:var(--ink);color:#f5edf9}.sightline small{font:10px var(--mono);display:block;margin-bottom:5px}.sightline b{font-size:clamp(14px,2vw,23px)}.context{display:grid;grid-template-columns:1.1fr 1fr;gap:17px 45px;align-items:center;padding:17px 0 0}.context p{margin:0}.places{display:flex;gap:7px;flex-wrap:wrap}.places button{min-height:40px;border:1px solid #716582;background:transparent;padding:7px 10px;cursor:pointer}.places button[aria-pressed=true]{background:var(--acid);border-color:var(--ink)}.places button strong{font-size:13px}.feedback{line-height:1.45}
-.report{background:var(--acid);border-top:1px solid #746337;padding:clamp(36px,7vw,105px) clamp(18px,5vw,80px)}.report-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:25px clamp(25px,7vw,110px);align-items:start}.report h2{font-size:clamp(2.7rem,7vw,7.4rem);line-height:.85;letter-spacing:-.09em;margin:10px 0 20px}.report p{max-width:44ch;margin:0 0 15px}.report table{border-collapse:collapse;width:100%;font-size:14px}.report th,.report td{border-bottom:1px solid #777053;padding:10px 9px 10px 0;text-align:left;vertical-align:top}.report th{font:600 11px var(--mono)}.report td:first-child{width:37%}.report th:first-child{width:37%}.report .best{font-weight:700}.report .best th,.report .best td{background:#fff7b8}.report details{font-size:14px;margin-top:15px;max-width:57ch}.report summary{cursor:pointer}.report details p{margin:7px 0 0}.replay{display:inline-block;margin-top:7px}.export{border:1px solid var(--ink);background:var(--ink);color:#fff8dd;cursor:pointer;padding:8px 14px;min-height:42px}.export:hover{background:#483f61}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ink);color:#f1e7f9;padding:15px clamp(18px,5vw,80px);font-size:12px}
-@media(max-width:690px){.intro{grid-template-columns:1fr;gap:7px}.intro h1{font-size:clamp(3.38rem,11.2vw,5.2rem);letter-spacing:-.091em}.intro .label{margin:0}.intro .brief{max-width:42ch;margin-bottom:6px}.stage{height:clamp(320px,88vw,475px)}.hud{top:12px}.stage-mark{bottom:10px;right:12px;font-size:9px;max-width:50%}.orbit-tools{bottom:10px}.orbit-tools .label{display:none}.sightline button{min-height:54px}.context,.report-grid{grid-template-columns:1fr}.context{gap:10px}.places button{padding:6px 8px}.report-grid{gap:13px}.mark{font-size:18px}}
+:root{color-scheme:light;--paper:#fdfcf9;--stone:#eeeae2;--ink:#23231f;--muted:#5e5c55;--line:#d8d5cc;--accent:#a33524;--gutter:clamp(20px,5.35vw,88px);--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font);font-variant-numeric:tabular-nums}
+a,button{color:inherit}
+a{text-underline-offset:4px}
+button{font:inherit}
+button:focus-visible,a:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header{min-height:61px;padding:9px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}
+.mark,.head-link{display:inline-flex;align-items:center;min-height:40px}
+.mark{gap:10px;font-size:17px;font-weight:700;letter-spacing:-.027em;text-decoration:none}
+.mark::before{content:"";width:12px;height:12px;border:2px solid var(--accent);border-radius:50%}
+.head-link{font-size:14px;text-decoration:none}
+.head-link:hover,.head-link:focus-visible{color:var(--accent);text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,20rem);gap:12px 32px;align-items:end;padding:clamp(23px,3.8vw,63px) var(--gutter) clamp(24px,3.15vw,46px)}
+.intro h1{margin:0;font-size:clamp(3rem,6.05vw,6.75rem);line-height:.99;letter-spacing:-.064em;font-weight:650}
+.intro .brief{margin:0;max-width:36ch;color:var(--muted);font-size:clamp(14px,1.32vw,19px);line-height:1.43}
+.try-view{display:inline-block;margin-top:5px;padding:4px 0;color:var(--accent);font-size:.9em;font-weight:600}
+.stage{position:relative;isolation:isolate;height:clamp(410px,43vw,630px);overflow:hidden;background:#eae5da}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-5px}
+.stage canvas:active{cursor:grabbing}
+.stage:not([data-view=orbit]) canvas{cursor:default}
+.hud{position:absolute;top:22px;left:var(--gutter);pointer-events:none;max-width:calc(100% - 2 * var(--gutter))}
+.hud .label{display:block;color:var(--muted);font-size:12px}
+.hud strong{display:block;margin-top:2px;font-size:14px;font-weight:600}
+.stage:not([data-view=orbit]) .hud{background:var(--paper);padding:9px 13px;border-left:2px solid var(--accent)}
+.stage-mark{position:absolute;bottom:18px;right:var(--gutter);color:#3d3a32;font-size:12px;pointer-events:none}
+.stage-mark::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--accent);border-radius:50%}
+.orbit-tools{position:absolute;bottom:13px;left:var(--gutter);display:flex;gap:5px}
+.orbit-tools button{border:1px solid #c8c1b3;background:var(--paper);min-width:42px;min-height:40px;padding:4px;cursor:pointer}
+.orbit-tools button:hover{border-color:var(--ink)}
+.controls{padding:0 var(--gutter) clamp(23px,3.4vw,46px)}
+.sightline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.sightline button{min-height:61px;padding:12px 12px 11px;text-align:left;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer}
+.sightline button:hover,.places button:hover{background:#f4f0e8}
+.sightline button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent)}
+.sightline small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.sightline b{display:block;font-size:15px;font-weight:650}
+.context{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.73fr);align-items:center;gap:12px 25px;padding-top:15px}
+.context p{margin:0;color:var(--muted);font-size:14px}
+.places{display:flex;gap:7px;flex-wrap:wrap}
+.places button{min-height:42px;border:1px solid var(--line);background:none;padding:6px 11px;cursor:pointer;font-size:14px}
+.places button[aria-pressed=true]{background:#eee9df;border-color:#a69d8e}
+.places button strong{font-weight:600}
+.report{background:#f2efe8;border-top:1px solid var(--line);padding:clamp(35px,6.5vw,100px) var(--gutter)}
+.report-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px clamp(25px,7vw,106px);align-items:start}
+.report h2{margin:0 0 12px;font-size:clamp(2.5rem,5.4vw,5.7rem);line-height:.99;letter-spacing:-.061em;font-weight:650}
+.report p{max-width:42ch;margin:0 0 15px;color:var(--muted)}
+.report table{border-collapse:collapse;width:100%;font-size:14px}
+.report th,.report td{border-bottom:1px solid #d2cec3;padding:10px 9px 10px 0;text-align:left;vertical-align:top}
+.report th{font-weight:600}
+.report .best td{font-weight:650;color:#773222}
+.report details{font-size:14px;margin-top:15px;max-width:57ch}
+.report summary{cursor:pointer}
+.report details p{margin:7px 0 0}
+.report-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 15px}
+.replay{font-size:14px}
+.export{border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;padding:8px 14px;min-height:42px;font-size:14px}
+.export:hover{background:#46443d}
+footer{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;background:var(--paper);color:var(--muted);border-top:1px solid var(--line);padding:15px var(--gutter);font-size:12px}
+@media(max-width:690px){
+  .intro{grid-template-columns:1fr;gap:9px}
+  .intro h1{font-size:clamp(2.66rem,10.8vw,4.4rem)}
+  .intro .brief{max-width:44ch}
+  .stage{height:clamp(322px,90vw,465px)}
+  .hud,.stage:not([data-view=orbit]) .hud{top:12px}
+  .stage-mark{bottom:13px;font-size:11px}
+  .orbit-tools{bottom:9px}
+  .sightline button{min-height:53px;padding:7px 8px}
+  .context,.report-grid{grid-template-columns:1fr}
+  .context{gap:10px}
+  .places button{padding:6px 8px;font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><a class="mark" href="#" aria-label="Back to top"><i aria-hidden="true"></i> Lost &amp; found</a><a class="head-link" href="#report">View the search report ↓</a></header>
+<header><a class="mark" href="#" aria-label="Back to top">Lost &amp; found</a><a class="head-link" href="#report">Compare views ↓</a></header>
 <main>
 <section aria-labelledby="title">
   <div class="intro">
-    <p class="label">An independent concept for Tuesday Labs</p>
-    <h1 id="title">Where’s the <em>wallet?</em></h1>
-    <p class="brief">You know where you left it. See what a home robot can spot from the same room.<br><a class="try-view" id="try-robot" href="#room">Switch to robot eye ↓</a></p>
+    <h1 id="title">Where’s the wallet?</h1>
+    <p class="brief">The wallet is on the coffee table. From the rug, the robot can’t see it.<br><a class="try-view" id="try-robot" href="#room">Look from the rug ↓</a></p>
   </div>
   <div class="stage" data-view="orbit" id="room">
     <canvas aria-label="Interactive 3D model of a living room. Use left and right arrow keys to rotate the room view, or use the view controls below." tabindex="0"></canvas>
-    <div class="hud"><span class="label" id="view-name">Room view</span><strong id="view-status">Drag to orbit · Select A, B or C</strong></div>
-    <div class="orbit-tools" id="orbit-tools"><button type="button" id="turn-left" aria-label="Rotate room left">←</button><button type="button" id="turn-right" aria-label="Rotate room right">→</button><span class="label">Orbit the room</span></div>
-    <div class="stage-mark" id="stage-mark">Orange wallet · Coffee table</div>
+    <div class="hud"><span class="label" id="view-name">Room view</span><strong id="view-status">Drag to turn the room</strong></div>
+    <div class="orbit-tools" id="orbit-tools"><button type="button" id="turn-left" aria-label="Rotate room left">←</button><button type="button" id="turn-right" aria-label="Rotate room right">→</button></div>
+    <div class="stage-mark" id="stage-mark">Wallet on the coffee table</div>
   </div>
   <div class="controls" id="controls">
     <div class="sightline" role="group" aria-label="Camera angle">
-      <button type="button" data-view="orbit" aria-pressed="true"><small>Overview</small><b>Room</b></button>
-      <button type="button" data-view="robot" aria-pressed="false"><small>1.02 m high</small><b>Robot eye</b></button>
-      <button type="button" data-view="human" aria-pressed="false"><small>1.72 m high</small><b>Your eye</b></button>
+      <button type="button" data-view="orbit" aria-pressed="true"><small>Entire room</small><b>Overview</b></button>
+      <button type="button" data-view="robot" aria-pressed="false"><small>1.02 m</small><b>Robot view</b></button>
+      <button type="button" data-view="human" aria-pressed="false"><small>1.72 m</small><b>Standing view</b></button>
     </div>
     <div class="context">
       <div class="places" role="group" aria-label="Camera position">
@@ -52,23 +116,22 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;backgr
 <section class="report" id="report" aria-labelledby="report-title">
   <div class="report-grid">
     <div>
-      <p class="label">Search report</p>
-      <h2 id="report-title">Where to<br>look next.</h2>
+      <h2 id="report-title">What each view shows</h2>
       <p id="report-copy"></p>
-      <button class="export" type="button" id="export">Download sightline results</button>
-      <br><a class="replay" id="restart" href="#title">Reset the room ↑</a>
+      <div class="report-actions"><button class="export" type="button" id="export">Download CSV</button>
+      <a class="replay" id="restart" href="#title">Reset room ↑</a></div>
     </div>
     <div>
       <table aria-label="Wallet visibility by camera position">
-        <thead><tr><th scope="col">Position</th><th scope="col">Robot eye</th><th scope="col">Your eye</th></tr></thead>
+        <thead><tr><th scope="col">Position</th><th scope="col">Robot view</th><th scope="col">Standing view</th></tr></thead>
         <tbody id="report-rows"></tbody>
       </table>
-      <details><summary>How visibility is measured</summary><p>Nine rays sample different points across the front of the wallet. A ray counts when it reaches the wallet before intersecting the books. This fictional room models line of sight with fixed camera positions and height. A clear sightline says nothing about grasping or reaching the wallet.</p></details>
+      <details><summary>How we checked the views</summary><p>We checked nine points on the front of the wallet. A point is visible when the books don’t block the line from the camera to that point. The room and camera heights are fictional.</p></details>
     </div>
   </div>
 </section>
 </main>
-<footer><span>Concept study · Fictional room and camera specifications</span><a href="https://tuesdaylabs.com/robot">Meet Tuesday Labs’ Voxel ↗</a></footer>
+<footer><span>Independent prototype inspired by Tuesday Labs</span><a href="https://tuesdaylabs.com/robot">About Voxel ↗</a></footer>
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
@@ -83,12 +146,12 @@ const places = {
 };
 const eyes = {robot:1.02,human:1.72};
 const bookPile = [
-  {min:[-.30,.86,.63],max:[.88,.93,1.12],color:"#7563aa"},
-  {min:[-.17,.93,.68],max:[.96,1.01,1.11],color:"#627d69"},
-  {min:[-.24,1.01,.67],max:[.83,1.09,1.10],color:"#d0a050"},
-  {min:[-.28,1.09,.70],max:[.76,1.16,1.12],color:"#665073"}
+  {min:[-.30,.86,.63],max:[.88,.93,1.12],color:"#636c72"},
+  {min:[-.17,.93,.68],max:[.96,1.01,1.11],color:"#7d8269"},
+  {min:[-.24,1.01,.67],max:[.83,1.09,1.10],color:"#beb49a"},
+  {min:[-.28,1.09,.70],max:[.76,1.16,1.12],color:"#67594b"}
 ];
-const wallet = {min:[.54,.86,-.28],max:[1.06,1.045,.02],color:"#f06443"};
+const wallet = {min:[.54,.86,-.28],max:[1.06,1.045,.02],color:"#b64531"};
 const samples=[.59,.80,1.01].flatMap(x=>[.91,.965,1.023].map(y=>[x,y,.021]));
 const UP=[0,1,0];
 const sub=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -139,14 +202,13 @@ function update() {
   byId("orbit-tools").hidden=view!=="orbit";
   const entry=report.find(row=>row.key===place);
   const label=classification(entry[view]);
-  byId("view-name").textContent=view==="orbit"?"Room view":(view==="robot"?"Robot eye":"Your eye")+" · "+entry.name;
-  byId("view-status").textContent=view==="orbit"?"Drag to look around":label+" · "+entry[view]+"/"+samples.length+" points";
-  byId("stage-mark").textContent=view==="orbit"?"Orange wallet · Coffee table":
-    entry[view]===0?"Books block the wallet":"Camera aimed at the coffee table";
+  byId("view-name").textContent=view==="orbit"?"Room view":(view==="robot"?"Robot view":"Standing view")+" · "+entry.name;
+  byId("view-status").textContent=view==="orbit"?"Drag to turn the room":"Wallet "+label.toLowerCase().replace("clear","in view");
+  byId("stage-mark").hidden=view!=="orbit";
   byId("feedback").textContent=view==="orbit"?
-    "At the rug, try Robot eye and Your eye. Then pick another spot to see around the books.":
-    label+". "+(entry[view]===0?"Try another spot to look around the books.":entry[view]<samples.length?"The books hide part of the wallet.":"The camera has a clear view of the wallet.");
-  byId("report-copy").textContent=best.name+" gives the clearest robot view in this room. The camera sees "+best.robot+" of "+samples.length+" sampled points there.";
+    "Choose a spot in the room or use the buttons.":
+    entry[view]===0?"The books block the wallet from here.":entry[view]<samples.length?"You can see part of the wallet above or beside the books.":"The whole front of the wallet is visible from here.";
+  byId("report-copy").textContent=best.key==="right"?"From the lamp, the robot can see the whole front of the wallet. The books block its view from the rug.":"The clearest robot view is "+best.name.toLowerCase()+".";
   schedule();
 }
 byId("try-robot").onclick=()=>{view="robot";place="aisle";update();};
@@ -205,52 +267,52 @@ const ground=[];
 function solid(x,y,z,w,h,d,color,items=room) {
   items.push({min:[x,y,z],max:[x+w,y+h,z+d],color});
 }
-solid(-4.2,-.28,-3.17,8.4,.28,6.55,"#d7aa65",ground);
+solid(-4.2,-.28,-3.17,8.4,.28,6.55,"#bba17b",ground);
 for(let i=0;i<17;i++){
   const x=-4.19+i*.493;
   for(let j=0;j<4;j++){
     const start=-3.15+(j===0?0:j*1.64+(i%2?.24:-.24));
     const end=j===3?3.35:-3.15+(j+1)*1.64+(i%2?.24:-.24);
-    solid(x,.002,start,.477,.009,end-start-.022,["#deba81","#ebc88d","#d9ae76","#e4bd81"][(i+j*3)%4],ground);
+    solid(x,.002,start,.477,.009,end-start-.022,["#d0b894","#d9c3a0","#c9af88","#d5ba94"][(i+j*3)%4],ground);
   }
 }
-solid(-2.19,.016,-.62,4.44,.026,3.1,"#c1a5d2",ground);
+solid(-2.19,.016,-.62,4.44,.026,3.1,"#858f90",ground);
 for(let i=0;i<17;i++){
-  solid(-2.14+i*.26,.045,-.61,.12,.007,3.02,i%4===0?"#b296ca":"#d2badd",ground);
+  solid(-2.14+i*.26,.045,-.61,.12,.007,3.02,i%4===0?"#7c898a":"#9ba4a0",ground);
 }
-for(const z of [-.54,2.33])solid(-2.18,.054,z,4.40,.01,.06,"#9b7eb6",ground);
-solid(-3.56,0,-2.68,3.55,.43,1.30,"#6b5a9a");
-solid(-3.54,.43,-2.76,3.52,.67,.27,"#8c77b5");
+for(const z of [-.54,2.33])solid(-2.18,.054,z,4.40,.01,.06,"#6b7776",ground);
+solid(-3.56,0,-2.68,3.55,.43,1.30,"#4b5d68");
+solid(-3.54,.43,-2.76,3.52,.67,.27,"#667c8a");
 for(let i=0;i<3;i++){
-  solid(-3.26+i*1,.43,-2.37,.94,.2,.86,"#a28cc5");
-  solid(-3.23+i*1,.63,-2.52,.88,.36,.17,"#b3a0ce");
+  solid(-3.26+i*1,.43,-2.37,.94,.2,.86,"#778b97");
+  solid(-3.23+i*1,.63,-2.52,.88,.36,.17,"#879ba5");
 }
-solid(-3.57,.37,-2.64,.28,.44,1.27,"#9681bf");
-solid(-.30,.37,-2.64,.31,.44,1.27,"#9681bf");
-solid(-2.95,.65,-2.51,.50,.32,.24,"#e2ae72");
-solid(-.92,.66,-2.47,.46,.27,.22,"#d5c6ec");
-solid(1.90,0,-2.82,1.90,.54,.57,"#7e4846");
-solid(1.85,.54,-2.86,2,.07,.65,"#9d6257");
+solid(-3.57,.37,-2.64,.28,.44,1.27,"#728793");
+solid(-.30,.37,-2.64,.31,.44,1.27,"#728793");
+solid(-2.95,.65,-2.51,.50,.32,.24,"#b48561");
+solid(-.92,.66,-2.47,.46,.27,.22,"#d9d4c7");
+solid(1.90,0,-2.82,1.90,.54,.57,"#6b4b3b");
+solid(1.85,.54,-2.86,2,.07,.65,"#865b43");
 for(let i=0;i<3;i++){
-  solid(1.97+i*.60,.17,-2.26,.55,.29,.03,"#ae7664");
-  solid(2.17+i*.60,.33,-2.24,.16,.028,.03,"#e6be75");
+  solid(1.97+i*.60,.17,-2.26,.55,.29,.03,"#a57557");
+  solid(2.17+i*.60,.33,-2.24,.16,.028,.03,"#c0a478");
 }
-solid(3.20,.61,-2.68,.31,.22,.30,"#c96955");
+solid(3.20,.61,-2.68,.31,.22,.30,"#966749");
 solid(3.33,.82,-2.57,.045,.5,.044,"#466c54");
 for(let i=0;i<6;i++)solid(3.10+i*.082,.91+i%3*.13,-2.68+(i%2)*.15,.19,.066,.19,"#73986e");
-solid(2.76,0,-.27,.55,.075,.55,"#594055");
-solid(3.008,.075,-.034,.06,1.71,.06,"#614752");
-solid(2.76,1.76,-.29,.57,.29,.57,"#f1d986");
-solid(2.84,2.045,-.21,.41,.045,.41,"#eee2a7");
-for(const x of [-1.19,1.29])for(const z of [-.53,1.15])solid(x,0,z,.105,.75,.105,"#504158");
-solid(-1.34,.74,-.73,2.87,.12,2.11,"#b17451");
+solid(2.76,0,-.27,.55,.075,.55,"#504d46");
+solid(3.008,.075,-.034,.06,1.71,.06,"#625c4d");
+solid(2.76,1.76,-.29,.57,.29,.57,"#d5c7a7");
+solid(2.84,2.045,-.21,.41,.045,.41,"#e9dfc6");
+for(const x of [-1.19,1.29])for(const z of [-.53,1.15])solid(x,0,z,.105,.75,.105,"#51483b");
+solid(-1.34,.74,-.73,2.87,.12,2.11,"#a97554");
 solid(-.99,.86,-.43,.40,.033,.31,"#e0ceaa");
 solid(-.90,.893,-.38,.22,.22,.22,"#6d8f9a");
 solid(-.86,1.11,-.34,.14,.007,.14,"#3d5268");
 for(const item of bookPile)room.push(item);
 room.push(wallet);
-solid(.60,1.045,-.25,.38,.007,.04,"#ffa884");
-solid(.90,.927,.021,.09,.054,.014,"#ffbc7f");
+solid(.60,1.045,-.25,.38,.007,.04,"#d9866a");
+solid(.90,.927,.021,.09,.054,.014,"#dfa385");
 
 const faces=[
   {ids:[0,3,2,1],n:[0,0,-1],s:.75},{ids:[4,5,6,7],n:[0,0,1],s:.85},
@@ -335,7 +397,7 @@ function drawObjects(items,cam){
     }
   }
   polys.sort((a,b)=>b.depth-a.depth);
-  for(const p of polys)quad(p.pts.map(pt=>screen(pt,cam)),p.color,"#27162924");
+  for(const p of polys)quad(p.pts.map(pt=>screen(pt,cam)),p.color,"#28231624");
 }
 function roomWalls(cam){
   for(const [a,b,c,d] of [
@@ -345,19 +407,19 @@ function roomWalls(cam){
     const front=dot(cross(sub(b,a),sub(c,a)),sub(cam.position,a))*(b[0]!==a[0]?1:-1)>0;
     if(!front)continue;
     const pts=nearClip([a,b,c,d].map(p=>worldPoint(p,cam)));
-    quad(pts.map(p=>screen(p,cam)),"#cfbcdd","#a590b9");
+    quad(pts.map(p=>screen(p,cam)),"#d8d1c2","#b5aa99");
     const back=b[0]!==a[0];
     for(let i=0;i<(back?15:10);i++){
       const x=a[0]+i*.57,z=a[2]+(back?0:i*.64);
       const p=worldPoint([x,0,z],cam),q=worldPoint([x,2.55,z],cam);
-      if(p[2]>.14&&q[2]>.14)line(screen(p,cam),screen(q,cam),"#9976ad3b",.7);
+      if(p[2]>.14&&q[2]>.14)line(screen(p,cam),screen(q,cam),"#88775a28",.7);
     }
     if(back){
       const w=nearClip([[-2.85,.92,-3.147],[-.61,.92,-3.147],[-.61,2.37,-3.147],[-2.85,2.37,-3.147]].map(p=>worldPoint(p,cam)));
-      quad(w.map(p=>screen(p,cam)),"#f2e5c8","#785e8b");
+      quad(w.map(p=>screen(p,cam)),"#eee5ce","#aa9e85");
       for(const pos of [[[-1.73,.92,-3.144],[-1.73,2.37,-3.144]],[[-2.85,1.69,-3.144],[-.61,1.69,-3.144]]]){
         const [p,q]=pos.map(i=>worldPoint(i,cam));
-        if(p[2]>.14&&q[2]>.14)line(screen(p,cam),screen(q,cam),"#b498b4",2);
+        if(p[2]>.14&&q[2]>.14)line(screen(p,cam),screen(q,cam),"#c4b8a0",2);
       }
     }
   }
@@ -365,14 +427,14 @@ function roomWalls(cam){
 function robot() {
   const {x,z}=places[place];
   const parts=[];
-  solid(x-.22,0,z-.14,.18,.19,.34,"#665a8f",parts);
-  solid(x+.04,0,z-.14,.18,.19,.34,"#665a8f",parts);
-  solid(x-.25,.17,z-.19,.50,.56,.35,"#f7eee0",parts);
-  solid(x-.31,.67,z-.23,.62,.46,.43,"#efe8e9",parts);
-  solid(x-.24,.77,z+.201,.48,.22,.018,"#392e5a",parts);
-  for(const dx of [-.14,.07])solid(x+dx,.84,z+.222,.064,.061,.012,"#eadc6e",parts);
-  solid(x-.34,.25,z-.11,.12,.37,.20,"#e4d6ef",parts);
-  solid(x+.22,.25,z-.11,.12,.37,.20,"#e4d6ef",parts);
+  solid(x-.22,0,z-.14,.18,.19,.34,"#5e5c58",parts);
+  solid(x+.04,0,z-.14,.18,.19,.34,"#5e5c58",parts);
+  solid(x-.25,.17,z-.19,.50,.56,.35,"#f0ece0",parts);
+  solid(x-.31,.67,z-.23,.62,.46,.43,"#f1ede3",parts);
+  solid(x-.24,.77,z+.201,.48,.22,.018,"#30322f",parts);
+  for(const dx of [-.14,.07])solid(x+dx,.84,z+.222,.064,.061,.012,"#eee2c6",parts);
+  solid(x-.34,.25,z-.11,.12,.37,.20,"#d9d6ca",parts);
+  solid(x+.22,.25,z-.11,.12,.37,.20,"#d9d6ca",parts);
   return parts.map(prepare);
 }
 function markers(cam) {
@@ -385,14 +447,14 @@ function markers(cam) {
       if(model[2]<.14)continue;
       const [x,y]=screen(model,cam);
       hitTargets.push({key,x,y,r:size+5});
-      ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fillStyle=place===key?"#332849":"#eee2f5";ctx.fill();
-      ctx.fillStyle=place===key?"#f9e985":"#332849";ctx.fillText(key==="left"?"A":key==="aisle"?"B":"C",x,y+.5);
+      ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fillStyle=place===key?"#963522":"#f9f5ec";ctx.fill();
+      ctx.fillStyle=place===key?"#fff6e4":"#963522";ctx.fillText(key==="left"?"A":key==="aisle"?"B":"C",x,y+.5);
     }
   } else if(visibleSamples(place,view).length){
     const seen=visibleSamples(place,view);
     const center=times(seen.reduce((sum,point)=>add(sum,point),[0,0,0]),1/seen.length);
     const point=screen(worldPoint(center,cam),cam);
-    ctx.strokeStyle="#fff2a0";ctx.lineWidth=2.5;
+    ctx.strokeStyle="#fff4df";ctx.lineWidth=2.5;
     const [x,y]=point;
     const k=Math.max(19,Math.min(42,height*.055));
     for(const [i,j] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
@@ -411,7 +473,7 @@ function draw(){
     ctx.save();ctx.translate(width*.5,height*.66);ctx.scale(1,.32);
     const rad=gradRadius();
     const shadow=ctx.createRadialGradient(0,0,0,0,0,rad);
-    shadow.addColorStop(0,"#60467967");shadow.addColorStop(1,"#60467900");
+    shadow.addColorStop(0,"#5d4d3252");shadow.addColorStop(1,"#5d4d3200");
     ctx.fillStyle=shadow;ctx.fillRect(-rad,-rad,rad*2,rad*2);ctx.restore();
   }
   roomWalls(cam);
