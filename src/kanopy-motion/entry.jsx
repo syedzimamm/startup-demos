@@ -1,3 +1,4 @@
+import { createCorridorScene } from './corridor-scene.js';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import gsap from 'gsap';
@@ -11,6 +12,7 @@ let lenis;
 let previous;
 let latest;
 let manuallyReduced = false;
+let corridorScene;
 const reduced = () => preference.matches || manuallyReduced;
 const motionToggle = document.createElement('button');
 motionToggle.className = 'motion-toggle';
@@ -96,6 +98,7 @@ function syncPreference() {
     attr: { y1: 40 + latest.target * 20, y2: 40 + latest.target * 20 }
   });
   configureScroll();
+  corridorScene?.refresh();
 }
 preference.addEventListener('change', syncPreference);
 motionToggle.addEventListener('click', () => { manuallyReduced = !manuallyReduced; syncPreference(); });
@@ -110,3 +113,5 @@ previous = {
 };
 window.addEventListener('pagehide', () => lenis?.destroy());
 window.addEventListener('pageshow', event => { if (event.persisted) configureScroll(); });
+
+corridorScene = createCorridorScene(reduced);
