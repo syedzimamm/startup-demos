@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111918">
+<title>Second Pass · Near Space Labs concept</title>
+<style>
+:root{color-scheme:dark;--ink:#111918;--panel:#1e2825;--text:#f1f4e8;--soft:#c4cec3;--line:#617169;--mint:#cafa97;--paper:#e9ebd9;--gut:clamp(14px,4vw,65px);--mono:ui-monospace,Consolas,monospace;--sans:"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.42 var(--sans);background:var(--ink);color:var(--text)}html{scroll-behavior:smooth}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+header{min-height:54px;padding:7px var(--gut);border-bottom:1px solid #56655d;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:750;letter-spacing:-.04em;font-size:18px}.brand::before{content:"";width:16px;height:16px;border:1px solid var(--mint);border-radius:50%;box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px var(--mint)}.count{font-size:14px}
+.desk{padding:0 var(--gut) 22px}.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,19rem);align-items:end;column-gap:18px;padding:clamp(22px,4vw,62px) 0 clamp(14px,2vw,24px)}h1,h2,h3,p{margin-top:0}h1{font-weight:750;letter-spacing:-.09em;line-height:.84;font-size:clamp(3.5rem,9.7vw,10rem);margin:0}.mast p{margin:0;color:var(--soft);max-width:36ch}
+.toolrail{border-block:1px solid #617169;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:3px 12px;padding:5px 0}.layers{display:flex;gap:3px}.layers button,.spots button,.notes button,.pin{padding:6px 12px;border:1px solid var(--line);min-height:44px;background:none;white-space:nowrap;font-size:14px}.layers button[aria-pressed=true],.pin{background:var(--mint);color:#19241a;border-color:var(--mint);font-weight:700}.layers button:hover:not([aria-pressed=true]),.spots button:hover{background:#34463d}.capture{display:flex;flex-wrap:wrap;gap:5px 12px;font:11px var(--mono);color:var(--soft)}.capture b{font-weight:500;color:var(--mint)}
+.board{position:relative;overflow:hidden;background:#aaaa8f}.board canvas{display:block;width:100%;aspect-ratio:1.8;max-height:72svh;outline-offset:-6px;touch-action:pan-y;cursor:crosshair}.board[data-mode]:not([data-mode=lens]) canvas{cursor:default}.alt{position:absolute;right:10px;top:10px;padding:5px 8px;background:#17221de9;color:#effae4;font:11px var(--mono);pointer-events:none}.board-note{position:absolute;left:9px;bottom:9px;padding:5px 7px;background:#17221de9;font:11px var(--mono);color:#effae4;pointer-events:none}
+.spots{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #617169}.spots button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.inspect{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:13px 0 0}.inspect h2{font-size:24px;line-height:1.1;letter-spacing:-.04em;margin:0 0 4px}.inspect p{font-size:14px;color:var(--soft);margin:0}.pin[aria-pressed=true]{color:var(--mint);background:transparent}
+.notes{padding:clamp(24px,5vw,72px) var(--gut);background:var(--paper);color:#1c2720;display:grid;grid-template-columns:minmax(160px,.66fr) minmax(0,1.34fr);gap:17px clamp(22px,6vw,90px)}.notes h2{font-size:clamp(2.55rem,6.7vw,7rem);line-height:.90;letter-spacing:-.08em;margin:0 0 14px}.notes p{font-size:14px;max-width:46ch;color:#344338}.notes button{border-color:#304a37}.notes button:focus-visible,.notes a:focus-visible{outline-color:#305b35}.log{list-style:none;padding:0;margin:0}.log li{padding:12px 0;border-top:1px solid #819183;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 14px}.log h3{margin:0 0 3px;font-size:18px;letter-spacing:-.02em}.log p{margin:0}.log li:last-child{border-bottom:1px solid #819183}.log button{white-space:normal}.notes #export{background:#243b2e;color:#f6f7e7}
+footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--soft)}
+@media(max-width:700px){.mast,.notes{grid-template-columns:1fr}.mast{gap:9px}.mast p{max-width:42ch;font-size:14px}.board canvas{aspect-ratio:1.25;max-height:none}.capture{font-size:10px}.board-note{font-size:9px}.alt{font-size:9px}.spots button{padding-inline:7px;font-size:13px}.inspect{grid-template-columns:1fr}.pin{justify-self:start}.notes{gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header><a class="brand" href="#top">Second Pass</a><a class="count" id="log-link" href="#notes">Field notes (0) ↓</a></header>
+<main>
+<section class="desk" aria-labelledby="title">
+  <div class="mast"><h1 id="title">Same yard.<br>New pass.</h1><p>Two aerial captures, six weeks apart. Move the lens across the freight yard and pin what changed.</p></div>
+  <div class="toolrail"><div class="layers" role="group" aria-label="Capture view">
+    <button type="button" data-mode="before" aria-pressed="false">May 04</button>
+    <button type="button" data-mode="lens" aria-pressed="true">Lens</button>
+    <button type="button" data-mode="after" aria-pressed="false">Jun 15</button>
+  </div><div class="capture"><b id="capture-label">Jun 15 inside lens</b><span>May 04 outside</span></div></div>
+  <div class="board" data-mode="lens">
+    <canvas tabindex="0" role="img" aria-label="Aerial image of a fictional freight yard. Use the arrow keys to move the lens or use the area buttons to inspect a location."></canvas>
+    <span class="alt">N ↑</span><span class="board-note">Illustrated captures · fictional site</span>
+  </div>
+  <div class="spots" role="group" aria-label="Survey areas">
+    <button type="button" data-spot="west" aria-pressed="true">A · West lot</button>
+    <button type="button" data-spot="north" aria-pressed="false">B · Rail yard</button>
+    <button type="button" data-spot="east" aria-pressed="false">C · East apron</button>
+  </div>
+  <div class="inspect">
+    <div role="status"><h2 id="spot-title">West lot</h2><p id="spot-copy"></p></div>
+    <button type="button" class="pin" id="pin" aria-pressed="false">Pin change</button>
+  </div>
+</section>
+<section class="notes" id="notes" aria-labelledby="notes-title">
+  <div><h2 id="notes-title">Field notes</h2><p id="notes-copy">Pin a change to keep its before-and-after observation here.</p><button type="button" id="export" disabled>Download notes</button></div>
+  <ol class="log" id="log" aria-label="Pinned changes"></ol>
+</section>
+</main>
+<footer><span>Independent prototype for Near Space Labs · drawn sample imagery</span><a href="https://www.nearspacelabs.com/solutions/geospatial-services">Near Space Labs aerial imagery ↗</a></footer>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const canvas=document.querySelector("canvas");
+const context=canvas.getContext("2d");
+const board=document.querySelector(".board");
+const world={w:1080,h:635};
+const spots={
+  west:{id:"A",name:"West lot",x:307,y:384,before:"Gravel pad with no building.",after:"A new warehouse roof covers part of the gravel pad.",note:"Warehouse roof added"},
+  north:{id:"B",name:"Rail yard",x:582,y:206,before:"Eight containers in two rows.",after:"Fourteen containers in the same yard.",note:"Container count increased from 8 to 14"},
+  east:{id:"C",name:"East apron",x:797,y:423,before:"Unmarked asphalt beside the depot.",after:"Five loading bays are marked on the asphalt.",note:"Five loading bays marked"}
+};
+const pins=new Set();
+let place="west",mode="lens",lens={x:spots.west.x,y:spots.west.y},frame=0,px=0,py=0,scale=1,ox=0,oy=0,dpr=1;
+const keys=["west","north","east"];
+function rectangle(g,x,y,w,h,fill,stroke){
+  g.fillStyle=fill;g.fillRect(x,y,w,h);
+  if(stroke){g.strokeStyle=stroke;g.strokeRect(x+.5,y+.5,w-1,h-1);}
+}
+function polygon(g,pts,fill){
+  g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();
+}
+function line(g,a,b,stroke,w=1){
+  g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=stroke;g.lineWidth=w;g.stroke();
+}
+function seeded(seed){return ()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};}
+function roof(g,x,y,w,h,c){
+  rectangle(g,x+6,y+9,w+5,h+6,"#292e2c72");
+  rectangle(g,x,y,w,h,c,"#686b62");
+  rectangle(g,x+3,y+3,w-6,3,"#ffffff60");
+  for(let i=8;i<w-6;i+=7)line(g,[x+i,y+6],[x+i,y+h-5],"#292c4822");
+  for(const n of [.29,.73])rectangle(g,x+w*n,y+h*.36,9,7,"#777b70","#bbbbac");
+}
+function trees(g,r){
+  for(let i=0;i<215;i++){
+    const x=17+r()*1050,y=17+r()*605;
+    if(x>160&&x<925&&y>132&&y<552)continue;
+    const s=3+r()*12;
+    g.beginPath();g.ellipse(x+5,y+5,s*1.10,s*.8,0,0,Math.PI*2);g.fillStyle="#33412960";g.fill();
+    g.beginPath();g.ellipse(x,y,s,s*.87,.35,0,Math.PI*2);g.fillStyle=["#576449","#71805b","#778365","#5f7350"][i%4];g.fill();
+    g.beginPath();g.ellipse(x-2,y-3,s*.52,s*.40,0,0,Math.PI*2);g.fillStyle="#a5aa7463";g.fill();
+  }
+}
+function makeMap(after){
+  const out=document.createElement("canvas");out.width=world.w;out.height=world.h;
+  const g=out.getContext("2d"),r=seeded(44);
+  rectangle(g,0,0,1080,635,"#899176");
+  polygon(g,[[873,0],[1080,0],[1080,288],[1028,258],[990,208],[968,159],[935,112]],"#567f7d");
+  polygon(g,[[877,0],[937,111],[973,156],[995,205],[1036,253],[1080,284],[1080,299],[1029,270],[981,214],[949,168],[920,121],[859,0]],"#acb69c");
+  for(let i=0;i<29;i++){const y=i*10,x=891+y*.68;line(g,[Math.min(x,1057),y+1],[1080,y+26],"#c0d5c140",.8);}
+  polygon(g,[[110,117],[948,124],[944,526],[108,549]],"#9b9d8e");
+  polygon(g,[[206,269],[427,266],[431,480],[180,482]],"#b6ac92");
+  for(let i=0;i<480;i++){const x=185+r()*244,y=270+r()*211;rectangle(g,x,y,1+r()*2,1,"#7269516b");}
+  rectangle(g,466,142,263,158,"#7d8279","#aeb1a2");
+  rectangle(g,718,338,166,147,"#7b817b","#a6a99d");
+  rectangle(g,430,325,255,167,"#858982","#a6a99b");
+  polygon(g,[[0,90],[1080,101],[1080,118],[0,108]],"#686f69");
+  polygon(g,[[0,112],[1080,121],[1080,129],[0,120]],"#aeb0a0");
+  polygon(g,[[0,542],[1080,510],[1080,544],[0,579]],"#646c67");
+  polygon(g,[[119,120],[146,123],[148,548],[120,549]],"#707872");
+  for(let x=10;x<1080;x+=37)line(g,[x,557-x*.03],[x+13,557-(x+13)*.03],"#dcd6ac",1.5);
+  for(const y of [93,104,128]){
+    line(g,[0,y],[1080,y+9],"#393d3a",1.9);
+    for(let x=0;x<1080;x+=9)line(g,[x,y-3+x*.008],[x,y+3+x*.008],"#867367aa",.85);
+  }
+  roof(g,436,353,225,78,"#a4a79a");
+  roof(g,743,315,139,56,"#c1b8a4");
+  roof(g,154,160,207,65,"#aaa391");
+  roof(g,155,228,96,37,"#c0b8a1");
+  for(let i=0;i<7;i++){rectangle(g,477+i*22,444,12,24,"#c4c9b9","#696d63");rectangle(g,478+i*22,449,10,2,"#838a79");}
+  for(let i=0;i<(after?14:8);i++){
+    const x=490+(i%7)*27,y=i<7?188:218;
+    rectangle(g,x+3,y+4,22,10,"#252a2999");
+    rectangle(g,x,y,22,10,["#c08a68","#e0c393","#79989c","#a45f58","#a3a8b1"][i%5],"#56605a");
+    for(let j=3;j<21;j+=3)line(g,[x+j,y+2],[x+j,y+8],"#343c3a40");
+  }
+  if(after){
+    roof(g,248,350,124,67,"#d0d2c2");
+    rectangle(g,244,421,134,10,"#96958e");
+    for(let i=0;i<6;i++){
+      line(g,[751+i*18,397],[751+i*18,454],"#f1e6b6",1.8);
+      line(g,[751+i*18,454],[756+i*18,454],"#f1e6b6",1.8);
+    }
+  }
+  trees(g,seeded(78));
+  const weather=seeded(55);
+  for(let i=0;i<25500;i++){
+    const v=weather();g.fillStyle=v>.5?"#ece7cd28":"#182b241c";g.fillRect(weather()*1080,weather()*635,v*2+.4,1);
+  }
+  return out;
+}
+const before=context?makeMap(false):null,after=context?makeMap(true):null;
+function xy(x,y){return [ox+x*scale,oy+y*scale];}
+function select(key,move=true){
+  place=key;
+  if(move){lens={x:spots[key].x,y:spots[key].y};mode="lens";}
+  render();
+}
+function draw(){
+  frame=0;if(!context||!px)return;
+  context.setTransform(dpr,0,0,dpr,0,0);
+  context.fillStyle="#718076";context.fillRect(0,0,px,py);
+  function image(source){context.drawImage(source,ox,oy,world.w*scale,world.h*scale);}
+  image(mode==="after"?after:before);
+  if(mode==="lens"){
+    const [cx,cy]=xy(lens.x,lens.y),r=Math.max(44,Math.min(135,px*.19));
+    context.save();context.beginPath();context.arc(cx,cy,r,0,Math.PI*2);context.clip();image(after);context.restore();
+    context.beginPath();context.arc(cx,cy,r,0,Math.PI*2);context.strokeStyle="#1a241d";context.lineWidth=5;context.stroke();
+    context.strokeStyle="#d7ffa4";context.lineWidth=2;context.stroke();
+  }
+  for(const [key,s] of Object.entries(spots)){
+    const [x,y]=xy(s.x,s.y);
+    context.beginPath();context.arc(x,y,13,0,Math.PI*2);context.fillStyle=key===place?"#cefa97":"#19261eea";context.fill();
+    context.strokeStyle="#e9f5ce";context.lineWidth=1;context.stroke();
+    context.font="700 11px Arial";context.textAlign="center";context.textBaseline="middle";
+    context.fillStyle=key===place?"#1a281e":"#eaf2dc";context.fillText(pins.has(key)?"✓":s.id,x,y+.5);
+  }
+}
+function schedule(){if(context&&!frame)frame=requestAnimationFrame(draw);}
+function updateNotes(){
+  const rows=keys.filter(key=>pins.has(key)).map(key=>{
+    const s=spots[key],item=document.createElement("li"),copy=document.createElement("div");
+    const title=document.createElement("h3"),detail=document.createElement("p"),show=document.createElement("button");
+    title.textContent=s.name+" · "+s.note;detail.textContent="May 04 — "+s.before+" June 15 — "+s.after;
+    copy.append(title,detail);show.textContent="Reopen";show.type="button";show.setAttribute("aria-label","Reopen "+s.name);
+    show.onclick=()=>{select(key);document.querySelector("[data-spot='"+key+"']").focus();board.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});};
+    item.append(copy,show);return item;
+  });
+  get("log").replaceChildren(...rows);
+  get("log-link").textContent="Field notes ("+pins.size+") ↓";
+  get("export").disabled=!pins.size;
+  get("notes-copy").textContent=pins.size?"Observations from the May 04 and June 15 illustrated captures.":"Pin a change to keep its before-and-after observation here.";
+}
+function render(){
+  board.dataset.mode=mode;
+  document.querySelectorAll("[data-mode]").forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",String(b.dataset.mode===mode));});
+  document.querySelectorAll("[data-spot]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.spot===place)));
+  get("capture-label").textContent=mode==="lens"?"Jun 15 inside lens":mode==="before"?"May 04 capture":"Jun 15 capture";
+  get("capture-label").nextElementSibling.hidden=mode!=="lens";
+  const s=spots[place];
+  get("spot-title").textContent=s.name;
+  get("spot-copy").textContent=mode==="before"?s.before:mode==="after"?s.after:s.before+" On June 15: "+s.after;
+  get("pin").setAttribute("aria-pressed",String(pins.has(place)));
+  get("pin").textContent=pins.has(place)?"Remove pin":"Pin change";
+  schedule();
+}
+for(const b of document.querySelectorAll("button[data-mode]"))b.onclick=()=>{mode=b.dataset.mode;render();};
+for(const b of document.querySelectorAll("[data-spot]"))b.onclick=()=>select(b.dataset.spot);
+get("pin").onclick=()=>{if(pins.has(place))pins.delete(place);else pins.add(place);render();updateNotes();};
+function eventPosition(event){
+  const box=canvas.getBoundingClientRect();
+  return {x:Math.max(0,Math.min(world.w,(event.clientX-box.left-ox)/scale)),y:Math.max(0,Math.min(world.h,(event.clientY-box.top-oy)/scale))};
+}
+canvas.addEventListener("pointermove",event=>{if(mode==="lens"&&(event.pointerType==="mouse"||event.buttons)){lens=eventPosition(event);schedule();}});
+canvas.addEventListener("click",event=>{
+  const p=eventPosition(event);
+  const key=keys.find(k=>Math.hypot(spots[k].x-p.x,spots[k].y-p.y)*scale<=25);
+  if(key)select(key);
+  else if(mode==="lens"){lens=p;schedule();}
+});
+canvas.addEventListener("keydown",event=>{
+  const shift={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+  if(!shift)return;
+  event.preventDefault(); mode="lens";
+  lens={x:Math.max(0,Math.min(world.w,lens.x+shift[0]*23)),y:Math.max(0,Math.min(world.h,lens.y+shift[1]*23))};
+  render();
+});
+get("export").onclick=()=>{
+  const lines=["SECOND PASS — FIELD NOTES","Illustrated captures of a fictional site",""];
+  for(const key of keys){
+    if(!pins.has(key))continue;
+    const s=spots[key];
+    lines.push(s.name+" — "+s.note,"May 04: "+s.before,"June 15: "+s.after,"");
+  }
+  const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="second-pass-field-notes.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+if(context)new ResizeObserver(()=>{
+  const box=canvas.getBoundingClientRect();
+  px=box.width;py=box.height;dpr=Math.min(2,devicePixelRatio||1);
+  canvas.width=Math.round(px*dpr);canvas.height=Math.round(py*dpr);
+  scale=Math.max(px/world.w,py/world.h);
+  ox=(px-world.w*scale)/2;oy=(py-world.h*scale)/2;
+  schedule();
+}).observe(canvas);
+render();updateNotes();
+</script>
+</body></html>
