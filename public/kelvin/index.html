@@ -155,6 +155,7 @@ function draw(row){
     const floorFill=["#b5a184","#c3af91","#b4a38b"][i]||"#a8a48c";
     poly([p(left,y,0),p(right,y,0),p(right,y,depth),p(left,y,depth)],floorFill,"#746751");
     face(left,y,depth,right,unit-.09,selected?"#e3d2af":i===-1?"#bbb6a0":"#dbd4bd","#8d8169");
+    piece(0,y-.06,0,right,.095,depth,selected?"#585f4e":"#857766","#6e604e","#bbac94");
     if(i>=0){
       face(.68,y+.57,depth-.01,1.20,.91,"#7d8d85","#5b655c");
       for(const x of [.75,1.34])face(x,y+.63,depth-.02,.47,.79,"#bec9bb");
@@ -178,7 +179,6 @@ function draw(row){
       seg(p(3.31,y+.79,1),p(5.76,y+.79,.76),hot?"#a24e26":"#766955",2);
       seg(p(5.76,y+.79,.76),p(5.76,y+unit,.76),hot?"#a24e26":"#766955",2);
     }
-    piece(0,y-.06,0,right,.095,depth,selected?"#585f4e":"#857766","#6e604e","#bbac94");
   }
   piece(0,7.20,0,right,.21,depth,"#665a4a","#584b40","#a29378");
 }
