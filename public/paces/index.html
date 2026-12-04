@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore an interactive relief map of three sample solar sites. An independent concept inspired by Paces.">
+<link rel="icon" href="data:,"><title>Longwater Basin | Independent Paces concept</title>
+<style>
+:root{--paper:#ebe4d2;--ink:#25291c;--dim:#5d5c4b;--rule:#b7ae98;--field:#202a21;--light:#f6efdc;--mint:#a9e2ca;--sun:#f3cc7a;--display:"Palatino Linotype",Palatino,"Book Antiqua",serif;--text:"Aptos","Trebuchet MS",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 var(--text)}h1,h2,p{margin:0}a{color:inherit;text-underline-offset:.24em}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #a24424;outline-offset:4px}.wrap{width:min(100%,1470px);margin:auto;padding-inline:clamp(15px,4.8vw,72px)}.skip{position:absolute;left:16px;top:-90px;background:var(--paper);padding:7px;z-index:2}.skip:focus{top:8px}.mast{min-height:57px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--rule);font-size:.81rem;color:var(--dim)}.mast strong{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:.9rem}.mark{display:inline-grid;place-items:center;border:1px solid currentColor;height:23px;width:24px;font:500 17px var(--display)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,18rem);align-items:end;gap:20px;padding-block:clamp(18px,3vw,40px) 21px}.hero h1{font:500 clamp(47px,8.7vw,115px)/.88 var(--display);letter-spacing:-.072em}.hero p{font-size:.93rem;color:var(--dim)}
+.atlas{background:var(--field);color:var(--light);position:relative;isolation:isolate}.atlas canvas{display:block;width:100%;height:clamp(350px,39vw,530px);touch-action:pan-y;cursor:grab;outline-offset:-5px}.atlas canvas:active{cursor:grabbing}.layers{position:absolute;left:14px;right:14px;top:13px;display:flex;align-items:start;justify-content:space-between;gap:9px;pointer-events:none;z-index:1}.layer-group{display:flex;flex-wrap:wrap;gap:4px}.layers button{pointer-events:auto;background:#26362a;border:1px solid #92a08b;padding:6px 10px;min-height:36px;font-size:.8rem}.layers button[aria-pressed=true]{background:var(--light);color:var(--ink);border-color:var(--light);font-weight:700}.atlas-note{position:absolute;left:16px;bottom:13px;color:#ede8d1;font-size:.79rem;max-width:65ch;pointer-events:none}.atlas-note strong{color:var(--mint)}.atlas-note p{margin-top:2px}.camera-group{display:flex;gap:4px}.camera-group button{white-space:nowrap}.status{min-height:1.5em;color:var(--dim);font-size:.82rem}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(16px,4vw,54px);padding-block:clamp(21px,3.3vw,46px)}.work h2{font:500 clamp(26px,3.7vw,52px)/1 var(--display);letter-spacing:-.05em;margin-bottom:11px}.finding{font-size:1.04rem;min-height:3em}.finding strong{font-size:1.17em}.subfinding{margin:5px 0 12px;color:var(--dim);font-size:.86rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px}.fields label{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:.8rem;font-weight:700}.fields input{width:100%;display:block;min-height:33px;margin:0;accent-color:#396654}.finding-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}.ghost,.solid{min-height:39px;padding:6px 9px;font-size:.81rem;border:1px solid #6e735e;background:transparent}.solid{background:#283b2d;border-color:#283b2d;color:var(--light);font-weight:700}.names{border-top:1px solid var(--rule);list-style:none;padding:0;margin:0}.parcel-button{width:100%;min-height:47px;background:none;border:0;border-bottom:1px solid var(--rule);padding:7px 4px;display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;align-items:center;gap:7px;text-align:left;font-size:.86rem}.parcel-button[aria-pressed=true]{background:#f5eddb;font-weight:700}.parcel-button b{color:#775026}.parcel-button span:last-child{font-variant-numeric:tabular-nums;color:var(--dim);font-size:.8rem}.math{border-top:1px solid var(--rule);padding:12px 0 17px;color:var(--dim);font-size:.84rem}.math summary{font-weight:700;color:var(--ink);cursor:pointer}.math p{margin-top:7px;max-width:100ch}.foot{border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:5px 15px;flex-wrap:wrap;font-size:.78rem;color:var(--dim);padding-block:13px 22px}
+@media(max-width:670px){.hero{grid-template-columns:1fr;gap:9px}.mast span:last-child{text-align:right;max-width:17ch}.hero p{max-width:50ch}.work{grid-template-columns:1fr}.atlas canvas{height:clamp(310px,84vw,450px)}.layers{left:8px;right:8px;top:9px}.layers button{font-size:.72rem;padding-inline:7px}.atlas-note{left:9px;right:9px;bottom:11px;font-size:.72rem}.atlas-note p{max-width:44ch}}
+@media(max-width:390px){.camera-group button{max-width:60px;white-space:normal;line-height:1.07}.layers{gap:3px}.layer-group{gap:3px}.layers button{padding-inline:5px}}
+</style></head>
+<body><a href="#map" class="skip">Skip to terrain</a>
+<div class="wrap"><header class="mast"><strong><span class="mark" aria-hidden="true">≈</span> Longwater Basin</strong><span>Independent concept for Paces</span></header>
+<main><section class="hero"><h1>Where would solar fit?</h1><p>Explore three parcels in one watershed. Drag the terrain to look around. Switch layers to see where steep ground, a stream setback, and a transmission line change the shortlist.</p></section>
+<section class="atlas" id="map" aria-label="Interactive 3D relief map">
+<div class="layers"><div class="layer-group" id="layers" aria-label="Map layers"><button type="button" data-mode="land" aria-pressed="true">Relief</button><button type="button" data-mode="water" aria-pressed="false">Water</button><button type="button" data-mode="grid" aria-pressed="false">Grid</button></div><div class="camera-group"><button id="camera" type="button">Reset view</button><button id="motion" type="button" aria-pressed="false">Pause motion</button></div></div>
+<canvas id="terrain" role="img" aria-label="An orbitable terrain map with three parcels. Arrow keys rotate. Select parcels using the register below." tabindex="0">The site register below gives the same parcel results.</canvas>
+<div class="atlas-note"><strong id="layer-title">Relief</strong><p id="layer-note"></p></div>
+</section>
+<div class="work">
+<section aria-labelledby="finding-title"><h2 id="finding-title">Site screening</h2><p class="finding" id="finding" aria-live="polite"></p><p class="subfinding" id="detail"></p>
+<div class="fields"><div><label for="setback">Stream setback <output id="buffer-out" for="setback"></output></label><input id="setback" type="range" min="35" max="180" step="5" value="65"></div>
+<div><label for="grade">Maximum slope <output id="grade-out" for="grade"></output></label><input id="grade" type="range" min="5" max="25" step="1" value="12"></div></div>
+<div class="finding-actions"><button type="button" id="reset" class="ghost">Reset screening</button><button type="button" id="download" class="solid">Export site note</button></div><p class="status" role="status" id="status"></p>
+</section>
+<section aria-labelledby="register-title"><h2 id="register-title">Parcels in the basin</h2><ul class="names" id="parcels" aria-label="Parcel comparisons"></ul></section>
+</div>
+<details class="math"><summary>How the sample screen works</summary><p>Each sample cell is 36 × 36 m. The relief uses 2.05 m of elevation per model unit. Clear area adds up cells inside the parcel that meet the stream setback and maximum slope. The stream setback uses the shortest horizontal distance to segments of the mapped stream centerline. The grid figure is a straight-line distance to the transmission corridor. This example uses fictional terrain and assumes no grid capacity, ownership, or permit information.</p></details>
+</main>
+<footer class="foot"><span>Independent concept by Zain Imam. Fictional terrain and parcels. No affiliation with Paces.</span><a href="https://www.paces.com/">Paces’ site-screening workflow ↗</a></footer></div>
+<script>
+"use strict";
+const W=108,D=72,S=2,M=18,ACRES=S*S*M*M/4046.8564224;
+const river=(z)=>53+10*Math.sin(z*.065-.4)+4*Math.sin(z*.125);
+const sites=[
+  {id:"A",name:"West Bench",ring:[[18,19],[41,15],[46,30],[40,38],[21,39]]},
+  {id:"B",name:"River Bend",ring:[[54,25],[74,24],[80,40],[68,53],[52,46]]},
+  {id:"C",name:"East Ridge",ring:[[77,35],[98,29],[102,48],[96,61],[74,56]]}
+];
+const line=[[12,10],[39,10],[74,12],[99,18]];
+const layers={
+ land:["Relief","Raised contours show the terrain. Pick a parcel to see which ground passes the slope limit."],
+ water:["Water","The turquoise band follows the stream setback. Widen it to see where it cuts into a parcel."],
+ grid:["Grid","The amber line marks the transmission corridor. The dotted link shows the distance from the selected parcel boundary."]
+};
+function elevation(x,z){
+  const gauss=(cx,cz,sx,sz,a)=>a*Math.exp(-((x-cx)**2/sx+(z-cz)**2/sz));
+  const hills=gauss(22,18,520,260,10)+gauss(13,53,400,430,11)+gauss(82,52,440,300,16)+gauss(96,25,170,500,6);
+  const cut=5.4*Math.exp(-((x-river(z))**2)/74);
+  return 4+hills+.9*Math.sin(x*.16+z*.07)+.62*Math.sin(z*.31)-cut;
+}
+function inside(p,ring){
+  let hit=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const a=ring[i],b=ring[j];
+    if((a[1]>p[1])!==(b[1]>p[1]) && p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit;
+  }
+  return hit;
+}
+const stream=Array.from({length:D+1},(_,z)=>[river(z),z]);
+function onSegment(p,a,b){
+  const dx=b[0]-a[0],dz=b[1]-a[1];
+  const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(dx*dx+dz*dz)));
+  const q=[a[0]+t*dx,a[1]+t*dz];
+  return {q,dist:Math.hypot(p[0]-q[0],p[1]-q[1])};
+}
+function nearest(p,path){
+  let best={dist:Infinity};
+  for(let i=1;i<path.length;i++){
+    const choice=onSegment(p,path[i-1],path[i]);
+    if(choice.dist<best.dist)best=choice;
+  }
+  return best;
+}
+function gridLink(ring){
+  let best={dist:Infinity};
+  function compare(from,to,pathFirst){
+    for(const p of from){
+      const result=nearest(p,to);
+      if(result.dist<best.dist)best={dist:result.dist,a:pathFirst?p:result.q,b:pathFirst?result.q:p};
+    }
+  }
+  compare(ring,line,true);
+  compare(line,[...ring,ring[0]],false);
+  return best;
+}
+function grade(x,z){
+  const dx=(elevation(x+.5,z)-elevation(x-.5,z))*2.05;
+  const dz=(elevation(x,z+.5)-elevation(x,z-.5))*2.05;
+  return Math.hypot(dx,dz)*100/M;
+}
+const tiles=[];
+for(let z=0;z<D;z+=S)for(let x=0;x<W;x+=S){
+  const cx=x+S/2,cz=z+S/2, s=sites.findIndex(site=>inside([cx,cz],site.ring));
+  tiles.push({x,z,cx,cz,s,slope:grade(cx,cz),water:nearest([cx,cz],stream).dist*M,el:elevation(cx,cz),corners:[[x,z],[x+S,z],[x+S,z+S],[x,z+S]].map(([x,z])=>[x,elevation(x,z),z])});
+}
+sites.forEach((s,i)=>{s.tiles=tiles.filter(tile=>tile.s===i);s.link=gridLink(s.ring);});
+function measure(site,buffer,maxGrade){
+  let clear=0,streamOnly=0,steepOnly=0,both=0;
+  for(const t of site.tiles){
+    const water=t.water<buffer,steep=t.slope>maxGrade;
+    if(water && steep)both++;
+    else if(water)streamOnly++;
+    else if(steep)steepOnly++;
+    else clear++;
+  }
+  return {clear:clear*ACRES,streamOnly:streamOnly*ACRES,steepOnly:steepOnly*ACRES,both:both*ACRES,total:site.tiles.length*ACRES,distance:site.link.dist*M};
+}
+const trees=tiles.filter(t=>t.s<0 && t.water>65 && Math.sin(t.cx*1.67+t.cz*.81)*Math.cos(t.cz*.64+t.cx*.29)>.45 && t.el>6);
+const acre=(n)=>n.toFixed(1)+" ac";
+const meters=(n)=>Math.round(n)+" m";
+const get=(id)=>document.getElementById(id);
+const canvas=get("terrain"), ctx=canvas.getContext("2d"), cache=document.createElement("canvas"), brush=cache.getContext("2d");
+const setback=get("setback"),slope=get("grade");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let mode="land", chosen=1, yaw=-.20, tilt=.58, drag=null, cameraFn=null, dirty=true, ticket=0, last=0, idle=reduced.matches, tags=[];
+let readings=[];
+const surface=(p)=>[p[0],elevation(p[0],p[1]),p[1]];
+function subdivide(ring,closed=true){
+  const points=[];
+  for(let i=0;i<ring.length-(closed?0:1);i++){
+    const a=ring[i],b=ring[(i+1)%ring.length],steps=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/1.5);
+    for(let n=0;n<steps;n++)points.push(a.map((v,k)=>v+(b[k]-v)*n/steps));
+  }
+  if(!closed)points.push(ring.at(-1));
+  return points;
+}
+const borders=sites.map(s=>subdivide(s.ring).map(surface));
+const electrical=subdivide(line,false).map(surface);
+function setUI(){
+  const buffer=Number(setback.value),maxGrade=Number(slope.value);
+  readings=sites.map(s=>measure(s,buffer,maxGrade));
+  get("buffer-out").textContent=meters(buffer);
+  get("grade-out").textContent=maxGrade+"%";
+  get("layer-title").textContent=layers[mode][0];
+  get("layer-note").textContent=layers[mode][1];
+  [...get("layers").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+  const reading=readings[chosen],site=sites[chosen];
+  get("finding").innerHTML=site.name+" has <strong>"+acre(reading.clear)+"</strong> of "+acre(reading.total)+" clear under this screen.";
+  get("detail").textContent=acre(reading.streamOnly+reading.both)+" falls inside the stream setback, "+acre(reading.steepOnly)+" more exceeds the slope limit, and the line is "+meters(reading.distance)+" from the parcel boundary.";
+  const register=get("parcels");
+  if(!register.children.length){
+    register.innerHTML=sites.map((s,i)=>'<li><button type="button" class="parcel-button" data-site="'+i+'"><b>'+s.id+'</b><span>'+s.name+'</span><span></span></button></li>').join("");
+    register.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>select(i)));
+  }
+  register.querySelectorAll("button").forEach((b,i)=>{
+    b.setAttribute("aria-pressed",String(i===chosen));
+    b.lastElementChild.textContent=acre(readings[i].clear)+" clear";
+  });
+  redraw();
+}
+function select(i){
+  chosen=i;get("status").textContent="";setUI();
+}
+function redraw(){dirty=true;schedule();}
+function schedule(){
+  if(!ticket)ticket=requestAnimationFrame(frame);
+}
+function frame(now){
+  ticket=0;
+  if(dirty || (!idle && now-last>37)){
+    if(dirty){makeTerrain();dirty=false;}
+    if(cameraFn)paint(now);
+    last=now;
+  }
+  if(!idle)schedule();
+}
+function makeTerrain(){
+  const bounds=canvas.getBoundingClientRect(),w=bounds.width,h=bounds.height,dpr=Math.min(2,devicePixelRatio);
+  if(!w || !h){cameraFn=null;return;}
+  canvas.width=cache.width=Math.round(w*dpr);
+  canvas.height=cache.height=Math.round(h*dpr);
+  brush.setTransform(dpr,0,0,dpr,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(tilt),se=Math.sin(tilt);
+  const size=Math.min(w/(W*ca+D*Math.abs(sa)+9),h/(W*Math.abs(sa)*se+D*ca*se+28));
+  const project=(x,y,z)=>{
+    const dx=x-W/2,dz=z-D/2,depth=-dx*sa+dz*ca;
+    return [w*.5+size*(dx*ca+dz*sa),h*.56+size*(depth*se-y*ce),depth];
+  };
+  cameraFn={project,w,h};
+  function poly(pts,fill,stroke,width=1,closed=true){
+    brush.beginPath();pts.forEach(([x,y],i)=>i?brush.lineTo(x,y):brush.moveTo(x,y));
+    if(closed)brush.closePath();
+    if(fill){brush.fillStyle=fill;brush.fill();}
+    if(stroke){brush.strokeStyle=stroke;brush.lineWidth=width;brush.stroke();}
+  }
+  const floor=[[0,-5,0],[W,-5,0],[W,-5,D],[0,-5,D]].map(p=>project(...p));
+  poly(floor.map(([x,y])=>[x+4,y+11]),"#142019");
+  const edgeArray=[[[0,D],[W,D]],yaw<0?[[W,0],[W,D]]:[[0,0],[0,D]]];
+  for(const e of edgeArray){
+    const rim=subdivide(e,false);
+    const shell=[...rim.map(surface),...rim.slice().reverse().map(([x,z])=>[x,-5,z])].map(p=>project(...p));
+    poly(shell,"#6a5941","#8b7450");
+    for(const depth of [-2,0,2])poly(rim.map(([x,z])=>project(x,Math.min(depth,elevation(x,z)),z)),null,"#b18e595e",.75,false);
+  }
+  const buffer=Number(setback.value),limit=Number(slope.value);
+  const depth=(t)=>-(t.cx-W/2)*sa+(t.cz-D/2)*ca;
+  const sorted=[...tiles].sort((a,b)=>depth(a)-depth(b));
+  for(const t of sorted){
+    const light=Math.sin(t.cx*.29+t.cz*.2)*.85+(t.corners[0][1]-t.corners[3][1])*7;
+    const grain=Math.sin(t.x*11.1+t.z*7.7)*1.6;
+    let hue=37+t.el*.75,sat=32,lum=31+t.el*1.4;
+    if(mode==="water"){hue=38+t.el*.64;sat=17;lum=35+t.el*1.12;}
+    if(mode==="grid"){hue=41+t.el*.4;sat=23;lum=28+t.el*1.06;}
+    if(mode==="land" && t.s===chosen && t.slope>limit){hue=19;sat=40;lum-=3;}
+    if(mode==="water" && t.water<buffer){hue=157;sat=27;lum=39+t.el*.48;}
+    if(t.water<18){hue=169;sat=47;lum=48;}
+    const fill="hsl("+hue+" "+sat+"% "+(lum+light+grain)+"%)";
+    const pts=t.corners.map(v=>project(...v));
+    poly(pts,fill,fill,.65);
+    if(mode!=="grid" && t.water>20){
+      const values=t.corners.map(a=>a[1]);
+      for(let height=2*Math.ceil(Math.min(...values)/2);height<=Math.max(...values);height+=2){
+        const cuts=[];
+        for(let i=0;i<4;i++){
+          const a=t.corners[i],b=t.corners[(i+1)%4];
+          if((a[1]>=height)===(b[1]>=height))continue;
+          const f=(height-a[1])/(b[1]-a[1]);
+          cuts.push(project(a[0]+(b[0]-a[0])*f,height+.04,a[2]+(b[2]-a[2])*f));
+        }
+        for(let i=1;i<cuts.length;i+=2)poly([cuts[i-1],cuts[i]],null,mode==="land"?"#f1d39468":"#d4c8a542",.7,false);
+      }
+    }
+  }
+  if(mode!=="grid"){
+    for(const t of trees){
+      const p=project(t.cx,t.el+.12,t.cz),top=project(t.cx,t.el+.75+(t.slope%1)*.75,t.cz);
+      poly([[p[0]-size*.24,p[1]],[p[0]+size*.24,p[1]],top],"#34452d");
+    }
+  }
+  poly(stream.map(p=>project(...surface(p))),null,mode==="water"?"#b2e8cf":"#80c7b4",mode==="water"?2.8:2,false);
+  tags=[];
+  sites.forEach((site,i)=>{
+    const pts=borders[i].map(p=>project(p[0],p[1]+.15,p[2]));
+    const center=site.ring.reduce((a,b)=>a.map((n,j)=>n+b[j]/site.ring.length),[0,0]);
+    const [x,y]=project(...surface(center));
+    brush.setLineDash(i===chosen?[]:[4,3]);
+    poly(pts,null,i===chosen?"#fff0bb":"#f1e4c3c4",i===chosen?2:1.15);
+    brush.setLineDash([]);
+    tags.push({x,y,pts});
+  });
+}
+function paint(now){
+  const {project,w,h}=cameraFn;
+  ctx.clearRect(0,0,w,h);ctx.drawImage(cache,0,0,w,h);
+  function stroke(points,color,width){
+    ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  }
+  const coords=electrical.map(p=>project(p[0],p[1]+.75,p[2]));
+  if(mode==="grid"){
+    stroke(coords,"#eec16876",5);
+    ctx.setLineDash([6,5]);ctx.lineDashOffset=idle?0:-now*.035;
+    stroke(coords,"#ffe1a1",2);
+    ctx.setLineDash([]);ctx.lineDashOffset=0;
+    for(const [x,z] of line){
+      const p=project(...surface([x,z])),q=project(x,elevation(x,z)+2.6,z);
+      stroke([p,q],"#f8d397",1.4);
+      stroke([[q[0]-5,q[1]],[q[0]+5,q[1]]],"#f8d397",1.4);
+    }
+    const link=sites[chosen].link;
+    ctx.setLineDash([3,4]);
+    stroke(subdivide([link.a,link.b],false).map(p=>project(...surface(p))),"#f6e7bd",1.8);
+    ctx.setLineDash([]);
+  }else{
+    stroke(coords,"#d7c293aa",1.1);
+  }
+  if(mode!=="grid" && !idle){
+    for(const offset of [0,23,47]){
+      const position=(now/125+offset)%D;
+      const [x,y]=project(...surface([river(position),position]));
+      ctx.beginPath();
+      ctx.arc(x,y,mode==="water"?2.3:1.45,0,Math.PI*2);
+      ctx.fillStyle=mode==="water"?"#e8ffcb":"#c5eee0";
+      ctx.fill();
+    }
+  }
+  tags.forEach((tag,i)=>{
+    ctx.beginPath();ctx.arc(tag.x,tag.y,11,0,Math.PI*2);
+    ctx.fillStyle=i===chosen?"#ffe4a1":"#314637";ctx.fill();
+    ctx.strokeStyle="#f1e3b9";ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle=i===chosen?"#322614":"#fff5d7";ctx.font="bold 12px Trebuchet MS";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(sites[i].id,tag.x,tag.y+.4);
+  });
+}
+[...get("layers").children].forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;setUI();}));
+for(const item of [setback,slope])item.addEventListener("input",()=>{get("status").textContent="";if(item===setback)mode="water";else mode="land";setUI();});
+get("camera").addEventListener("click",()=>{yaw=-.2;tilt=.58;redraw();});
+get("motion").addEventListener("click",()=>{idle=!idle;motionLabel();redraw();});
+function motionLabel(){
+  get("motion").setAttribute("aria-pressed",String(idle));
+  get("motion").textContent=idle?"Resume motion":"Pause motion";
+}
+get("reset").addEventListener("click",()=>{setback.value="65";slope.value="12";mode="land";select(1);});
+get("download").addEventListener("click",()=>{
+  const r=readings[chosen];
+  const text=["Longwater Basin | "+sites[chosen].name,acre(r.clear)+" clear of "+acre(r.total),meters(Number(setback.value))+" stream setback",slope.value+"% maximum slope",meters(r.distance)+" straight-line distance from parcel boundary to transmission corridor.","Independent Paces concept. Fictional terrain and parcel geometry."].join("\r\n");
+  const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="longwater-site-note.txt";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);get("status").textContent=sites[chosen].name+" note exported.";
+});
+canvas.addEventListener("pointerdown",e=>{
+  if(e.button!==0)return;
+  drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)<3 && !drag.moved)return;
+  drag={x:e.clientX,y:e.clientY,moved:true};
+  yaw=Math.max(-.55,Math.min(.55,yaw+dx*.004));tilt=Math.max(.43,Math.min(.78,tilt+dy*.005));redraw();
+});
+canvas.addEventListener("pointerup",e=>{
+  if(drag&&!drag.moved){
+    const box=canvas.getBoundingClientRect(),p=[e.clientX-box.left,e.clientY-box.top];
+    const i=tags.findIndex(t=>Math.hypot(t.x-p[0],t.y-p[1])<16 || inside(p,t.pts));
+    if(i>=0)select(i);
+  }
+  drag=null;
+});
+canvas.addEventListener("lostpointercapture",()=>{drag=null;});
+canvas.addEventListener("keydown",e=>{
+  const step={ArrowLeft:[-.08,0],ArrowRight:[.08,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];
+  if(!step)return;e.preventDefault();
+  yaw=Math.max(-.55,Math.min(.55,yaw+step[0]));tilt=Math.max(.43,Math.min(.78,tilt+step[1]));redraw();
+});
+new ResizeObserver(redraw).observe(canvas);
+motionLabel();
+setUI();
+</script>
+</body></html>
