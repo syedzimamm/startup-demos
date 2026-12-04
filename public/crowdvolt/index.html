@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Match fictional event records across two platforms in an interactive 3D venue district.">
+<link rel="icon" href="data:,"><title>Nightlink | An independent CrowdVolt concept</title>
+<style>
+:root{--night:#141322;--panel:#1b1929;--ink:#f6eadb;--soft:#c8bbc6;--line:#5b4d60;--paper:#f6dfaf;--paper-ink:#211b23;--hot:#ffad8e;--sound:#a5e0ce;--display:"Franklin Gothic Medium","Trebuchet MS",sans-serif;--copy:"Aptos","Trebuchet MS",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:16px/1.42 var(--copy)}h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:.25em}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffbe87;outline-offset:3px}.wrap{width:min(100%,1500px);margin:auto;padding-inline:clamp(15px,4.5vw,68px)}.skip{position:absolute;left:8px;top:-80px;background:var(--paper);color:var(--paper-ink);padding:8px;z-index:8}.skip:focus{top:8px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:57px;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--soft)}.mast b{color:var(--ink);font-size:.98rem;letter-spacing:.035em}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,20rem);gap:18px;align-items:end;padding-block:clamp(20px,3.4vw,48px) clamp(17px,2.6vw,30px)}h1{font:700 clamp(42px,6.1vw,90px)/.93 var(--display);letter-spacing:-.068em}.hero p{color:var(--soft);font-size:.92rem;max-width:39ch}
+.work{display:grid;grid-template-columns:minmax(205px,248px) minmax(0,1fr);border:1px solid var(--line);min-width:0}.rail{padding:14px 12px;background:var(--panel);border-right:1px solid var(--line);min-width:0}.rail h2,.board-head h2{font-size:.97rem}.rail p,.board-head p{font-size:.76rem;color:var(--soft);margin-block:4px 10px}.passes{display:grid;gap:8px}.ticket{display:block;position:relative;min-height:76px;width:100%;padding:8px 9px 8px 13px;text-align:left;border:0;border-left:4px solid #e8a474;background:var(--paper);color:var(--paper-ink);cursor:grab}.ticket:active{cursor:grabbing}.ticket[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ac5235;border-left-color:#ac5235}.ticket strong,.ticket span,.ticket small{display:block}.ticket strong{font-size:.91rem}.ticket span{font-size:.75rem}.ticket small{font-size:.7rem;color:#62483d;margin-top:2px}.ticket[data-status=linked]{background:#bce3d2;border-left-color:#74bba7}.ticket[data-status=held]{background:#d6ced8;border-left-color:#a48fab}
+.board{position:relative;min-width:0;background:#221c30;isolation:isolate}.board-head{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;padding:14px 14px 0;display:flex;justify-content:space-between;gap:8px}.board-head p{margin-bottom:0}.board-head small{color:var(--soft);font-size:.74rem;max-width:19ch;text-align:right}.board canvas{display:block;width:100%;height:clamp(405px,40vw,545px)}.marker-area{position:absolute;inset:0;pointer-events:none}.marker{position:absolute;transform:translate(-50%,-100%);display:grid;gap:1px;pointer-events:auto;border:1px solid #c7a5a7;border-bottom:3px solid #b76d72;background:#251c2c;color:#fff1df;min-height:42px;min-width:86px;text-align:center;padding:3px 5px;line-height:1.1;font-size:.71rem;white-space:nowrap}.marker b{font-size:.74rem}.marker span{color:#e5c4bb}.marker:hover,.marker[data-over=true]{background:#764746;border-color:#ffe4aa}.marker[data-link=true]{border-color:#8ed2bf;color:#e6fff4}.marker[data-current=true]{outline:2px solid #ffb08c;outline-offset:2px}.marker[data-current=true][data-link=true]{outline-color:#a5e0ce}.map-key{position:absolute;left:15px;bottom:11px;font-size:.72rem;color:#e8c8bd;pointer-events:none}.map-key b{color:var(--sound)}.signal{position:absolute;right:12px;bottom:9px;max-width:64%;text-align:right;color:#ffb59b;font-size:.76rem;font-weight:700;pointer-events:none}.signal[data-kind=linked]{color:var(--sound)}
+.desk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(17px,4vw,49px);padding-block:clamp(19px,3vw,42px)}.desk h2{font:700 clamp(25px,3.5vw,45px)/1.05 var(--display);letter-spacing:-.055em;margin-bottom:9px}.review{border-top:1px solid var(--line);min-height:85px;padding-block:10px}.review strong{color:var(--hot)}.review[data-kind=linked] strong{color:var(--sound)}.review p,.notes p{color:var(--soft);font-size:.88rem;margin-top:4px}.checks{display:grid;gap:3px;list-style:none;padding:0;margin:7px 0 2px;font-size:.78rem}.checks li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:6px;align-items:baseline;color:var(--soft)}.checks b{color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:7px}.subtle,.solid{min-height:42px;padding:6px 9px;border:1px solid #9b7a86;background:transparent;font-size:.82rem}.solid{border-color:var(--paper);background:var(--paper);color:var(--paper-ink);font-weight:700}.progress{padding:9px 0;border-block:1px solid var(--line);color:var(--soft);font-size:.85rem}.progress b{color:var(--ink)}.status{color:var(--sound);font-size:.83rem;margin-top:8px}.status:empty{display:none}.notes details{margin-top:10px;font-size:.84rem}.notes summary{cursor:pointer;font-weight:700}.foot{padding:13px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;font-size:.77rem;color:var(--soft)}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:8px}.work{grid-template-columns:1fr}.rail{border-right:0;border-bottom:1px solid var(--line);padding:9px 8px}.rail p{margin-bottom:6px}.passes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.ticket{padding:5px 4px;min-height:78px;border-left-width:3px}.ticket strong{font-size:.76rem}.ticket span,.ticket small{font-size:.66rem}.board canvas{height:clamp(345px,84vw,455px)}.board-head{padding:8px 9px 0}.board-head p{font-size:.68rem}.board-head small{font-size:.66rem}.map-key{left:9px}.marker{min-width:70px;padding-inline:3px;font-size:.67rem}.marker b{font-size:.68rem}.desk{grid-template-columns:1fr}}
+</style></head>
+<body><a href="#intake" class="skip">Skip to the listing match</a><div class="wrap">
+<header class="mast"><b>NIGHTLINK</b><span>Independent concept for CrowdVolt</span></header>
+<main>
+<section class="hero"><h1>Match the night.</h1><p>A listing can point to the right venue and still send someone to the wrong night. Pair sample discovery listings with the exact ticket they should open.</p></section>
+<section class="work" id="intake" aria-label="Event listing preflight">
+ <aside class="rail"><h2>Discovery listings</h2><p>Drag a ticket to a marquee, or select a ticket and then tap its match.</p><div id="passes" class="passes"></div></aside>
+ <div class="board" id="district">
+  <div class="board-head"><div><h2>Dockside after dark</h2><p>Ticket destination marquees</p></div><small>Fictional district<br>April 16–17, 2027</small></div>
+  <canvas id="scene" aria-hidden="true"></canvas><div id="markers" class="marker-area"></div>
+  <div class="map-key"><b>━━</b> Verified handoff</div><div id="signal" class="signal" aria-hidden="true"></div>
+ </div>
+</section>
+<div class="desk">
+ <section aria-labelledby="match-heading"><h2 id="match-heading">Handoff review</h2><div class="review" id="review" aria-live="polite"></div>
+  <div class="actions"><button id="hold" class="subtle" type="button" disabled>Hold listing</button><button id="undo" class="subtle" type="button" disabled>Undo last decision</button><button id="reset" class="subtle" type="button">Reset batch</button></div></section>
+ <section class="notes" aria-labelledby="batch-heading"><h2 id="batch-heading">Batch status</h2><div class="progress" id="progress" aria-live="polite"></div><button id="export" class="solid" type="button" style="margin-top:10px" disabled>Export verified links</button><p id="status" class="status" role="status"></p>
+  <details><summary>What earns a verified link</summary><p>Match the event series ID, ticketed local date, canonical venue, ticket type, and entry cutoff. The sample event IDs come from both feeds. Venue aliases and ticket labels are normalized by the sample crosswalk. A difference in any field leaves the listing unlinked.</p></details></section>
+</div>
+</main><footer class="foot"><span>Independent concept by Zain Imam. Fictional listings and venues. No affiliation with CrowdVolt or Posh.</span><a href="https://www.crowdvolt.com/blog/crowdvolt-events-on-posh">CrowdVolt’s Posh integration guide ↗</a></footer>
+</div>
+<script>
+"use strict";
+const incoming=[
+ {id:"DISC-184",show:"Signal Garden",series:"SG",date:"2027-04-16",venue:"Pier Nine",tier:"GA",cut:"23:00"},
+ {id:"DISC-209",show:"Signal Garden",series:"SG",date:"2027-04-17",venue:"Pier Nine",tier:"General Admission",cut:null},
+ {id:"DISC-247",show:"Soft Circuit",series:"SC",date:"2027-04-17",venue:"Switchyard",tier:"GA",cut:"22:00"}
+];
+const dest=[
+ {id:"CV-681",short:"Pier 9",show:"Signal Garden",series:"SG",date:"2027-04-16",venue:"Pier 9",tier:"General Admission",cut:"23:00",x:4.25,z:2.85,tone:"#ed977f"},
+ {id:"CV-694",short:"Pier 9",show:"Signal Garden",series:"SG",date:"2027-04-17",venue:"Pier 9",tier:"GA",cut:null,x:8.1,z:2.9,tone:"#ed977f"},
+ {id:"CV-712",short:"Switchyard",show:"Soft Circuit",series:"SC",date:"2027-04-17",venue:"Switchyard",tier:"GA",cut:null,x:8.2,z:7.4,tone:"#c6a1c7"},
+ {id:"CV-725",short:"Annex",show:"Soft Circuit",series:"SC",date:"2027-04-17",venue:"Annex",tier:"GA",cut:"22:00",x:3.12,z:7.1,tone:"#e8b37f"}
+];
+const venue=(s)=>({"pier nine":"pier 9","pier 9":"pier 9"}[s.toLowerCase()]||s.toLowerCase());
+const tier=(s)=>({"general admission":"ga",ga:"ga"}[s.toLowerCase()]||s.toLowerCase());
+const date=(s)=>s.endsWith("16")?"Fri Apr 16":"Sat Apr 17";
+const cutoff=(s)=>s ? (s==="23:00"?"11:00 pm":"10:00 pm")+" cutoff" : "No cutoff";
+function check(source,target){
+ return [
+  ["Event",source.series===target.series,source.show,target.show],
+  ["Night",source.date===target.date,date(source.date),date(target.date)],
+  ["Venue",venue(source.venue)===venue(target.venue),source.venue,target.venue],
+  ["Ticket type",tier(source.tier)===tier(target.tier),source.tier,target.tier],
+  ["Entry cutoff",source.cut===target.cut,cutoff(source.cut),cutoff(target.cut)]
+ ];
+}
+const by=(id)=>document.getElementById(id);
+const canvas=by("scene"),ctx=canvas.getContext("2d"),motion=matchMedia("(prefers-reduced-motion: reduce)");
+let selected=0, target=-1, result=null, decisions=new Map(), history=[], glow=null, frame=0;
+const palette={paper:"#efc5ae",road:"#30273b",roof:"#675066",water:"#261e37"};
+const patios=[
+ {x:2.5,z:2.0,w:2.3,d:1.48,h:1.48,c:"#9d6276"},
+ {x:6.1,z:1.75,w:2.2,d:1.48,h:1.53,c:"#9d6276"},
+ {x:6.82,z:5.74,w:2.45,d:1.62,h:1.22,c:"#7e6487"},
+ {x:1.45,z:5.76,w:2.15,d:1.65,h:1.0,c:"#946947"}
+];
+function note(kind,title,message,checks=[]){result={kind,title,message,checks};}
+function selection(i){
+ selected=i;target=-1;
+ const old=decisions.get(i);
+ if(old?.type==="linked"){
+   target=old.to;
+   note("linked","This handoff is verified.",incoming[i].id+" → "+dest[target].id,check(incoming[i],dest[target]));
+ } else if(old?.type==="held")note("held","This listing is held.","Undo the hold to review it again.");
+ else note("waiting","Choose a destination.",incoming[i].show+" · "+date(incoming[i].date)+" · "+cutoff(incoming[i].cut));
+ refresh();
+}
+function pair(i,j){
+ if(!incoming[i]||!dest[j])return;
+ if(decisions.has(i)){selection(i);return;}
+ selected=i;target=j;
+ const rows=check(incoming[i],dest[j]);
+ const wrong=rows.filter(r=>!r[1]);
+ if(wrong.length){
+  const field=wrong[0];
+  note("blocked","Handoff blocked · "+wrong.map(r=>r[0]).join(" & "),field[0]+" differs. The discovery listing says "+field[2]+". The destination says "+field[3]+".",rows);
+ }else if([...decisions.values()].some(d=>d.type==="linked"&&d.to===j)){
+  note("blocked","Destination already linked.","Undo the existing match before reusing this sample destination.",rows);
+ }else{
+  decisions.set(i,{type:"linked",to:j});history.push(i);glow=motion.matches?null:{j,start:performance.now()};
+  note("linked","Ready to hand off.",incoming[i].id+" → "+dest[j].id+" · all five fields agree.",rows);
+ }
+ refresh();
+}
+function refresh(){
+ const boxes=[...by("passes").children], marks=[...by("markers").children];
+ boxes.forEach((b,i)=>{
+  const entry=decisions.get(i);b.dataset.status=entry?.type||"new";
+  b.setAttribute("aria-pressed",String(selected===i));b.draggable=!entry;
+  b.querySelector("small").textContent=entry?.type==="linked"?"Linked to "+dest[entry.to].id:entry?.type==="held"?"Held for review":cutoff(incoming[i].cut);
+ });
+ marks.forEach((b,i)=>{
+  b.dataset.current=String(target===i);
+  b.dataset.link=String([...decisions.values()].some(r=>r.type==="linked"&&r.to===i));
+ });
+ const linked=[...decisions.values()].filter(d=>d.type==="linked").length;
+ const held=decisions.size-linked;
+ by("progress").innerHTML="<b>"+linked+" verified</b> · "+held+" held · "+(incoming.length-decisions.size)+" to review";
+ by("hold").disabled=selected<0||decisions.has(selected)||result?.kind!=="blocked";
+ by("undo").disabled=!history.length;by("export").disabled=!linked;
+ by("status").textContent="";
+ const review=by("review");
+ review.dataset.kind=result?.kind||"waiting";
+ by("signal").dataset.kind=review.dataset.kind;
+ by("signal").textContent=result?.kind==="waiting" ? "" : result?.title||"";
+ review.replaceChildren();
+ const heading=document.createElement("strong");
+ heading.textContent=result?.title||"Choose a destination.";review.append(heading);
+ const p=document.createElement("p");p.textContent=result?.message||"Signal Garden has two nights at Pier 9.";review.append(p);
+ if(result?.checks.length){
+  const list=document.createElement("ul");list.className="checks";
+  for(const [name,ok,a,b] of result.checks){
+   const li=document.createElement("li"),tag=document.createElement("b"),value=document.createElement("span");
+   tag.textContent=name;value.textContent=ok ? "Matches · "+b : a+" → "+b;
+   li.append(tag,value);list.append(li);
+  }
+  review.append(list);
+ }
+ schedule();
+}
+function schedule(){if(!frame)frame=requestAnimationFrame((t)=>{frame=0;draw(t);});}
+function renderControls(){
+ by("passes").innerHTML=incoming.map((s,i)=>'<button type="button" class="ticket" data-source="'+i+'"><strong>'+s.show+'</strong><span>'+date(s.date)+' · '+s.venue+'</span><small>'+cutoff(s.cut)+'</small></button>').join("");
+ by("markers").innerHTML=dest.map((s,i)=>'<button type="button" class="marker" data-destination="'+i+'" aria-label="'+s.short+', '+s.show+', '+date(s.date)+'"><b>'+s.short+'</b><span>'+date(s.date)+'</span></button>').join("");
+ for(const b of by("passes").children){
+  const i=Number(b.dataset.source);
+  b.addEventListener("click",()=>selection(i));
+  b.addEventListener("dragstart",(event)=>{
+   if(decisions.has(i)){event.preventDefault();return;}
+   event.dataTransfer.setData("text/plain","nightlink:"+i);
+   event.dataTransfer.effectAllowed="link";selection(i);
+  });
+  b.addEventListener("dragend",()=>{for(const mark of by("markers").children)delete mark.dataset.over;});
+ }
+ for(const b of by("markers").children){
+  const j=Number(b.dataset.destination);
+  b.addEventListener("click",()=>pair(selected,j));
+  b.addEventListener("dragover",(event)=>{event.preventDefault();event.dataTransfer.dropEffect="link";b.dataset.over="true";});
+  b.addEventListener("dragleave",()=>delete b.dataset.over);
+  b.addEventListener("drop",(event)=>{
+   event.preventDefault();delete b.dataset.over;
+   const m=/^nightlink:([0-2])$/.exec(event.dataTransfer.getData("text/plain"));
+   if(m)pair(Number(m[1]),j);
+  });
+ }
+}
+function draw(t){
+ const box=canvas.getBoundingClientRect(),w=box.width,h=box.height,dpr=Math.min(devicePixelRatio,2);
+ if(!w||!h)return;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const s=Math.min(w/13.5,h/9.3), cx=w*.50, cy=h*.48;
+ const project=(x,y,z)=>[cx+s*((x-5.1)*.94-(z-4.8)*.50),cy+s*((x-5.1)*.27+(z-4.8)*.48-y*.84)];
+ const poly=(points,fill,stroke,width=1,close=true)=>{
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  if(close)ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+ };
+ const shape=(points,fill,stroke,width,close)=>poly(points.map(v=>project(...v)),fill,stroke,width,close);
+ const flat=(x,y,z,bw,bd,c,stroke)=>shape([[x,y,z],[x+bw,y,z],[x+bw,y,z+bd],[x,y,z+bd]],c,stroke);
+ flat(-7,-.43,-7,24,23,palette.water);
+ for(let k=0;k<23;k++){
+  const z=k*.74-4;
+  const pts=Array.from({length:25},(_,i)=>[i*.80-4,-.40,z+Math.sin(i*.51+k*.7)*.17]);
+  shape(pts,null,"#b299ab28",.85,false);
+ }
+ flat(.0,-.22,.0,10.8,9.3,"#171320");flat(.0,0,.0,10.8,9.3,"#45334b","#75516a");
+ flat(.15,.009,.25,10.2,1.06,palette.road);
+ flat(.15,.009,4.32,10.2,.94,palette.road);
+ flat(4.8,.01,.25,1.0,8.8,palette.road);
+ flat(.22,.01,8.1,10.15,.89,palette.road);
+ for(const z of [.76,4.77,8.55]){
+  ctx.setLineDash([4,4]);shape([[.21,.02,z],[10.3,.02,z]],null,"#edb27a70",1,false);ctx.setLineDash([]);
+ }
+ const shade=(hex,n)=>{
+  const c=parseInt(hex.slice(1),16);
+  return "rgb("+[c>>16,(c>>8)&255,c&255].map(x=>Math.round(Math.min(255,x*n))).join(",")+")";
+ };
+ const volume=(x,z,bw,hh,bd,c)=>{
+  const corners=[[x,0,z],[x+bw,0,z],[x+bw,0,z+bd],[x,0,z+bd],[x,hh,z],[x+bw,hh,z],[x+bw,hh,z+bd],[x,hh,z+bd]];
+  for(const [idx,n] of [[[3,2,6,7],.73],[[1,2,6,5],.62],[[4,5,6,7],1.12]])shape(idx.map(i=>corners[i]),shade(c,n),"#20182a");
+ };
+ const blocks=[...patios,{x:.2,z:2.25,w:1.6,d:1.18,h:.76,c:"#65556e"},{x:9.6,z:2.95,w:.72,d:1.2,h:1.06,c:"#6a5271"},{x:.39,z:5.59,w:.75,d:1.69,h:.66,c:"#705470"},{x:9.43,z:5.47,w:.97,d:1.92,h:.95,c:"#685676"}];
+ blocks.sort((a,b)=>a.x*.3+a.z-(b.x*.3+b.z)).forEach(p=>{
+  volume(p.x,p.z,p.w,p.h,p.d,p.c);
+  const windows=Math.max(2,Math.floor(p.w*3));
+  for(let i=0;i<windows;i++){
+   const x=p.x+.13+i*(p.w-.18)/windows,z=p.z+p.d+.02,y=p.h*.64;
+   shape([[x,y,z],[x+.12,y,z],[x+.12,y+.10,z],[x,y+.10,z]],i%3?"#e3ac79":"#d990ab");
+  }
+  if(p.w>1.9)flat(p.x+.25,p.h+.007,p.z+.24,p.w-.50,p.d-.48,palette.roof);
+ });
+ for(const [x,z] of [[.63,.62],[3.32,4.54],[6.17,4.52],[9.9,8.65],[5.28,7.42],[10.02,.69]]){
+  const point=project(x,.34,z);ctx.beginPath();ctx.arc(point[0],point[1],2.65,0,Math.PI*2);ctx.fillStyle="#ffd292";ctx.fill();
+  shape([[x,0,z],[x,.33,z]],null,"#c7a091",1.1,false);
+ }
+ const origin=project(5.23,.026,4.78);
+ const pins=dest.map(d=>project(d.x,.24,d.z));
+ for(const [i,pin] of pins.entries()){
+  const mark=by("markers").children[i], x=Math.max(39,Math.min(w-39,pin[0])),y=Math.max(95,Math.min(h-30,pin[1]));
+  mark.style.left=x+"px";mark.style.top=y+"px";
+  const linked=[...decisions.values()].some(d=>d.type==="linked"&&d.to===i);
+  poly([origin,[origin[0],pin[1]],pin],null,linked?"#ace8d1":"#c3a0a863",linked?2.1:1.0,false);
+  ctx.beginPath();ctx.arc(pin[0],pin[1],4,0,Math.PI*2);ctx.fillStyle=linked?"#adead5":dest[i].tone;ctx.fill();
+ }
+ if(glow&&!motion.matches){
+  const f=Math.min(1,(t-glow.start)/590), pin=pins[glow.j],y1=Math.max(0,f);
+  const corner=[origin[0],pin[1]];
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const dot=y1<.5 ? [origin[0],lerp(origin[1],corner[1],y1*2)] : [lerp(corner[0],pin[0],(y1-.5)*2),pin[1]];
+  ctx.beginPath();ctx.arc(dot[0],dot[1],5,0,Math.PI*2);ctx.fillStyle="#d5ffe6";ctx.fill();
+  if(f<1)schedule();else glow=null;
+ }
+}
+by("hold").addEventListener("click",()=>{
+ if(decisions.has(selected)||result?.kind!=="blocked")return;
+ decisions.set(selected,{type:"held"});history.push(selected);
+ note("held","Held for review.","The selected listing will stay out of the verified-link export.");refresh();
+});
+by("undo").addEventListener("click",()=>{
+ const last=history.pop();
+ if(last===undefined)return;
+ decisions.delete(last);glow=null;selection(last);
+});
+by("reset").addEventListener("click",()=>{decisions.clear();history=[];glow=null;selection(0);});
+by("export").addEventListener("click",()=>{
+ const rows=[["Discovery ID","Destination ID","Event","Local date","Canonical venue","Ticket type","Entry cutoff"]];
+ for(const [i,d] of decisions){
+  if(d.type!=="linked")continue;
+  const s=incoming[i],r=dest[d.to];
+  rows.push([s.id,r.id,s.show,s.date,r.venue,"General admission",r.cut||"none"]);
+ }
+ if(rows.length<2)return;
+ const csv=rows.map(row=>row.map(value=>'"'+value.replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="nightlink-verified-handoffs.csv";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);by("status").textContent=(rows.length-1)+" verified links exported.";
+});
+renderControls();selection(0);new ResizeObserver(schedule).observe(canvas);
+</script></body></html>
