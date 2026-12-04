@@ -9,8 +9,8 @@
 :root{color-scheme:light;--bg:#e8def3;--ink:#25213b;--lav:#cbc0df;--paper:#faf6ee;--acid:#f6ed81;--red:#d34b32;--mono:ui-monospace,Consolas,monospace;--sans:'Arial',system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 var(--sans)}a,button{color:inherit}button{font:inherit}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #4025bb;outline-offset:4px}a{text-underline-offset:4px}.label{font:600 11px/1.5 var(--mono);letter-spacing:.10em;text-transform:uppercase}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(18px,5vw,80px);border-bottom:1px solid #33264d50}.mark{display:flex;align-items:center;gap:9px;letter-spacing:-.04em;text-decoration:none;font-size:20px;font-weight:750}.mark i{width:19px;height:19px;border:1px solid;border-radius:4px;position:relative;transform:rotate(-10deg)}.mark i::after{content:"";position:absolute;inset:6px 4px 7px;border-inline:2px solid}.head-link{font-size:13px}
-.intro{padding:clamp(27px,4.3vw,70px) clamp(18px,5vw,80px) 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,20rem);column-gap:24px;align-items:end}.intro .label{grid-column:1/-1;margin:0 0 9px}.intro h1{font-size:clamp(3.5rem,9.6vw,10.4rem);font-weight:760;letter-spacing:-.10em;line-height:.85;margin:0 0 9px}.intro h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.09em;color:#522f79}.try-view{display:inline-block;margin-top:8px;font-size:.82em;font-weight:700;text-decoration-thickness:1px}.intro .brief{margin:0 0 10px;max-width:33ch;font-size:clamp(14px,1.45vw,19px);line-height:1.36}
-.stage{position:relative;isolation:isolate;height:clamp(420px,61vw,705px);overflow:hidden;background:radial-gradient(ellipse at 52% 44%,#f0e9f5 0%,#dfd3eb 58%,#cdc0df 100%)}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-5px}.stage canvas:active{cursor:grabbing}.stage[data-view]:not([data-view=orbit]) canvas{cursor:default}.hud{position:absolute;top:23px;left:clamp(18px,5vw,80px);pointer-events:none}.hud strong{display:block;margin:4px 0 0;font-size:17px}.stage[data-view]:not([data-view=orbit]) .hud{background:#eee5f5e8;padding:9px 13px;border-left:2px solid var(--ink);top:16px}.stage-mark{position:absolute;bottom:16px;right:clamp(15px,5vw,80px);font:11px/1.45 var(--mono);background:#ede5f3e8;padding:6px 10px;pointer-events:none}.orbit-tools{position:absolute;bottom:18px;left:clamp(18px,5vw,80px);display:flex;align-items:center;gap:5px}.orbit-tools button,.reset{border:1px solid #514665;background:#ebdff3;padding:6px 11px;min-height:38px;cursor:pointer}.orbit-tools button:hover,.reset:hover{background:white}
+.intro{padding:clamp(27px,3.3vw,58px) clamp(18px,5vw,80px) 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,20rem);column-gap:24px;align-items:end}.intro .label{grid-column:1/-1;margin:0 0 9px}.intro h1{font-size:clamp(3.5rem,7.35vw,8.8rem);font-weight:760;letter-spacing:-.10em;line-height:.85;margin:0 0 9px}.intro h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.09em;color:#522f79}.try-view{display:inline-block;margin-top:8px;font-size:.82em;font-weight:700;text-decoration-thickness:1px}.intro .brief{margin:0 0 10px;max-width:33ch;font-size:clamp(14px,1.45vw,19px);line-height:1.36}
+.stage{position:relative;isolation:isolate;height:clamp(420px,44vw,625px);overflow:hidden;background:radial-gradient(ellipse at 52% 44%,#f0e9f5 0%,#dfd3eb 58%,#cdc0df 100%)}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-5px}.stage canvas:active{cursor:grabbing}.stage[data-view]:not([data-view=orbit]) canvas{cursor:default}.hud{position:absolute;top:23px;left:clamp(18px,5vw,80px);pointer-events:none}.hud strong{display:block;margin:4px 0 0;font-size:17px}.stage[data-view]:not([data-view=orbit]) .hud{background:#eee5f5e8;padding:9px 13px;border-left:2px solid var(--ink);top:16px}.stage-mark{position:absolute;bottom:16px;right:clamp(15px,5vw,80px);font:11px/1.45 var(--mono);background:#ede5f3e8;padding:6px 10px;pointer-events:none}.orbit-tools{position:absolute;bottom:18px;left:clamp(18px,5vw,80px);display:flex;align-items:center;gap:5px}.orbit-tools button,.reset{border:1px solid #514665;background:#ebdff3;padding:6px 11px;min-height:38px;cursor:pointer}.orbit-tools button:hover,.reset:hover{background:white}
 .controls{padding:0 clamp(18px,5vw,80px) clamp(26px,4vw,58px);background:var(--bg)}.sightline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #716582;gap:0}.sightline button{min-height:64px;padding:9px clamp(7px,1.7vw,23px);text-align:left;border:0;border-right:1px solid #716582;background:none;cursor:pointer;line-height:1.15}.sightline button:last-child{border-right:0}.sightline button:hover,.places button:hover{background:#f2e9fa}.sightline button[aria-pressed=true]{background:var(--ink);color:#f5edf9}.sightline small{font:10px var(--mono);display:block;margin-bottom:5px}.sightline b{font-size:clamp(14px,2vw,23px)}.context{display:grid;grid-template-columns:1.1fr 1fr;gap:17px 45px;align-items:center;padding:17px 0 0}.context p{margin:0}.places{display:flex;gap:7px;flex-wrap:wrap}.places button{min-height:40px;border:1px solid #716582;background:transparent;padding:7px 10px;cursor:pointer}.places button[aria-pressed=true]{background:var(--acid);border-color:var(--ink)}.places button strong{font-size:13px}.feedback{line-height:1.45}
 .report{background:var(--acid);border-top:1px solid #746337;padding:clamp(36px,7vw,105px) clamp(18px,5vw,80px)}.report-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:25px clamp(25px,7vw,110px);align-items:start}.report h2{font-size:clamp(2.7rem,7vw,7.4rem);line-height:.85;letter-spacing:-.09em;margin:10px 0 20px}.report p{max-width:44ch;margin:0 0 15px}.report table{border-collapse:collapse;width:100%;font-size:14px}.report th,.report td{border-bottom:1px solid #777053;padding:10px 9px 10px 0;text-align:left;vertical-align:top}.report th{font:600 11px var(--mono)}.report td:first-child{width:37%}.report th:first-child{width:37%}.report .best{font-weight:700}.report .best th,.report .best td{background:#fff7b8}.report details{font-size:14px;margin-top:15px;max-width:57ch}.report summary{cursor:pointer}.report details p{margin:7px 0 0}.replay{display:inline-block;margin-top:7px}.export{border:1px solid var(--ink);background:var(--ink);color:#fff8dd;cursor:pointer;padding:8px 14px;min-height:42px}.export:hover{background:#483f61}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ink);color:#f1e7f9;padding:15px clamp(18px,5vw,80px);font-size:12px}
@@ -29,7 +29,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;backgr
   </div>
   <div class="stage" data-view="orbit" id="room">
     <canvas aria-label="Interactive 3D model of a living room. Use left and right arrow keys to rotate the room view, or use the view controls below." tabindex="0"></canvas>
-    <div class="hud"><span class="label" id="view-name">Room view</span><strong id="view-status">Drag to look around</strong></div>
+    <div class="hud"><span class="label" id="view-name">Room view</span><strong id="view-status">Drag to orbit · Select A, B or C</strong></div>
     <div class="orbit-tools" id="orbit-tools"><button type="button" id="turn-left" aria-label="Rotate room left">←</button><button type="button" id="turn-right" aria-label="Rotate room right">→</button><span class="label">Orbit the room</span></div>
     <div class="stage-mark" id="stage-mark">Orange wallet · Coffee table</div>
   </div>
@@ -100,6 +100,7 @@ const normal=a=>times(a,1/Math.hypot(...a));
 let view="orbit",place="aisle",angle=.62,pitch=.47;
 let width=0,height=0,dpr=1,frame=0,drag=null,current=null;
 let still;
+let hitTargets=[];
 
 function eye(key,type) {
   const p=places[key];
@@ -180,15 +181,22 @@ canvas.addEventListener("keydown",e=>{
 });
 canvas.addEventListener("pointerdown",e=>{
   if(view!=="orbit"||e.button!==0||drag)return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove",e=>{
   if(e.pointerId!==drag?.id)return;
+  drag.moved+=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
   angle-=(e.clientX-drag.x)*.009;
   if(e.pointerType!=="touch")pitch=Math.max(.22,Math.min(.94,pitch+(e.clientY-drag.y)*.005));
   drag.x=e.clientX;drag.y=e.clientY;
   schedule();
+});
+canvas.addEventListener("pointerup",e=>{
+  if(e.pointerId!==drag?.id||drag.moved>6)return;
+  const rect=canvas.getBoundingClientRect();
+  const hit=hitTargets.find(p=>Math.hypot(e.clientX-rect.left-p.x,e.clientY-rect.top-p.y)<=p.r);
+  if(hit){place=hit.key;view="robot";update();}
 });
 for(const type of ["pointerup","pointercancel","lostpointercapture"]) canvas.addEventListener(type,e=>{if(e.pointerId===drag?.id)drag=null;});
 
@@ -368,6 +376,7 @@ function robot() {
   return parts.map(prepare);
 }
 function markers(cam) {
+  hitTargets=[];
   if(view==="orbit"){
     ctx.font="600 11px monospace";ctx.textBaseline="middle";ctx.textAlign="center";
     const size=width<620?12:16;
@@ -375,6 +384,7 @@ function markers(cam) {
       const model=worldPoint([p.x,.06,p.z+.28],cam);
       if(model[2]<.14)continue;
       const [x,y]=screen(model,cam);
+      hitTargets.push({key,x,y,r:size+5});
       ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fillStyle=place===key?"#332849":"#eee2f5";ctx.fill();
       ctx.fillStyle=place===key?"#f9e985":"#332849";ctx.fillText(key==="left"?"A":key==="aisle"?"B":"C",x,y+.5);
     }
