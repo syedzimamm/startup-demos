@@ -9,7 +9,7 @@
 :root{color-scheme:light;--bg:#e8def3;--ink:#25213b;--lav:#cbc0df;--paper:#faf6ee;--acid:#f6ed81;--red:#d34b32;--mono:ui-monospace,Consolas,monospace;--sans:'Arial',system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 var(--sans)}a,button{color:inherit}button{font:inherit}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #4025bb;outline-offset:4px}a{text-underline-offset:4px}.label{font:600 11px/1.5 var(--mono);letter-spacing:.10em;text-transform:uppercase}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(18px,5vw,80px);border-bottom:1px solid #33264d50}.mark{display:flex;align-items:center;gap:9px;letter-spacing:-.04em;text-decoration:none;font-size:20px;font-weight:750}.mark i{width:19px;height:19px;border:1px solid;border-radius:4px;position:relative;transform:rotate(-10deg)}.mark i::after{content:"";position:absolute;inset:6px 4px 7px;border-inline:2px solid}.head-link{font-size:13px}
-.intro{padding:clamp(27px,4.3vw,70px) clamp(18px,5vw,80px) 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,20rem);column-gap:24px;align-items:end}.intro .label{grid-column:1/-1;margin:0 0 9px}.intro h1{font-size:clamp(3.5rem,9.6vw,10.4rem);font-weight:760;letter-spacing:-.10em;line-height:.85;margin:0 0 9px}.intro h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.09em;color:#522f79}.intro .brief{margin:0 0 10px;max-width:33ch;font-size:clamp(14px,1.45vw,19px);line-height:1.36}
+.intro{padding:clamp(27px,4.3vw,70px) clamp(18px,5vw,80px) 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,20rem);column-gap:24px;align-items:end}.intro .label{grid-column:1/-1;margin:0 0 9px}.intro h1{font-size:clamp(3.5rem,9.6vw,10.4rem);font-weight:760;letter-spacing:-.10em;line-height:.85;margin:0 0 9px}.intro h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.09em;color:#522f79}.try-view{display:inline-block;margin-top:8px;font-size:.82em;font-weight:700;text-decoration-thickness:1px}.intro .brief{margin:0 0 10px;max-width:33ch;font-size:clamp(14px,1.45vw,19px);line-height:1.36}
 .stage{position:relative;isolation:isolate;height:clamp(420px,61vw,705px);overflow:hidden;background:radial-gradient(ellipse at 52% 44%,#f0e9f5 0%,#dfd3eb 58%,#cdc0df 100%)}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-5px}.stage canvas:active{cursor:grabbing}.stage[data-view]:not([data-view=orbit]) canvas{cursor:default}.hud{position:absolute;top:23px;left:clamp(18px,5vw,80px);pointer-events:none}.hud strong{display:block;margin:4px 0 0;font-size:17px}.stage[data-view]:not([data-view=orbit]) .hud{background:#eee5f5e8;padding:9px 13px;border-left:2px solid var(--ink);top:16px}.stage-mark{position:absolute;bottom:16px;right:clamp(15px,5vw,80px);font:11px/1.45 var(--mono);background:#ede5f3e8;padding:6px 10px;pointer-events:none}.orbit-tools{position:absolute;bottom:18px;left:clamp(18px,5vw,80px);display:flex;align-items:center;gap:5px}.orbit-tools button,.reset{border:1px solid #514665;background:#ebdff3;padding:6px 11px;min-height:38px;cursor:pointer}.orbit-tools button:hover,.reset:hover{background:white}
 .controls{padding:0 clamp(18px,5vw,80px) clamp(26px,4vw,58px);background:var(--bg)}.sightline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #716582;gap:0}.sightline button{min-height:64px;padding:9px clamp(7px,1.7vw,23px);text-align:left;border:0;border-right:1px solid #716582;background:none;cursor:pointer;line-height:1.15}.sightline button:last-child{border-right:0}.sightline button:hover,.places button:hover{background:#f2e9fa}.sightline button[aria-pressed=true]{background:var(--ink);color:#f5edf9}.sightline small{font:10px var(--mono);display:block;margin-bottom:5px}.sightline b{font-size:clamp(14px,2vw,23px)}.context{display:grid;grid-template-columns:1.1fr 1fr;gap:17px 45px;align-items:center;padding:17px 0 0}.context p{margin:0}.places{display:flex;gap:7px;flex-wrap:wrap}.places button{min-height:40px;border:1px solid #716582;background:transparent;padding:7px 10px;cursor:pointer}.places button[aria-pressed=true]{background:var(--acid);border-color:var(--ink)}.places button strong{font-size:13px}.feedback{line-height:1.45}
 .report{background:var(--acid);border-top:1px solid #746337;padding:clamp(36px,7vw,105px) clamp(18px,5vw,80px)}.report-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:25px clamp(25px,7vw,110px);align-items:start}.report h2{font-size:clamp(2.7rem,7vw,7.4rem);line-height:.85;letter-spacing:-.09em;margin:10px 0 20px}.report p{max-width:44ch;margin:0 0 15px}.report table{border-collapse:collapse;width:100%;font-size:14px}.report th,.report td{border-bottom:1px solid #777053;padding:10px 9px 10px 0;text-align:left;vertical-align:top}.report th{font:600 11px var(--mono)}.report td:first-child{width:37%}.report th:first-child{width:37%}.report .best{font-weight:700}.report .best th,.report .best td{background:#fff7b8}.report details{font-size:14px;margin-top:15px;max-width:57ch}.report summary{cursor:pointer}.report details p{margin:7px 0 0}.replay{display:inline-block;margin-top:7px}.export{border:1px solid var(--ink);background:var(--ink);color:#fff8dd;cursor:pointer;padding:8px 14px;min-height:42px}.export:hover{background:#483f61}
@@ -25,9 +25,9 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;backgr
   <div class="intro">
     <p class="label">An independent concept for Tuesday Labs</p>
     <h1 id="title">Where’s the <em>wallet?</em></h1>
-    <p class="brief">You know where you left it. See what a home robot can spot from the same room.</p>
+    <p class="brief">You know where you left it. See what a home robot can spot from the same room.<br><a class="try-view" id="try-robot" href="#room">Switch to robot eye ↓</a></p>
   </div>
-  <div class="stage" data-view="orbit">
+  <div class="stage" data-view="orbit" id="room">
     <canvas aria-label="Interactive 3D model of a living room. Use left and right arrow keys to rotate the room view, or use the view controls below." tabindex="0"></canvas>
     <div class="hud"><span class="label" id="view-name">Room view</span><strong id="view-status">Drag to look around</strong></div>
     <div class="orbit-tools" id="orbit-tools"><button type="button" id="turn-left" aria-label="Rotate room left">←</button><button type="button" id="turn-right" aria-label="Rotate room right">→</button><span class="label">Orbit the room</span></div>
@@ -41,9 +41,9 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;backgr
     </div>
     <div class="context">
       <div class="places" role="group" aria-label="Camera position">
-        <button type="button" data-place="left" aria-pressed="false"><strong>By the sofa</strong></button>
-        <button type="button" data-place="aisle" aria-pressed="true"><strong>At the rug</strong></button>
-        <button type="button" data-place="right" aria-pressed="false"><strong>By the lamp</strong></button>
+        <button type="button" data-place="left" aria-pressed="false"><strong>A · By the sofa</strong></button>
+        <button type="button" data-place="aisle" aria-pressed="true"><strong>B · At the rug</strong></button>
+        <button type="button" data-place="right" aria-pressed="false"><strong>C · By the lamp</strong></button>
       </div>
       <p class="feedback" id="feedback" role="status"></p>
     </div>
@@ -63,7 +63,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;backgr
         <thead><tr><th scope="col">Position</th><th scope="col">Robot eye</th><th scope="col">Your eye</th></tr></thead>
         <tbody id="report-rows"></tbody>
       </table>
-      <details><summary>How visibility is measured</summary><p>Nine rays sample the wallet’s front and upper edges. A ray counts when it reaches the wallet before intersecting the books. This fictional room models line of sight with fixed camera positions and height. A clear sightline says nothing about grasping or reaching the wallet.</p></details>
+      <details><summary>How visibility is measured</summary><p>Nine rays sample different points across the front of the wallet. A ray counts when it reaches the wallet before intersecting the books. This fictional room models line of sight with fixed camera positions and height. A clear sightline says nothing about grasping or reaching the wallet.</p></details>
     </div>
   </div>
 </section>
@@ -83,10 +83,10 @@ const places = {
 };
 const eyes = {robot:1.02,human:1.72};
 const bookPile = [
-  {min:[-.30,.86,.48],max:[.88,.97,.97],color:"#7563aa"},
-  {min:[-.17,.97,.53],max:[.96,1.09,.96],color:"#627d69"},
-  {min:[-.24,1.09,.52],max:[.83,1.20,.95],color:"#d0a050"},
-  {min:[-.28,1.20,.55],max:[.76,1.29,.97],color:"#665073"}
+  {min:[-.30,.86,.63],max:[.88,.93,1.12],color:"#7563aa"},
+  {min:[-.17,.93,.68],max:[.96,1.01,1.11],color:"#627d69"},
+  {min:[-.24,1.01,.67],max:[.83,1.09,1.10],color:"#d0a050"},
+  {min:[-.28,1.09,.70],max:[.76,1.16,1.12],color:"#665073"}
 ];
 const wallet = {min:[.54,.86,-.28],max:[1.06,1.045,.02],color:"#f06443"};
 const samples=[.59,.80,1.01].flatMap(x=>[.91,.965,1.023].map(y=>[x,y,.021]));
@@ -148,6 +148,7 @@ function update() {
   byId("report-copy").textContent=best.name+" gives the clearest robot view in this room. The camera sees "+best.robot+" of "+samples.length+" sampled points there.";
   schedule();
 }
+byId("try-robot").onclick=()=>{view="robot";place="aisle";update();};
 for (const b of document.querySelectorAll("button[data-view]")) b.onclick=()=>{view=b.dataset.view;update();};
 for (const b of document.querySelectorAll("[data-place]")) b.onclick=()=>{place=b.dataset.place;if(view==="orbit")view="robot";update();};
 byId("report-rows").replaceChildren(...report.map(row=>{
@@ -333,7 +334,7 @@ function roomWalls(cam){
     [[-4.2,0,-3.15],[4.2,0,-3.15],[4.2,2.55,-3.15],[-4.2,2.55,-3.15]],
     [[-4.2,0,-3.15],[-4.2,0,3.28],[-4.2,2.55,3.28],[-4.2,2.55,-3.15]]
   ]){
-    const front=dot(cross(sub(b,a),sub(c,a)),sub(cam.position,a))>0;
+    const front=dot(cross(sub(b,a),sub(c,a)),sub(cam.position,a))*(b[0]!==a[0]?1:-1)>0;
     if(!front)continue;
     const pts=nearClip([a,b,c,d].map(p=>worldPoint(p,cam)));
     quad(pts.map(p=>screen(p,cam)),"#cfbcdd","#a590b9");
@@ -378,7 +379,9 @@ function markers(cam) {
       ctx.fillStyle=place===key?"#f9e985":"#332849";ctx.fillText(key==="left"?"A":key==="aisle"?"B":"C",x,y+.5);
     }
   } else if(visibleSamples(place,view).length){
-    const point=screen(worldPoint([.80,.97,.021],cam),cam);
+    const seen=visibleSamples(place,view);
+    const center=times(seen.reduce((sum,point)=>add(sum,point),[0,0,0]),1/seen.length);
+    const point=screen(worldPoint(center,cam),cam);
     ctx.strokeStyle="#fff2a0";ctx.lineWidth=2.5;
     const [x,y]=point;
     const k=Math.max(19,Math.min(42,height*.055));
@@ -401,7 +404,11 @@ function draw(){
     shadow.addColorStop(0,"#60467967");shadow.addColorStop(1,"#60467900");
     ctx.fillStyle=shadow;ctx.fillRect(-rad,-rad,rad*2,rad*2);ctx.restore();
   }
-  roomWalls(cam);drawObjects(flooring,cam);
+  roomWalls(cam);
+  drawObjects(flooring.slice(0,1),cam);
+  drawObjects(flooring.slice(1,69),cam);
+  drawObjects(flooring.slice(69,70),cam);
+  drawObjects(flooring.slice(70),cam);
   drawObjects(view==="orbit"?objects.concat(robot()):objects,cam);
   markers(cam);
   ctx.fillStyle=still;ctx.fillRect(0,0,width,height);
