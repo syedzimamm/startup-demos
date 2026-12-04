@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Branch & Bloom | Independent renderlet concept</title><link rel="icon" href="data:,"><style>:root{--bg:#f3ebdf;--ink:#292034;--muted:#554766;--rule:#b6a6b8;--scene:#251a31;--accent:#f4b5c1;--warm:#7a395e;--display:"Georgia",Georgia,serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Aptos","Trebuchet MS",sans-serif}h1,h2,p{margin:0}a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:4px}.wrap{width:min(100%,1410px);margin:auto;padding-inline:clamp(16px,5vw,68px)}.mast{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:57px;border-bottom:1px solid var(--rule);font-size:.8rem}.mast b{font-size:1rem}.mast span{color:var(--muted);text-align:right}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,19rem);align-items:end;gap:18px;padding-block:clamp(23px,3.8vw,55px) clamp(18px,2.5vw,30px)}.hero h1{font:700 clamp(42px,7vw,97px)/.94 var(--display);letter-spacing:-.067em}.hero p{color:var(--muted);font-size:.93rem}.stage{background:var(--scene);position:relative;color:#fff5df}.stage canvas{display:block;width:100%;height:clamp(330px,38vw,485px);touch-action:pan-y;outline-offset:-4px}.stage-head{position:absolute;z-index:1;display:flex;justify-content:space-between;align-items:start;inset:0 0 auto;padding:12px 13px;gap:7px;pointer-events:none}.stage-head p{font-size:.79rem}.stage-head div{display:flex;gap:4px}.stage-head button{pointer-events:auto;background:#202621;color:#fff7e8;border:1px solid #a8a696;padding:5px 8px;min-height:34px;font-size:.76rem}.stage-head button[aria-pressed=true]{color:#25211c;background:var(--accent);border-color:var(--accent);font-weight:700}.scene-note{position:absolute;left:13px;bottom:9px;font-size:.74rem;pointer-events:none;color:#ede5d7}.controlbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;padding:10px 0 12px;border-bottom:1px solid var(--rule)}.controlbar label{display:flex;justify-content:space-between;gap:5px;font-size:.8rem;font-weight:700}.controlbar input{width:100%;height:29px;display:block;margin:0;accent-color:var(--warm)}.action,.subtle{min-height:37px;padding:5px 9px;border:1px solid var(--rule);background:transparent;font-size:.8rem}.action{background:var(--ink);color:var(--bg);font-weight:700}.detail{display:grid;grid-template-columns:1fr .85fr;gap:clamp(18px,5vw,60px);padding-block:25px}.detail h2{font:700 clamp(23px,3.4vw,40px)/1.06 var(--display);letter-spacing:-.04em;margin-bottom:8px}.detail p{font-size:.9rem;color:var(--muted);max-width:57ch}.detail strong{color:var(--ink)}.register{display:grid;border-top:1px solid var(--rule)}.register button{text-align:left;min-height:42px;border:0;border-bottom:1px solid var(--rule);padding:5px 7px;background:none;font-size:.86rem}.register button[aria-pressed=true]{box-shadow:inset 3px 0 var(--warm);font-weight:700}.method,.foot{border-top:1px solid var(--rule);padding:11px 0;color:var(--muted);font-size:.81rem}.method summary{font-weight:700;cursor:pointer;color:var(--ink)}.method p{margin-top:6px;max-width:87ch}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-bottom:24px}.feedback{margin-top:5px}.feedback:empty{display:none}.skip{position:absolute;top:-100px;left:10px;padding:7px;background:var(--bg)}.skip:focus{top:7px;z-index:3}body.ultra .hero h1{font-family:"Franklin Gothic Medium","Trebuchet MS",sans-serif}body.renderlet .hero h1{font-weight:400}body.ultra .stage canvas{height:clamp(325px,36vw,455px)}@media(max-width:660px){.hero,.detail{grid-template-columns:1fr;gap:9px}.hero p{max-width:55ch}.stage canvas,body.ultra .stage canvas{height:clamp(270px,75vw,400px)}.stage-head{padding:8px}.stage-head p{font-size:.69rem}.stage-head button{font-size:.68rem;padding-inline:5px}.scene-note{left:8px;font-size:.67rem;max-width:92%}.controlbar{grid-template-columns:1fr 1fr;gap:5px 10px}.controlbar button{justify-self:start}.detail{gap:18px}.detail h2{margin-bottom:6px}}</style></head><body class="renderlet"><a class="skip" href="#scene">Skip to visual</a><div class="wrap"><header class="mast"><b>Branch & Bloom</b><span>Independent concept for renderlet</span></header><main><div class="hero"><h1>Let one rule grow a world.</h1><p>Grow a whole field from a small set of procedural rules. Change the branching depth and compare the same scene as a silhouette or a wireframe.</p></div><section class="stage" aria-label="Procedural study · Seed 24"><div class="stage-head"><p>Procedural study · Seed 24</p><div id="modes"></div></div><canvas id="scene" role="img" aria-label="Procedural study · Seed 24. Interactive controls are below." tabindex="0">The visual results appear in the review section below.</canvas><p class="scene-note">Drag the scenery to shift the viewpoint. Arrow keys work when the scene has focus.</p></section><div class="controlbar"><div><label for="main">Branching depth <output id="v1" for="main"></output></label><input id="main" type="range" min="2" max="7" value="5"></div><div><label for="extra">Branch spread <output id="v2" for="extra"></output></label><input id="extra" type="range" min="12" max="55" value="29"></div><button type="button" id="reset" class="subtle">Reset view</button></div><section class="detail"><div><h2>Geometry from a rule</h2><p id="outcome" aria-live="polite"></p><p id="item"></p><div style="margin-top:9px"><button class="action" id="export" type="button">Export scene note</button> <button class="subtle" id="play" type="button" hidden>Play shift</button></div><p id="feedback" class="feedback" role="status"></p></div><div><h2>Specimens to isolate</h2><div class="register" id="register"></div></div></section><details class="method"><summary>How the example works</summary><p>Each specimen starts with a trunk. Each tip splits into two shorter branches at each level. All specimens share the selected depth and spread, with deterministic variation in proportions and tilt. The geometry budget is the number of branches drawn. This independent demo uses Canvas.</p></details></main><footer class="foot"><span>Independent concept by Zain Imam. Fictional inputs. No affiliation with renderlet.</span><a href="https://www.renderlet.com/">renderlet product reference ↗</a></footer></div><script>"use strict";const cfg={"slug":"renderlet","title":"Branch & Bloom","company":"renderlet","h":"Let one rule grow a world.","intro":"Grow a whole field from a small set of procedural rules. Change the branching depth and compare the same scene as a silhouette or a wireframe.","scene":"Procedural study · Seed 24","theme":["#f3ebdf","#292034","#554766","#b6a6b8","#251a31","#f4b5c1","#7a395e"],"font":"Georgia","step":"Branching depth","min":2,"max":7,"val":5,"unit":" levels","extra":"Branch spread","emin":12,"emax":55,"eval":29,"eunit":"°","modes":["Silhouette","Wireframe"],"tip":"Drag the scenery to shift the viewpoint. Arrow keys work when the scene has focus.","sections":["Geometry from a rule","Specimens to isolate"],"src":"https://www.renderlet.com/","method":"Each specimen starts with a trunk. Each tip splits into two shorter branches at each level. All specimens share the selected depth and spread, with deterministic variation in proportions and tilt. The geometry budget is the number of branches drawn. This independent demo uses Canvas.","labels":["A · Bankside","B · Canopy","C · Ridge"]};
+const el=id=>document.getElementById(id);
+const cv=el("scene"),ctx=cv.getContext("2d"), a=el("main"), b=el("extra");
+let mode=0, chosen=-1, view=0, drag=null, ticket=0, hits=[], playback=0;
+let dims={w:1,h:1};
+const set=(s,id)=>{el(id).textContent=s;};
+const val=()=>[Number(a.value),Number(b.value)];
+const n=(x,l,h)=>Math.max(l,Math.min(h,x));
+const mix=(a,b,t)=>a+(b-a)*t;
+const rand=(x)=>{const v=Math.sin(x*128.14+23.625)*43758.5453;return v-Math.floor(v);};
+function path(points,color,width=1,fill){
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+ if(color){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h);}
+function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();}
+function label(text,x,y,c="#f9edda",size=12){ctx.font=size+"px Trebuchet MS";ctx.fillStyle=c;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(text,x,y);}
+function schedule(){if(!ticket)ticket=requestAnimationFrame(()=>{ticket=0;paint();});}
+function paint(){
+ const box=cv.getBoundingClientRect(),r=Math.min(devicePixelRatio,2);
+ if(!box.width||!box.height)return;
+ const w=box.width,h=box.height;
+ if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);}
+ ctx.setTransform(r,0,0,r,0,0);dims={w,h};hits=[];ctx.clearRect(0,0,w,h);draw(w,h,...val());
+}
+function refresh(){
+ const [x,y]=val();
+ set(x+cfg.unit,"v1");set(y+cfg.eunit,"v2");
+ const r=read(x,y);
+ set(r[0],"outcome");set(r[1],"item");
+ [...el("modes").children].forEach((q,i)=>q.setAttribute("aria-pressed",String(i===mode)));
+ [...el("register").children].forEach((q,i)=>q.setAttribute("aria-pressed",String(i===chosen)));
+ schedule();
+}
+
+const stop=()=>{},selectItem=()=>{};
+function read(depth,spread){return [((2**(depth+1)-1)*3)+" branches at depth "+depth+", with a "+spread+"° spread.",chosen<0?"All three specimens share the same rule. Isolate one to compare its silhouette.":cfg.labels[chosen]+" is isolated. Its proportions are fixed by the sample seed."];}
+function draw(w,h,depth,spread){
+ rect(0,0,w,h,"#251a31");
+ const moonX=w*.69+view*28,moonY=h*.43;
+ circle(moonX,moonY,h*.23,"#eeb3b6");
+ for(let j=0;j<5;j++){
+   const pts=Array.from({length:35},(_,i)=>[w*i/34,h*(.59+j*.062)+Math.sin(i*.3+j+view)*h*.06+Math.cos(i*.19-j)*h*.025]);
+   path([...pts,[w,h],[0,h]],null,1,["#744d69","#5b3e63","#473356","#33283f","#211b2a"][j]);
+ }
+ for(let i=0;i<37;i++)circle(w*rand(i+20),h*(.12+.54*rand(i+80)),i%5===0?1.25:.65,"#f8d7c099");
+ const colors=["#c787b5","#ffcfab","#acbce7"];
+ const xs=[.29,.50,.70];
+ xs.forEach((base,i)=>{
+   const shift=view*(i-1)*w*.095;
+   const rootX=w*base+shift,rootY=h*(.79+Math.abs(i-1)*.055);
+   const size=Math.min(h*.20,w*.14)*(i===1?1.05:.74);
+   const col=chosen<0||chosen===i?colors[i]:"#786581";
+   function branch(x,y,len,angle,level,seed){
+     const xx=x+Math.sin(angle)*len,yy=y-Math.cos(angle)*len;
+     const width=mode?1:Math.max(.66,level*.67);
+     path([[x,y],[xx,yy]],col,width);
+     if(level===0){if(!mode)circle(xx,yy,i===1?1.45:1.05,col);return;}
+     const rot=spread*Math.PI/180, variation=(rand(seed)-.5)*.38;
+     branch(xx,yy,len*(.66+rand(seed+2)*.09),angle-rot+variation,level-1,seed*2+1);
+     branch(xx,yy,len*(.66+rand(seed+5)*.09),angle+rot+variation,level-1,seed*2+2);
+   }
+   branch(rootX,rootY,size,(i-1)*.12+view*.22,depth,7+i*14);
+   circle(rootX,rootY+6,chosen===i?4:2.4,col);
+   if(w>410)label(cfg.labels[i].slice(0,1),rootX-3,rootY+18,col,11);
+   hits.push({x:rootX,y:rootY,i});
+ });
+}
+
+el("modes").innerHTML=cfg.modes.map((m,i)=>'<button type="button" data-view="'+i+'">'+m+'</button>').join("");
+el("register").innerHTML=cfg.labels.map((m,i)=>'<button type="button" data-item="'+i+'">'+m+'</button>').join("");
+[...el("modes").children].forEach((q,i)=>q.addEventListener("click",()=>{mode=i;refresh();}));
+[...el("register").children].forEach((q,i)=>q.addEventListener("click",()=>pick(i)));
+function pick(i){chosen=i;selectItem(i);refresh();}
+for(const range of [a,b])range.addEventListener("input",()=>{set("","feedback");refresh();});
+el("reset").addEventListener("click",()=>{mode=0;view=0;chosen=-1;a.value=cfg.val;b.value=cfg.eval;stop();set("","feedback");refresh();});
+el("export").addEventListener("click",()=>{
+ const [x,y]=val(),r=read(x,y),u=URL.createObjectURL(new Blob([[cfg.title,cfg.step+" "+x+cfg.unit,cfg.extra+" "+y+cfg.eunit,...r,"Fictional example, independent concept."].join("\r\n")],{type:"text/plain;charset=utf-8"}));
+ const q=document.createElement("a");q.href=u;q.download=cfg.slug+"-scene-note.txt";document.body.append(q);q.click();q.remove();setTimeout(()=>URL.revokeObjectURL(u),850);set("Scene note exported.","feedback");
+});
+cv.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,m:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{if(!drag||cfg.slug!=="renderlet")return;const d=e.clientX-drag.x;if(Math.abs(d)<3&&!drag.m)return;view=n(view+d*.009,-.82,.82);drag={x:e.clientX,y:e.clientY,m:true};schedule();});
+cv.addEventListener("pointerup",e=>{
+ if(drag&&!drag.m){const box=cv.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+ const nearest=hits.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];if(nearest&&nearest.d<21)pick(nearest.i);}
+ drag=null;
+});
+cv.addEventListener("lostpointercapture",()=>{drag=null;});
+cv.addEventListener("keydown",e=>{if(!(e.key==="ArrowLeft"||e.key==="ArrowRight"))return;e.preventDefault();
+ const d=e.key==="ArrowLeft"?-1:1;if(cfg.slug==="renderlet"){view=n(view+d*.16,-.82,.82);schedule();}else pick((Math.max(-1,chosen)+d+cfg.labels.length)%cfg.labels.length);});
+new ResizeObserver(schedule).observe(cv);
+refresh();
+</script></body></html>
