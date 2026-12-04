@@ -8,8 +8,8 @@
 :root{color-scheme:dark;--ink:#111918;--panel:#1e2825;--text:#f1f4e8;--soft:#c4cec3;--line:#617169;--mint:#cafa97;--paper:#e9ebd9;--gut:clamp(14px,4vw,65px);--mono:ui-monospace,Consolas,monospace;--sans:"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.42 var(--sans);background:var(--ink);color:var(--text)}html{scroll-behavior:smooth}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
 header{min-height:54px;padding:7px var(--gut);border-bottom:1px solid #56655d;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:750;letter-spacing:-.04em;font-size:18px}.brand::before{content:"";width:16px;height:16px;border:1px solid var(--mint);border-radius:50%;box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px var(--mint)}.count{font-size:14px}
-.desk{padding:0 var(--gut) 22px}.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,19rem);align-items:end;column-gap:18px;padding:clamp(22px,4vw,62px) 0 clamp(14px,2vw,24px)}h1,h2,h3,p{margin-top:0}h1{font-weight:750;letter-spacing:-.09em;line-height:.84;font-size:clamp(3.5rem,9.7vw,10rem);margin:0}.mast p{margin:0;color:var(--soft);max-width:36ch}
-.toolrail{border-block:1px solid #617169;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:3px 12px;padding:5px 0}.layers{display:flex;gap:3px}.layers button,.spots button,.notes button,.pin{padding:6px 12px;border:1px solid var(--line);min-height:44px;background:none;white-space:nowrap;font-size:14px}.layers button[aria-pressed=true],.pin{background:var(--mint);color:#19241a;border-color:var(--mint);font-weight:700}.layers button:hover:not([aria-pressed=true]),.spots button:hover{background:#34463d}.capture{display:flex;flex-wrap:wrap;gap:5px 12px;font:11px var(--mono);color:var(--soft)}.capture b{font-weight:500;color:var(--mint)}
+.desk{padding:0 var(--gut) 22px}.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,19rem);align-items:end;column-gap:18px;padding:clamp(22px,4vw,62px) 0 clamp(14px,2vw,24px)}h1,h2,h3,p{margin-top:0}h1{font-weight:750;letter-spacing:-.09em;line-height:.84;font-size:clamp(3.15rem,7.0vw,8rem);margin:0}.mast p{margin:0;color:var(--soft);max-width:36ch}
+.inspect{max-width:700px}.toolrail{border-block:1px solid #617169;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:3px 12px;padding:5px 0}.layers{display:flex;gap:3px}.layers button,.spots button,.notes button,.pin{padding:6px 12px;border:1px solid var(--line);min-height:44px;background:none;white-space:nowrap;font-size:14px}.layers button[aria-pressed=true],.pin{background:var(--mint);color:#19241a;border-color:var(--mint);font-weight:700}.layers button:hover:not([aria-pressed=true]),.spots button:hover{background:#34463d}.capture{display:flex;flex-wrap:wrap;gap:5px 12px;font:11px var(--mono);color:var(--soft)}.capture b{font-weight:500;color:var(--mint)}
 .board{position:relative;overflow:hidden;background:#aaaa8f}.board canvas{display:block;width:100%;aspect-ratio:1.8;max-height:72svh;outline-offset:-6px;touch-action:pan-y;cursor:crosshair}.board[data-mode]:not([data-mode=lens]) canvas{cursor:default}.alt{position:absolute;right:10px;top:10px;padding:5px 8px;background:#17221de9;color:#effae4;font:11px var(--mono);pointer-events:none}.board-note{position:absolute;left:9px;bottom:9px;padding:5px 7px;background:#17221de9;font:11px var(--mono);color:#effae4;pointer-events:none}
 .spots{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #617169}.spots button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.inspect{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:13px 0 0}.inspect h2{font-size:24px;line-height:1.1;letter-spacing:-.04em;margin:0 0 4px}.inspect p{font-size:14px;color:var(--soft);margin:0}.pin[aria-pressed=true]{color:var(--mint);background:transparent}
 .notes{padding:clamp(24px,5vw,72px) var(--gut);background:var(--paper);color:#1c2720;display:grid;grid-template-columns:minmax(160px,.66fr) minmax(0,1.34fr);gap:17px clamp(22px,6vw,90px)}.notes h2{font-size:clamp(2.55rem,6.7vw,7rem);line-height:.90;letter-spacing:-.08em;margin:0 0 14px}.notes p{font-size:14px;max-width:46ch;color:#344338}.notes button{border-color:#304a37}.notes button:focus-visible,.notes a:focus-visible{outline-color:#305b35}.log{list-style:none;padding:0;margin:0}.log li{padding:12px 0;border-top:1px solid #819183;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 14px}.log h3{margin:0 0 3px;font-size:18px;letter-spacing:-.02em}.log p{margin:0}.log li:last-child{border-bottom:1px solid #819183}.log button{white-space:normal}.notes #export{background:#243b2e;color:#f6f7e7}
@@ -22,12 +22,12 @@ footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:6p
 <header><a class="brand" href="#top">Second Pass</a><a class="count" id="log-link" href="#notes">Field notes (0) ↓</a></header>
 <main>
 <section class="desk" aria-labelledby="title">
-  <div class="mast"><h1 id="title">Same yard.<br>New pass.</h1><p>Two aerial captures, six weeks apart. Move the lens across the freight yard and pin what changed.</p></div>
+  <div class="mast"><h1 id="title">Freight yard survey.</h1><p>Two aerial captures of the same site, six weeks apart. Move the lens across the freight yard and pin what changed.</p></div>
   <div class="toolrail"><div class="layers" role="group" aria-label="Capture view">
     <button type="button" data-mode="before" aria-pressed="false">May 04</button>
     <button type="button" data-mode="lens" aria-pressed="true">Lens</button>
     <button type="button" data-mode="after" aria-pressed="false">Jun 15</button>
-  </div><div class="capture"><b id="capture-label">Jun 15 inside lens</b><span>May 04 outside</span></div></div>
+  </div><div class="capture"><b id="capture-label">Jun 15 inside lens</b><span>May 04 outside</span></div><button type="button" class="pin" id="pin" aria-pressed="false">Pin West lot</button></div>
   <div class="board" data-mode="lens">
     <canvas tabindex="0" role="img" aria-label="Aerial image of a fictional freight yard. Use the arrow keys to move the lens or use the area buttons to inspect a location."></canvas>
     <span class="alt">N ↑</span><span class="board-note">Illustrated captures · fictional site</span>
@@ -39,7 +39,6 @@ footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:6p
   </div>
   <div class="inspect">
     <div role="status"><h2 id="spot-title">West lot</h2><p id="spot-copy"></p></div>
-    <button type="button" class="pin" id="pin" aria-pressed="false">Pin change</button>
   </div>
 </section>
 <section class="notes" id="notes" aria-labelledby="notes-title">
@@ -191,7 +190,7 @@ function render(){
   get("spot-title").textContent=s.name;
   get("spot-copy").textContent=mode==="before"?s.before:mode==="after"?s.after:s.before+" On June 15: "+s.after;
   get("pin").setAttribute("aria-pressed",String(pins.has(place)));
-  get("pin").textContent=pins.has(place)?"Remove pin":"Pin change";
+  get("pin").textContent=(pins.has(place)?"Unpin ":"Pin ")+s.name;
   schedule();
 }
 for(const b of document.querySelectorAll("button[data-mode]"))b.onclick=()=>{mode=b.dataset.mode;render();};
