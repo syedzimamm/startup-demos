@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,"><title>Nightlink | An independent CrowdVolt concept</title>
 <style>
 :root{--night:#141322;--panel:#1b1929;--ink:#f6eadb;--soft:#c8bbc6;--line:#5b4d60;--paper:#f6dfaf;--paper-ink:#211b23;--hot:#ffad8e;--sound:#a5e0ce;--display:"Franklin Gothic Medium","Trebuchet MS",sans-serif;--copy:"Aptos","Trebuchet MS",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:16px/1.42 var(--copy)}h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:.25em}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffbe87;outline-offset:3px}.wrap{width:min(100%,1500px);margin:auto;padding-inline:clamp(15px,4.5vw,68px)}.skip{position:absolute;left:8px;top:-80px;background:var(--paper);color:var(--paper-ink);padding:8px;z-index:8}.skip:focus{top:8px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:57px;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--soft)}.mast b{color:var(--ink);font-size:.98rem;letter-spacing:.035em}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,20rem);gap:18px;align-items:end;padding-block:clamp(20px,3.4vw,48px) clamp(17px,2.6vw,30px)}h1{font:700 clamp(42px,6.1vw,90px)/.93 var(--display);letter-spacing:-.068em}.hero p{color:var(--soft);font-size:.92rem;max-width:39ch}
-.work{display:grid;grid-template-columns:minmax(205px,248px) minmax(0,1fr);border:1px solid var(--line);min-width:0}.rail{padding:14px 12px;background:var(--panel);border-right:1px solid var(--line);min-width:0}.rail h2,.board-head h2{font-size:.97rem}.rail p,.board-head p{font-size:.76rem;color:var(--soft);margin-block:4px 10px}.passes{display:grid;gap:8px}.ticket{display:block;position:relative;min-height:76px;width:100%;padding:8px 9px 8px 13px;text-align:left;border:0;border-left:4px solid #e8a474;background:var(--paper);color:var(--paper-ink);cursor:grab}.ticket:active{cursor:grabbing}.ticket[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ac5235;border-left-color:#ac5235}.ticket strong,.ticket span,.ticket small{display:block}.ticket strong{font-size:.91rem}.ticket span{font-size:.75rem}.ticket small{font-size:.7rem;color:#62483d;margin-top:2px}.ticket[data-status=linked]{background:#bce3d2;border-left-color:#74bba7}.ticket[data-status=held]{background:#d6ced8;border-left-color:#a48fab}
+.work{display:grid;grid-template-columns:minmax(205px,248px) minmax(0,1fr);border:1px solid var(--line);min-width:0}.rail{padding:14px 12px;background:var(--panel);border-right:1px solid var(--line);min-width:0}.rail h2,.board-head h2{font-size:.97rem}.rail p,.board-head p{font-size:.76rem;color:var(--soft);margin-block:4px 10px}.passes{display:grid;gap:8px}.ticket{display:block;position:relative;min-height:76px;width:100%;padding:8px 9px 8px 13px;text-align:left;border:0;border-left:4px solid #e8a474;background:var(--paper);color:var(--paper-ink);cursor:grab}.ticket:active{cursor:grabbing}.drag-preview{position:fixed;z-index:10;pointer-events:none;min-height:0;padding:7px 11px;border:1px solid #f6dfaf;color:#211b23;background:#f6dfaf;font-size:.8rem;font-weight:700;transform:translate(8px,8px)}.ticket[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ac5235;border-left-color:#ac5235}.ticket strong,.ticket span,.ticket small{display:block}.ticket strong{font-size:.91rem}.ticket span{font-size:.75rem}.ticket small{font-size:.7rem;color:#62483d;margin-top:2px}.ticket[data-status=linked]{background:#bce3d2;border-left-color:#74bba7}.ticket[data-status=held]{background:#d6ced8;border-left-color:#a48fab}
 .board{position:relative;min-width:0;background:#221c30;isolation:isolate}.board-head{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;padding:14px 14px 0;display:flex;justify-content:space-between;gap:8px}.board-head p{margin-bottom:0}.board-head small{color:var(--soft);font-size:.74rem;max-width:19ch;text-align:right}.board canvas{display:block;width:100%;height:clamp(405px,40vw,545px)}.marker-area{position:absolute;inset:0;pointer-events:none}.marker{position:absolute;transform:translate(-50%,-100%);display:grid;gap:1px;pointer-events:auto;border:1px solid #c7a5a7;border-bottom:3px solid #b76d72;background:#251c2c;color:#fff1df;min-height:42px;min-width:86px;text-align:center;padding:3px 5px;line-height:1.1;font-size:.71rem;white-space:nowrap}.marker b{font-size:.74rem}.marker span{color:#e5c4bb}.marker:hover,.marker[data-over=true]{background:#764746;border-color:#ffe4aa}.marker[data-link=true]{border-color:#8ed2bf;color:#e6fff4}.marker[data-current=true]{outline:2px solid #ffb08c;outline-offset:2px}.marker[data-current=true][data-link=true]{outline-color:#a5e0ce}.map-key{position:absolute;left:15px;bottom:11px;font-size:.72rem;color:#e8c8bd;pointer-events:none}.map-key b{color:var(--sound)}.signal{position:absolute;right:12px;bottom:9px;max-width:64%;text-align:right;color:#ffb59b;font-size:.76rem;font-weight:700;pointer-events:none}.signal[data-kind=linked]{color:var(--sound)}
 .desk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(17px,4vw,49px);padding-block:clamp(19px,3vw,42px)}.desk h2{font:700 clamp(25px,3.5vw,45px)/1.05 var(--display);letter-spacing:-.055em;margin-bottom:9px}.review{border-top:1px solid var(--line);min-height:85px;padding-block:10px}.review strong{color:var(--hot)}.review[data-kind=linked] strong{color:var(--sound)}.review p,.notes p{color:var(--soft);font-size:.88rem;margin-top:4px}.checks{display:grid;gap:3px;list-style:none;padding:0;margin:7px 0 2px;font-size:.78rem}.checks li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:6px;align-items:baseline;color:var(--soft)}.checks b{color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:7px}.subtle,.solid{min-height:42px;padding:6px 9px;border:1px solid #9b7a86;background:transparent;font-size:.82rem}.solid{border-color:var(--paper);background:var(--paper);color:var(--paper-ink);font-weight:700}.progress{padding:9px 0;border-block:1px solid var(--line);color:var(--soft);font-size:.85rem}.progress b{color:var(--ink)}.status{color:var(--sound);font-size:.83rem;margin-top:8px}.status:empty{display:none}.notes details{margin-top:10px;font-size:.84rem}.notes summary{cursor:pointer;font-weight:700}.foot{padding:13px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;font-size:.77rem;color:var(--soft)}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:8px}.work{grid-template-columns:1fr}.rail{border-right:0;border-bottom:1px solid var(--line);padding:9px 8px}.rail p{margin-bottom:6px}.passes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.ticket{padding:5px 4px;min-height:78px;border-left-width:3px}.ticket strong{font-size:.76rem}.ticket span,.ticket small{font-size:.66rem}.board canvas{height:clamp(345px,84vw,455px)}.board-head{padding:8px 9px 0}.board-head p{font-size:.68rem}.board-head small{font-size:.66rem}.map-key{left:9px}.marker{min-width:70px;padding-inline:3px;font-size:.67rem}.marker b{font-size:.68rem}.desk{grid-template-columns:1fr}}
@@ -98,7 +98,7 @@ function refresh(){
  const boxes=[...by("passes").children], marks=[...by("markers").children];
  boxes.forEach((b,i)=>{
   const entry=decisions.get(i);b.dataset.status=entry?.type||"new";
-  b.setAttribute("aria-pressed",String(selected===i));b.draggable=!entry;
+  b.setAttribute("aria-pressed",String(selected===i));
   b.querySelector("small").textContent=entry?.type==="linked"?"Linked to "+dest[entry.to].id:entry?.type==="held"?"Held for review":cutoff(incoming[i].cut);
  });
  marks.forEach((b,i)=>{
@@ -136,24 +136,48 @@ function renderControls(){
  by("markers").innerHTML=dest.map((s,i)=>'<button type="button" class="marker" data-destination="'+i+'" aria-label="'+s.short+', '+s.show+', '+date(s.date)+'"><b>'+s.short+'</b><span>'+date(s.date)+'</span></button>').join("");
  for(const b of by("passes").children){
   const i=Number(b.dataset.source);
-  b.addEventListener("click",()=>selection(i));
-  b.addEventListener("dragstart",(event)=>{
-   if(decisions.has(i)){event.preventDefault();return;}
-   event.dataTransfer.setData("text/plain","nightlink:"+i);
-   event.dataTransfer.effectAllowed="link";selection(i);
+  let drag=null,ignoreClick=false;
+  const markerAt=(x,y)=>document.elementFromPoint(x,y)?.closest(".marker");
+  function clear(){
+   drag?.preview?.remove();
+   for(const mark of by("markers").children)delete mark.dataset.over;
+   drag=null;
+  }
+  b.addEventListener("click",()=>{if(!ignoreClick)selection(i);});
+  b.addEventListener("pointerdown",(event)=>{
+   if(event.pointerType==="touch"||event.button!==0||decisions.has(i))return;
+   drag={x:event.clientX,y:event.clientY,id:event.pointerId,preview:null};
+   b.setPointerCapture(event.pointerId);
   });
-  b.addEventListener("dragend",()=>{for(const mark of by("markers").children)delete mark.dataset.over;});
+  b.addEventListener("pointermove",(event)=>{
+   if(drag?.id!==event.pointerId)return;
+   if(!drag.preview){
+    if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<5)return;
+    selection(i);
+    drag.preview=document.createElement("span");
+    drag.preview.className="drag-preview";drag.preview.textContent=incoming[i].show+" · "+date(incoming[i].date);
+    drag.preview.setAttribute("aria-hidden","true");document.body.append(drag.preview);
+   }
+   drag.preview.style.left=event.clientX+"px";drag.preview.style.top=event.clientY+"px";
+   const hit=markerAt(event.clientX,event.clientY);
+   for(const mark of by("markers").children)mark.dataset.over=String(mark===hit);
+  });
+  b.addEventListener("pointerup",(event)=>{
+   if(drag?.id!==event.pointerId)return;
+   const moved=drag.preview||Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>=5;
+   const hit=moved&&markerAt(event.clientX,event.clientY);
+   clear();
+   if(moved){
+    ignoreClick=true;setTimeout(()=>{ignoreClick=false;},0);
+    if(hit)pair(i,Number(hit.dataset.destination));
+   }
+  });
+  b.addEventListener("lostpointercapture",clear);
  }
  for(const b of by("markers").children){
   const j=Number(b.dataset.destination);
   b.addEventListener("click",()=>pair(selected,j));
-  b.addEventListener("dragover",(event)=>{event.preventDefault();event.dataTransfer.dropEffect="link";b.dataset.over="true";});
-  b.addEventListener("dragleave",()=>delete b.dataset.over);
-  b.addEventListener("drop",(event)=>{
-   event.preventDefault();delete b.dataset.over;
-   const m=/^nightlink:([0-2])$/.exec(event.dataTransfer.getData("text/plain"));
-   if(m)pair(Number(m[1]),j);
-  });
+ 
  }
 }
 function draw(t){
