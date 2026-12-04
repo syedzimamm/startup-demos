@@ -138,7 +138,7 @@ function draw() {
   const [w,h,d]=cartons[boxIndex].size;
   const ex=Number(get("explode").value)/100;
   const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(tilt),se=Math.sin(tilt);
-  const scale=Math.min(sw/(w+d+5),sh/(h+(w+d)*.36+5));
+  const scale=Math.min(sw/(w+d+5),sh/(h+(w+d)*.36+5+ex*3.5));
   const project=(x,y,z) => {
     const dx=x-w/2,dz=z-d/2;
     const side=dx*ca+dz*sa;
@@ -167,6 +167,8 @@ function draw() {
   }
   function cuboid(x,y,z,bw,bh,bd,color,mark="",lit=false) {
     const corners=[[x,y,z],[x+bw,y,z],[x+bw,y,z+bd],[x,y,z+bd],[x,y+bh,z],[x+bw,y+bh,z],[x+bw,y+bh,z+bd],[x,y+bh,z+bd]].map(p=>project(...p));
+    const depth=corners.reduce((sum,p)=>sum+p[2],0)/8;
+    const layer=mark ? 1 : 0;
     const defs=[
       {ids:[4,5,6,7],factor:1.1,show:true,top:true},
       {ids:[0,1,5,4],factor:.87,show:ca<0},
@@ -177,8 +179,7 @@ function draw() {
     for(const f of defs) {
       if(!f.show)continue;
       const pts=f.ids.map((i)=>corners[i]);
-      const depth=pts.reduce((a,p)=>a+p[2],0)/4;
-      faces.push({pts,depth,fill:shade(color,f.factor),stroke:lit?"#fff1ba":"#292519a0",mark:f.top?mark:""});
+      faces.push({pts,depth,layer,fill:shade(color,f.factor),stroke:lit?"#fff1ba":"#292519a0",mark:f.top?mark:""});
     }
   }
   cuboid(0,-.38,0,w,.38,d,"#ad793e");
@@ -197,7 +198,7 @@ function draw() {
     }
     cuboid(p.x+g,p.y+g+lifted,p.z+g,p.w-2*g,p.h-2*g,p.d-2*g,p.color,p.id,selected===p.id);
   });
-  faces.sort((a,b)=>a.depth-b.depth);
+  faces.sort((a,b)=>a.layer-b.layer || a.depth-b.depth);
   for(const f of faces) {
     poly(f.pts,f.fill,f.stroke);
     if(f.mark && sw>300) {
