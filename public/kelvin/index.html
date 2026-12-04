@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0eee6">
+<title>One boiler, three apartments · Kelvin concept</title>
+<style>
+:root{color-scheme:light;--paper:#f0eee6;--ink:#272d25;--soft:#575e50;--line:#bfbfb0;--green:#3c5242;--orange:#a04521;--shell:#dfded0;--gut:clamp(17px,4vw,67px);--mono:ui-monospace,Consolas,monospace;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans)}html{scroll-behavior:smooth}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:4px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}button:disabled{opacity:.45;cursor:default}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gut);border-bottom:1px solid var(--line);min-height:55px;font-size:14px}.home{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:650}.home::before{content:"";width:10px;height:10px;border:2px solid var(--orange);border-radius:50%}header a:last-child{font-size:13px}
+main{padding:0 var(--gut)}.intro{display:grid;grid-template-columns:1fr minmax(170px,22rem);gap:8px 32px;align-items:end;padding:clamp(25px,4vw,57px) 0 21px;border-bottom:1px solid var(--ink)}h1,h2,p{margin-top:0}h1{margin:0;font-size:clamp(2.8rem,7.1vw,7.8rem);font-weight:600;line-height:.91;letter-spacing:-.076em}.intro p{margin:0;color:var(--soft);max-width:38ch}.experiment{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.82fr);min-height:495px;border-bottom:1px solid var(--ink)}.view{position:relative;background:#e6e3d7;min-height:505px;overflow:hidden}.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.view-note{position:absolute;bottom:9px;left:12px;font:11px/1.4 var(--mono);color:var(--soft);pointer-events:none}.panel{border-left:1px solid var(--ink);padding:16px clamp(11px,2vw,29px) 24px}.clock{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}.clock strong{font:600 clamp(28px,4vw,53px)/1 var(--mono);letter-spacing:-.07em}.clock span,.eyebrow{font:12px/1.35 var(--mono);color:var(--soft)}.modes{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.modes button,.run button{background:none;border:1px solid var(--green);min-height:44px;padding:5px 9px;font-size:14px}.modes button+button{border-left:0}.modes button[aria-pressed=true],.run #play{background:var(--green);color:#fffdf5}.modes button:hover:not([aria-pressed=true]),.run button:hover:enabled:not(#play){background:#e1e0d3}.run{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 20px}.run #play{min-width:112px}.floor-list{border-top:1px solid var(--line)}.floor{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;text-align:left;gap:3px 10px;border:0;background:none;border-bottom:1px solid var(--line);padding:7px 8px;min-height:49px}.floor:hover{background:var(--shell)}.floor[aria-pressed=true]{box-shadow:inset 3px 0 var(--orange);background:#e8e4d6}.floor strong{font:600 17px/1.15 var(--mono)}.floor small{grid-column:1/-1;font-size:12px;color:var(--soft)}.room{padding-top:13px}.room h2{font-size:16px;margin:0 0 5px}.room p{margin:0 0 8px;color:var(--soft);font-size:13px}.setpoint{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.setpoint button{border:1px solid var(--line);background:none;min-height:38px;padding:4px 12px;font:14px var(--mono)}.setpoint button[aria-pressed=true]{background:#e8e1cf;border-color:var(--orange)}.report{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px clamp(20px,7vw,110px);padding:clamp(27px,5vw,75px) 0;border-bottom:1px solid var(--ink)}.report h2{font-size:clamp(2.3rem,5.2vw,5.5rem);line-height:.92;letter-spacing:-.065em;font-weight:600;margin-bottom:13px}.report p{color:var(--soft);max-width:42ch;margin-bottom:13px}.report button{border:0;border-bottom:1px solid var(--ink);background:none;padding:4px 0;min-height:40px}.report table{border-collapse:collapse;width:100%;font-size:14px}.report td,.report th{border-bottom:1px solid var(--line);padding:8px 8px 8px 0;text-align:left;vertical-align:top}.report td{font-family:var(--mono);font-size:13px}.report details{margin-top:14px;font-size:14px}.report summary{cursor:pointer}.report details p{margin-top:7px;max-width:62ch}footer{padding:14px 0;display:flex;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;color:var(--soft);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:750px){.intro,.experiment,.report{grid-template-columns:1fr}.intro{gap:10px}.intro p{max-width:42ch}.panel{border-left:0;border-top:1px solid var(--ink);padding:12px 0 17px}.view{min-height:clamp(320px,108vw,490px)}.run{margin-bottom:12px}.report td,.report th{padding-right:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header><a href="#top" class="home">Heating a walk-up</a><a href="#comparison">Compare results ↓</a></header>
+<main>
+<section aria-labelledby="headline">
+  <div class="intro"><h1 id="headline">One boiler,<br>three apartments.</h1><p>The first floor is already warm. The top floor is still cold. Run a steam cycle and see how each apartment heats up.</p></div>
+  <div class="experiment">
+    <div class="view"><canvas aria-label="Three-dimensional cutaway of a brick walk-up with a basement boiler and a radiator in each apartment. Live temperatures are listed beside the illustration." role="img"></canvas><span class="view-note">Outside 36°F · Simulated building</span></div>
+    <div class="panel">
+      <div class="clock"><strong id="clock">00:00</strong><span id="steam-status">Steam off</span></div>
+      <div class="modes" role="group" aria-label="Radiator control"><button type="button" data-mode="shared" aria-pressed="true">Shared cycle</button><button type="button" data-mode="local" aria-pressed="false">Room controls</button></div>
+      <div class="run"><button type="button" id="play">Run cycle</button><button type="button" id="step">+ 5 min</button><button type="button" id="reset">Reset</button></div>
+      <div class="floor-list" role="group" aria-label="Choose an apartment">
+        <button class="floor" data-floor="2" aria-pressed="false" type="button"><span>Third floor</span><strong id="t2">63.0°F</strong><small id="s2">Radiator idle</small></button>
+        <button class="floor" data-floor="1" aria-pressed="false" type="button"><span>Second floor</span><strong id="t1">68.0°F</strong><small id="s1">Radiator idle</small></button>
+        <button class="floor" data-floor="0" aria-pressed="true" type="button"><span>First floor</span><strong id="t0">73.0°F</strong><small id="s0">Radiator idle</small></button>
+      </div>
+      <div class="room">
+        <h2 id="room-title">First floor</h2><p id="room-copy"></p>
+        <div class="setpoint" id="setpoint" role="group" aria-label="Selected room target" hidden>
+          <button type="button" data-target="68" aria-pressed="false">68°F</button><button type="button" data-target="70" aria-pressed="true">70°F</button><button type="button" data-target="72" aria-pressed="false">72°F</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="report" id="comparison" aria-labelledby="report-title">
+  <div><h2 id="report-title">After 45 minutes</h2><p id="comparison-copy"></p><button id="download" type="button">Download both cycles ↓</button></div>
+  <div>
+    <table aria-label="Comparison after 45 minutes"><thead><tr><th scope="col">Apartment</th><th scope="col">Shared cycle</th><th scope="col">Room controls</th><th scope="col">Target</th></tr></thead><tbody id="results"></tbody></table>
+    <details><summary>How the model works</summary><p>Both runs start with the same room temperatures and steam schedule. Each apartment loses heat to 36°F outdoor air. In room-control mode, the fan stops at the target and the covered radiator still gives off a little heat. Targets apply from the start of the run. This illustration uses fictional heat rates and doesn’t estimate energy savings.</p></details>
+  </div>
+</section>
+<footer><span>Independent prototype for Kelvin</span><a href="https://www.kel.vin/products-and-solutions/the-cozy">How Kelvin’s radiator cover works ↗</a></footer>
+<p id="announce" class="sr" role="status"></p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names=["First floor","Second floor","Third floor"];
+const start=[73,68,63], loss=[.006,.0055,.0065], heat=[.42,.52,.70];
+const total=45;
+const targets=[70,70,70];
+let minute=0, mode="shared", floor=0, timer=null;
+const temp=n=>n.toFixed(1)+"°F";
+const steam=t=>t>=3&&t<35;
+function trace(kind){
+  const log=[{temps:[...start],states:start.map(()=>0)}];
+  for(let m=0;m<total;m++){
+    const prev=log.at(-1).temps;
+    const states=prev.map((n,i)=>!steam(m)?0:kind==="shared"?2:n<targets[i]?2:1);
+    const temps=prev.map((n,i)=>n+(states[i]===2?heat[i]:states[i]===1?heat[i]*.16:0)-loss[i]*(n-36));
+    log.push({temps,states});
+  }
+  return log;
+}
+function stop(){
+  if(timer!==null){clearInterval(timer);timer=null;}
+}
+function advance(n){
+  minute=Math.min(total,minute+n);
+  if(minute===total){stop();$("announce").textContent="Cycle complete. Compare results below.";}
+  update();
+}
+$("play").onclick=()=>{
+  if(timer!==null){stop();update();return;}
+  if(minute===total)minute=0;
+  timer=setInterval(()=>advance(1),180);
+  update();
+};
+$("step").onclick=()=>{stop();advance(5);};
+$("reset").onclick=()=>{stop();minute=0;update();};
+for(const b of document.querySelectorAll("[data-mode]")) b.onclick=()=>{mode=b.dataset.mode;update();};
+for(const b of document.querySelectorAll("[data-floor]")) b.onclick=()=>{floor=Number(b.dataset.floor);update();};
+for(const b of document.querySelectorAll("[data-target]")) b.onclick=()=>{
+  targets[floor]=Number(b.dataset.target);
+  $("announce").textContent=names[floor]+" target "+targets[floor]+" degrees. Cycle recalculated.";
+  update();
+};
+$("download").onclick=()=>{
+  const a=trace("shared"),b=trace("local");
+  const lines=["minute,floor,shared_f,room_control_f,target_f",...a.flatMap((row,t)=>row.temps.map((n,i)=>[t,names[i],n.toFixed(2),b[t].temps[i].toFixed(2),targets[i]].join(",")))];
+  const file=URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=file;link.download="walk-up-heating-cycles.csv";
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(file),1500);
+};
+
+const cv=document.querySelector("canvas"),ctx=cv.getContext("2d");
+let cw=0,ch=0,ratio=1,scale=1,baseX=0,baseY=0,hitRooms=[];
+function p(x,y,z){return [baseX+(x+z*.46)*scale,baseY+(-y-z*.27+x*.10)*scale];}
+function poly(points,color,edge){
+  ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath();
+  ctx.fillStyle=color;ctx.fill();
+  if(edge){ctx.strokeStyle=edge;ctx.lineWidth=.7;ctx.stroke();}
+}
+function seg(a,b,color,weight=1){
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.stroke();
+}
+function face(x,y,z,w,h,color,edge){poly([p(x,y,z),p(x+w,y,z),p(x+w,y+h,z),p(x,y+h,z)],color,edge);}
+function piece(x,y,z,w,h,d,front,side,top){
+  const edge="#3b352e39";
+  poly([p(x+w,y,z),p(x+w,y,z+d),p(x+w,y+h,z+d),p(x+w,y+h,z)],side,edge);
+  poly([p(x,y+h,z),p(x+w,y+h,z),p(x+w,y+h,z+d),p(x,y+h,z+d)],top,edge);
+  face(x,y,z,w,h,front,edge);
+}
+function label(text,x,y,z,size,color,center=false){
+  const [sx,sy]=p(x,y,z);
+  ctx.font="600 "+size+"px Helvetica, Arial, sans-serif";ctx.fillStyle=color;ctx.textAlign=center?"center":"left";ctx.textBaseline="middle";ctx.fillText(text,sx,sy);
+}
+function radiator(x,y,active){
+  piece(x,y,.65,.85,.37,.27,active===2?"#b76b42":"#d3d0bc",active?"#8c5238":"#a29f8b",active?"#cd8450":"#e8e1cf");
+  for(let i=1;i<9;i++)seg(p(x+i*.085,y+.04,.641),p(x+i*.085,y+.32,.641),active?"#683a276e":"#665d505b");
+  if(active===2){
+    for(let i=0;i<3;i++){
+      const a=p(x+.20+i*.20,y+.49,.64),b=p(x+.20+i*.20,y+.70,.64);
+      seg(a,b,"#9c471c",1.15);
+      seg(b,[b[0]+3,b[1]+4],"#9c471c",1.15);
+    }
+  }
+}
+function draw(row){
+  if(!ctx||!cw)return;
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,cw,ch);
+  scale=Math.min((cw-30)/8.8,(ch-22)/9.2);
+  baseX=(cw-scale*7.74)*.5;baseY=(ch+scale*7.93)*.50;
+  const unit=1.80,depth=3.35,left=0,right=6.04;
+  const min=-.16, max=7.50;
+  for(let i=0;i<15;i++){
+    const y=12+i*31;seg([0,y],[cw,y],"#a29f861e",.7);
+  }
+  poly([p(-.35,min,0),p(6.4,min,0),p(6.4,min,3.58),p(-.35,min,3.58)],"#8e8e7958");
+  poly([p(right,min,0),p(right,min,depth),p(right,max,depth),p(right,max,0)],"#8d5e48","#62483d");
+  for(let j=0;j<31;j++){
+    const y=j*.24;
+    seg(p(right,y,0),p(right,y,depth),"#ceb0995e",.75);
+    for(let z=.26+(j%2)*.22;z<depth;z+=.46)seg(p(right,y,z),p(right,y+.24,z),"#ceb0995e",.75);
+  }
+  for(let i=2;i>=-1;i--){
+    const y=(i+1)*unit;
+    const selected=i===floor;
+    const floorFill=["#b5a184","#c3af91","#b4a38b"][i]||"#a8a48c";
+    poly([p(left,y,0),p(right,y,0),p(right,y,depth),p(left,y,depth)],floorFill,"#746751");
+    face(left,y,depth,right,unit-.09,selected?"#e3d2af":i===-1?"#bbb6a0":"#dbd4bd","#8d8169");
+    if(i>=0){
+      face(.68,y+.57,depth-.01,1.20,.91,"#7d8d85","#5b655c");
+      for(const x of [.75,1.34])face(x,y+.63,depth-.02,.47,.79,"#bec9bb");
+      seg(p(.72,y+1.0,depth-.04),p(1.84,y+1.0,depth-.04),"#637268",1);
+      piece(2.41,y,1.74,1.87,.40,.70,i===2?"#747f73":"#77796c","#575c53","#91978a");
+      piece(2.41,y+.38,2.18,1.87,.34,.30,"#8b8e7a","#6b6e60","#9b9f8c");
+      piece(4.42,y,1.77,.36,.63,.28,"#958267","#695b48","#aa9777");
+      radiator(4.64,y+.11,row.states[i]);
+      const live=row.states[i]===2, pipe=live?"#a24e26":"#766955";
+      seg(p(5.52,y+.16,.76),p(5.76,y+.16,.76),pipe,1.9);
+      seg(p(5.76,y,.76),p(5.76,y+unit,.76),steam(Math.max(0,minute-1))?"#a24e26":"#766955",2);
+      const [fx,fy]=p(.15,y+.97,.02);
+      ctx.fillStyle=selected?"#405044":"#f2eddf";ctx.fillRect(fx,fy-12,Math.max(54,scale*1.22),24);
+      label(temp(row.temps[i]),.26,y+.97,.01,Math.max(12,Math.min(17,scale*.31)),selected?"#fffbeb":"#34362d");
+      hitRooms[i]=[p(.03,y,.01),p(6.02,y+unit,.01)];
+    }else{
+      piece(1.77,y+.05,1,1.53,.96,.71,"#596755","#465043","#758070");
+      face(2.08,y+.27,.99,.85,.37,"#303e33","#788372");
+      const hot=steam(Math.max(0,minute-1));
+      label(hot?"Steam on":"Boiler",2.20,y+.46,.97,11,"#f7f0dd");
+      seg(p(3.31,y+.79,1),p(5.76,y+.79,.76),hot?"#a24e26":"#766955",2);
+      seg(p(5.76,y+.79,.76),p(5.76,y+unit,.76),hot?"#a24e26":"#766955",2);
+    }
+    piece(0,y-.06,0,right,.095,depth,selected?"#585f4e":"#857766","#6e604e","#bbac94");
+  }
+  piece(0,7.20,0,right,.21,depth,"#665a4a","#584b40","#a29378");
+}
+function update(){
+  const all={shared:trace("shared"),local:trace("local")};
+  const row=all[mode][minute];
+  $("clock").textContent=String(minute).padStart(2,"0")+":00";
+  $("steam-status").textContent=minute===total?"Cycle complete":steam(Math.max(0,minute-1))?"Steam on":"Steam off";
+  $("play").textContent=timer!==null?"Pause":minute===total?"Run again":minute===0?"Run cycle":"Resume";
+  $("step").disabled=minute===total;
+  for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+  for(const b of document.querySelectorAll("[data-floor]"))b.setAttribute("aria-pressed",String(Number(b.dataset.floor)===floor));
+  names.forEach((_,i)=>{
+    $("t"+i).textContent=temp(row.temps[i]);
+    $("s"+i).textContent=row.states[i]===2?(mode==="local"?"Fan on":"Radiator heating"):row.states[i]===1?"Fan off · Low heat":"Radiator idle";
+  });
+  $("room-title").textContent=names[floor];
+  $("room-copy").textContent=mode==="local"?"Choose a target to recalculate the room from minute zero.":"Every radiator heats while steam is on.";
+  $("setpoint").hidden=mode!=="local";
+  for(const b of document.querySelectorAll("[data-target]"))b.setAttribute("aria-pressed",String(Number(b.dataset.target)===targets[floor]));
+  const a=all.shared[total].temps,b=all.local[total].temps;
+  $("comparison-copy").textContent="The first floor ends at "+temp(a[0])+" on the shared cycle and "+temp(b[0])+" with room controls. Both runs use the same boiler schedule.";
+  $("results").replaceChildren(...[2,1,0].map(i=>{
+    const tr=document.createElement("tr");
+    const th=document.createElement("th");th.scope="row";th.textContent=names[i];tr.append(th);
+    [temp(a[i]),temp(b[i]),targets[i]+"°F"].forEach(s=>{const td=document.createElement("td");td.textContent=s;tr.append(td);});
+    return tr;
+  }));
+  draw(row);
+}
+function resize(){
+  if(!ctx)return;
+  ({width:cw,height:ch}=cv.getBoundingClientRect());
+  ratio=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cw*ratio);cv.height=Math.round(ch*ratio);update();
+}
+cv.addEventListener("click",event=>{
+  const rect=cv.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+  const chosen=hitRooms.findIndex(([a,b])=>x>=a[0]&&x<=b[0]&&y-x*.1<=a[1]-a[0]*.1&&y-x*.1>=b[1]-b[0]*.1);
+  if(chosen>=0){floor=chosen;update();document.querySelector("[data-floor='"+floor+"']").focus({preventScroll:true});}
+});
+if(ctx)new ResizeObserver(resize).observe(cv);
+update();
+</script>
+</body></html>
