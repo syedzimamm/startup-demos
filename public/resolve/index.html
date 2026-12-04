@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive 3D equipment access review inspired by Resolve.">
+<link rel="icon" href="data:,">
+<title>Clearance Room | Independent Resolve concept</title>
+<style>
+:root{--paper:#e8ebe3;--white:#f5f6ef;--ink:#182c29;--muted:#4c605b;--rule:#a9b6ad;--scene:#122c2c;--accent:#cdedac;--danger:#a03821;--face:"Trebuchet MS","Aptos",sans-serif;--display:"Book Antiqua","Palatino Linotype",Palatino,serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--face)}h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #b34d2b;outline-offset:4px}.wrap{width:min(100%,1450px);padding-inline:clamp(16px,5vw,74px);margin:auto}.skip{position:absolute;top:-100px;left:12px;background:var(--white);padding:8px;z-index:3}.skip:focus{top:8px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:59px;border-bottom:1px solid var(--rule);font-size:.8rem;color:var(--muted)}.mast strong{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:.95rem}.token{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--ink);font-size:.8rem}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,19rem);gap:16px;align-items:end;padding-block:clamp(20px,3vw,41px) clamp(17px,2.6vw,26px)}.hero h1{font:500 clamp(42px,6.9vw,99px)/.94 var(--display);letter-spacing:-.062em}.hero p{color:var(--muted);font-size:.92rem;margin-bottom:1px}
+.stage{position:relative;background:var(--scene);color:#f1f4e5;border:1px solid #31504c;isolation:isolate}.stage canvas{display:block;width:100%;height:clamp(335px,40vw,545px);touch-action:pan-y;cursor:grab;outline-offset:-5px}.stage canvas:active{cursor:grabbing}.overlay{position:absolute;z-index:1;inset:0 0 auto;display:flex;justify-content:space-between;align-items:start;gap:10px;padding:15px 17px;pointer-events:none}.overlay strong{display:block;font-size:.86rem}.overlay small{color:#c2d8cf}.overlay button{pointer-events:auto;background:#183e3d;border:1px solid #73948a;padding:6px 10px;min-height:37px;font-size:.8rem}.key{position:absolute;left:17px;bottom:12px;display:flex;flex-wrap:wrap;gap:5px 16px;color:#d4e3d9;font-size:.75rem;pointer-events:none}.key b{margin-right:5px}.key span:first-child b{color:#d0e9a7}.key span:nth-child(2) b{color:#ffae85}.key span:last-child b{color:#80c4b8}
+.transport{background:var(--white);border:1px solid var(--rule);border-top:0;padding:12px 15px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:15px;align-items:center}.action{min-height:42px;padding:6px 11px;border:1px solid #233d35;background:#234039;color:white;font-size:.83rem;font-weight:700}.ghost{min-height:40px;padding:5px 10px;border:1px solid #7f9389;background:transparent;font-size:.8rem}.transport label,.height label{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:700;color:var(--muted)}.transport input,.height input{width:100%;margin:0;display:block;min-height:28px;accent-color:#346451}.distance{font-size:.85rem;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.review{display:grid;grid-template-columns:1fr .9fr;gap:clamp(17px,4vw,48px);padding-block:clamp(19px,3vw,38px)}.review h2{font:500 clamp(24px,3vw,39px)/1.06 var(--display);letter-spacing:-.03em;margin-bottom:10px}.route-list{display:grid;gap:5px}.route{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;text-align:left;padding:8px 10px;gap:8px;background:var(--white);border:1px solid var(--rule);font-size:.84rem}.route span{color:var(--muted);font-variant-numeric:tabular-nums}.route[aria-pressed=true]{border-color:#234039;background:#d8e6d6;box-shadow:inset 4px 0 #234039}.height{margin-top:13px}.find{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.finding{padding:0 0 10px;border-bottom:1px solid var(--rule)}.finding strong{display:block;font-size:.94rem}.finding strong[data-blocked=true]{color:var(--danger)}.finding p,.method p{margin:5px 0 0;color:var(--muted);font-size:.84rem;max-width:65ch}.method{margin-top:13px;font-size:.85rem}.method summary{font-weight:700;cursor:pointer}.foot{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:14px 23px;color:var(--muted);font-size:.78rem}
+@media(max-width:650px){.hero{grid-template-columns:1fr;gap:9px}.hero p{max-width:47ch}.mast span:last-child{text-align:right;max-width:16ch}.stage canvas{height:clamp(280px,74vw,430px)}.overlay{padding:9px}.overlay small{font-size:.7rem}.overlay button{font-size:.74rem}.key{left:9px;gap:3px 9px;font-size:.68rem}.transport{padding:6px 8px;gap:7px}.distance{font-size:.72rem}.transport label{font-size:.73rem}.review{grid-template-columns:1fr}}
+</style>
+</head>
+<body><a href="#room" class="skip">Skip to 3D room</a>
+<div class="wrap">
+<header class="mast"><strong><span class="token" aria-hidden="true">↱</span> Clearance Room</strong><span>Independent concept for Resolve</span></header>
+<main>
+<section class="hero"><h1>Can the cabinet get out?</h1><p>Move a replacement cabinet through a 3D mechanical room. Check the short route under the duct, then try the service aisle.</p></section>
+<section aria-label="Mechanical room simulation">
+<div class="stage" id="room">
+ <div class="overlay"><div><strong>Mechanical room M-04</strong><small>Drag to orbit or use the arrow keys</small></div><button id="camera" type="button">Reset view</button></div>
+ <canvas id="scene" tabindex="0" aria-label="3D model of the mechanical room. Use arrow keys to rotate. The route result is listed below." role="img">See the path and clash details in Route review.</canvas>
+ <div class="key"><span><b>—</b> Selected route</span><span><b>●</b> First clash</span><span><b>■</b> Overhead duct</span></div>
+</div>
+<div class="transport">
+ <button id="play" type="button" class="action">Play route</button>
+ <div><label for="position">Cabinet position <output id="position-pct" for="position">0%</output></label><input id="position" type="range" min="0" max="100" step="1" value="0"></div>
+ <span class="distance" id="distance"></span>
+</div>
+</section>
+<div class="review"><section aria-labelledby="routing"><h2 id="routing">Route review</h2>
+<div class="route-list" id="routes"></div>
+<div class="height"><label for="height">Cabinet height <output id="height-out" for="height">2.30 m</output></label><input id="height" type="range" min="1.75" max="2.60" step="0.05" value="2.30"></div>
+</section>
+<section aria-labelledby="finding"><h2 id="finding">Clearance finding</h2>
+<div class="finding" aria-live="polite"><strong id="result"></strong><p id="consequence"></p></div>
+<div class="find"><button id="jump" type="button" class="ghost">Jump to clash</button><button id="report" type="button" class="ghost">Export finding</button></div>
+<details class="method"><summary>How the model checks clearance</summary><p>The cabinet keeps a 1.60 × 1.20 m footprint and a fixed orientation. The model checks the full path against the duct’s footprint and compares cabinet height with the duct underside. An exact touch counts as a clash. Dimensions are sample values and exclude handles, lifting gear, and installation tolerances.</p></details>
+</section></div>
+</main>
+<footer class="foot"><span>Independent concept by Zain Imam. Sample geometry. No affiliation with Resolve.</span><a href="https://www.resolvebim.com/vr">Resolve’s building-model review workflow ↗</a></footer>
+</div>
+<script>
+"use strict";
+const routes = [
+  {name:"Direct route",points:[[2.1,3.25],[13.8,3.25]]},
+  {name:"Service aisle",points:[[2.1,3.25],[2.1,7.55],[13.8,7.55],[13.8,3.25]]}
+];
+const duct = {x:6.85,z:1.15,w:2.0,d:4.45,y:2.10,h:.49};
+const cabinet = {w:1.60,d:1.20};
+const length = (a,b) => Math.hypot(b[0]-a[0],b[1]-a[1]);
+function routeLength(route) {
+  return route.points.slice(1).reduce((sum,point,i) => sum+length(route.points[i],point),0);
+}
+function pointAt(route,distance) {
+  for (let i=1;i<route.points.length;i++) {
+    const a=route.points[i-1],b=route.points[i],size=length(a,b);
+    if(distance<=size) return a.map((n,axis)=>n+(b[axis]-n)*distance/size);
+    distance-=size;
+  }
+  return route.points.at(-1);
+}
+function underDuct(route) {
+  const bounds=[
+    [duct.x-cabinet.w/2,duct.x+duct.w+cabinet.w/2],
+    [duct.z-cabinet.d/2,duct.z+duct.d+cabinet.d/2]
+  ];
+  let walked=0;
+  for(let i=1;i<route.points.length;i++){
+    const a=route.points[i-1],b=route.points[i],size=length(a,b);
+    let enter=0,leave=1;
+    for(let axis=0;axis<2;axis++){
+      const [lo,hi]=bounds[axis],delta=b[axis]-a[axis];
+      if(!delta){
+        if(a[axis]<lo || a[axis]>hi) {enter=2;break;}
+      } else {
+        const t1=(lo-a[axis])/delta,t2=(hi-a[axis])/delta;
+        enter=Math.max(enter,Math.min(t1,t2));
+        leave=Math.min(leave,Math.max(t1,t2));
+      }
+    }
+    if(enter<=leave) return walked+enter*size;
+    walked+=size;
+  }
+  return null;
+}
+function assess(route,height) {
+  const entry=underDuct(route);
+  const gap=entry===null ? null : Math.round((duct.y-height)*100)/100;
+  return {gap,clash:gap!==null&&gap<=0 ? entry : null,total:routeLength(route)};
+}
+const get = (id) => document.getElementById(id);
+const canvas=get("scene"), ctx=canvas.getContext("2d"), slider=get("position"), level=get("height");
+const meters=(n)=>n.toFixed(2)+" m";
+let which=0, ratio=0, playing=false, last=0, yaw=-.61, tilt=.59, drag=null, needsFrame=false;
+let report=assess(routes[which],Number(level.value));
+function updateProgress() {
+  slider.value=String(Math.round(ratio*100));
+  get("position-pct").textContent=slider.value+"%";
+  get("distance").textContent=(ratio*report.total).toFixed(1)+" / "+report.total.toFixed(1)+" m";
+  get("play").textContent=playing ? "Pause route" : ratio>=.9999 || (report.clash!==null && ratio*report.total>=report.clash-.001) ? "Replay route" : "Play route";
+  queue();
+}
+function assessmentText() {
+  if(report.clash!==null) return report.gap===0 ? "The cabinet touches the duct at "+meters(report.clash)+" along the route." : "The duct overlaps the cabinet by "+meters(-report.gap)+" at "+meters(report.clash)+" along the route.";
+  if(report.gap!==null) return "The cabinet has "+meters(report.gap)+" of headroom below the duct.";
+  return "The route stays outside the duct’s footprint. It adds "+meters(report.total-routeLength(routes[0]))+" compared with the direct route.";
+}
+function updateReview() {
+  report=assess(routes[which],Number(level.value));
+  get("height-out").textContent=meters(Number(level.value));
+  get("result").textContent=report.clash!==null ? "Overhead clash · Duct D-02" : "No duct clash along this route";
+  get("result").dataset.blocked=String(report.clash!==null);
+  get("consequence").textContent=assessmentText();
+  get("jump").disabled=report.clash===null;
+  [...get("routes").children].forEach((button,i)=>button.setAttribute("aria-pressed",String(i===which)));
+  updateProgress();
+}
+function queue() {
+  if(needsFrame) return;
+  needsFrame=true;
+  requestAnimationFrame((time)=>{
+    needsFrame=false;
+    if(playing) {
+      const step=last ? (time-last)/7500 : 0;
+      last=time;
+      const end=report.clash===null ? 1 : report.clash/report.total;
+      ratio=Math.min(end,ratio+step);
+      if(ratio>=end) playing=false;
+      updateProgress();
+    }
+    draw();
+  });
+}
+function draw() {
+  const area=canvas.getBoundingClientRect();
+  const sw=area.width,sh=area.height,px=Math.min(devicePixelRatio,2);
+  if(!sw || !sh) return;
+  if(canvas.width!==Math.round(sw*px) || canvas.height!==Math.round(sh*px)){
+    canvas.width=Math.round(sw*px);canvas.height=Math.round(sh*px);
+  }
+  ctx.setTransform(px,0,0,px,0,0);
+  ctx.clearRect(0,0,sw,sh);
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(tilt),se=Math.sin(tilt);
+  const scale=Math.min(sw/23.5,sh/12.5);
+  const project=(x,y,z)=>{
+    const dx=x-8,dz=z-5;
+    const near=-dx*sa+dz*ca;
+    return [sw*.505+scale*(dx*ca+dz*sa),sh*.57+scale*(near*se-y*ce),near*ce+y*se];
+  };
+  function polygon(pts,fill,stroke,width=1,closed=true){
+    ctx.beginPath();pts.forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    if(closed)ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+  }
+  const shape=(points,fill,stroke,width,closed)=>polygon(points.map(p=>project(...p)),fill,stroke,width,closed);
+  const plane=(x,y,z,w,d,fill,stroke)=>shape([[x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d]],fill,stroke);
+  plane(-.2,-.26,-.1,16.6,10.6,"#081e20");
+  plane(0,0,0,16,10,"#2c5350","#78a298");
+  for(let x=1;x<16;x++) shape([[x,.002,0],[x,.002,10]],null,"#8ab6a840",1,false);
+  for(let z=1;z<10;z++) shape([[0,.002,z],[16,.002,z]],null,"#8ab6a840",1,false);
+  plane(12.9,.009,2.38,2.5,1.74,"#8bb09553","#adc4a6");
+  plane(1.21,.009,2.43,1.78,1.65,"#a8b4a03a","#91b7a9");
+  for(const [i,r] of routes.entries()){
+    const active=i===which;
+    ctx.setLineDash(active ? [] : [4,5]);
+    const pts=r.points.map(([x,z])=>[x,.033,z]);
+    shape(pts,null,active ? "#d5efa7" : "#adc0b999",active ? 3 : 1.2,false);
+    ctx.setLineDash([]);
+  }
+  const end=routes[which].points.at(-1),ep=project(end[0],.045,end[1]);
+  ctx.beginPath();ctx.arc(ep[0],ep[1],4.5,0,Math.PI*2);ctx.fillStyle="#d5efa7";ctx.fill();
+
+  const faces=[];
+  const shade=(hex,factor)=>{
+    const n=parseInt(hex.slice(1),16);
+    const rgb=[n>>16,(n>>8)&255,n&255].map(c=>Math.min(255,Math.round(c*factor)));
+    return "rgb("+rgb.join(",")+")";
+  };
+  function block(x,y,z,w,h,d,color,layer=1,highlight=false){
+    const xyz=[[x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d],[x,y+h,z],[x+w,y+h,z],[x+w,y+h,z+d],[x,y+h,z+d]];
+    const p=xyz.map(v=>project(...v)),depth=p.reduce((a,v)=>a+v[2],0)/8;
+    const defs=[
+      [[4,5,6,7],1.13,true],[[0,1,5,4],.83,ca<0],[[1,2,6,5],.77,-sa>0],[[2,3,7,6],.91,ca>0],[[3,0,4,7],.71,sa>0]
+    ];
+    for(const [ids,factor,show] of defs) if(show)faces.push({layer,depth,pts:ids.map(i=>p[i]),fill:shade(color,factor),stroke:highlight?"#ffe0af":"#173c3a"});
+  }
+  const back=ca>=0 ? 0 : 9.84;
+  const side=sa<=0 ? 0 : 15.84;
+  block(0,0,back,16,1.08,.16,"#63948c",0);
+  block(side,0,0,.16,1.08,10,"#4f807a",0);
+  for(const x of [1.0,4.4,10.6,14.6]) block(x,0,.22,.41,2.52,.41,"#64958b",0);
+  for(const [x,z,n] of [[4.15,.48,2.0],[10.5,.48,2.65],[4.05,5.02,1.8]]){
+    block(x,0,z,n,1.12,1.08,"#6d9690");
+    block(x+.12,1.12,z+.12,n-.24,.17,.84,"#85a8a0");
+    for(let i=0;i<3;i++) block(x+.19+i*.27,.48,z+1.082,.13,.37,.028,"#365c55");
+  }
+  const [x,z]=pointAt(routes[which],ratio*report.total);
+  const atClash=report.clash!==null && Math.abs(ratio*report.total-report.clash)<.12;
+  plane(x-.91,.058,z-.69,1.82,1.38,atClash ? "#b86c47" : "#c6dc8866");
+  block(x-.8,0,z-.6,cabinet.w,Number(level.value),cabinet.d,atClash?"#dc885e":"#bed68e",1,true);
+  block(duct.x,duct.y,duct.z,duct.w,duct.h,duct.d,atClash?"#d38d64":"#7ab9ae",2);
+  for(const dz of [1.3,2.6,3.9]) block(duct.x-.03,duct.y-.035,duct.z+dz,duct.w+.06,duct.h+.075,.08,atClash?"#edb384":"#9bc6ba",2);
+  faces.sort((a,b)=>a.layer-b.layer||a.depth-b.depth);
+  for(const f of faces)polygon(f.pts,f.fill,f.stroke);
+  for(const [x,z] of [[duct.x,duct.z],[duct.x+duct.w,duct.z+duct.d]]){
+    ctx.setLineDash([3,5]);shape([[x,.03,z],[x,duct.y,z]],null,"#abd2c797",1,false);ctx.setLineDash([]);
+  }
+  if(report.clash!==null){
+    const [ax,az]=pointAt(routes[which],report.clash);
+    const [bx,by]=project(ax,.12,az);
+    ctx.beginPath();ctx.arc(bx,by,5,0,Math.PI*2);ctx.strokeStyle="#42281a";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#ffb38b";ctx.fill();
+  }
+  function annotate(x,y,z,dx,dy,label){
+    const anchor=project(x,y,z);
+    const tx=Math.max(39,Math.min(sw-43,anchor[0]+dx)),ty=Math.max(48,Math.min(sh-36,anchor[1]+dy));
+    polygon([anchor,[tx,ty]],null,"#cce1d7",1,false);
+    ctx.font=(sw<430 ? 10 : 12)+"px Trebuchet MS";
+    const tw=ctx.measureText(label).width;
+    ctx.fillStyle="#163f3d";ctx.fillRect(tx-tw/2-5,ty-9,tw+10,18);
+    ctx.fillStyle="#f0f5e8";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,tx,ty);
+  }
+  annotate(duct.x+duct.w/2,duct.y+duct.h,duct.z+.7,-5,-25,"Duct D-02");
+  annotate(14.5,.02,3.3,14,17,"Exit bay");
+}
+get("routes").innerHTML=routes.map((r,i)=>'<button type="button" class="route" data-route="'+i+'"><strong>'+r.name+'</strong><span>'+routeLength(r).toFixed(1)+' m</span></button>').join("");
+[...get("routes").children].forEach((b,i)=>b.addEventListener("click",()=>{which=i;ratio=0;playing=false;updateReview();}));
+level.addEventListener("input",()=>{playing=false;updateReview();});
+slider.addEventListener("input",()=>{playing=false;ratio=Number(slider.value)/100;updateProgress();});
+get("play").addEventListener("click",()=>{
+  const stop=report.clash===null ? 1 : report.clash/report.total;
+  if(!playing && ratio>=stop-.0001)ratio=0;
+  playing=!playing;last=0;updateProgress();
+});
+get("jump").addEventListener("click",()=>{if(report.clash===null)return;playing=false;ratio=report.clash/report.total;updateProgress();});
+get("camera").addEventListener("click",()=>{yaw=-.61;tilt=.59;queue();});
+get("report").addEventListener("click",()=>{
+  const content=["Mechanical room M-04",routes[which].name+" · "+meters(report.total),"Cabinet height "+meters(Number(level.value)),assessmentText(),"Independent Resolve concept using sample geometry."].join("\r\n");
+  const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="resolve-m04-clearance-finding.txt";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  yaw=Math.max(-1.2,Math.min(.44,yaw+(e.clientX-drag.x)*.009));
+  tilt=Math.max(.38,Math.min(.84,tilt+(e.clientY-drag.y)*.008));
+  drag={x:e.clientX,y:e.clientY};queue();
+});
+canvas.addEventListener("lostpointercapture",()=>{drag=null;});
+canvas.addEventListener("keydown",e=>{
+  const step={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
+  if(!step)return;e.preventDefault();
+  yaw=Math.max(-1.2,Math.min(.44,yaw+step[0]));tilt=Math.max(.38,Math.min(.84,tilt+step[1]));queue();
+});
+new ResizeObserver(queue).observe(canvas);
+updateReview();
+</script>
+</body>
+</html>
