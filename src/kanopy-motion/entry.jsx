@@ -10,6 +10,12 @@ const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
 let lenis;
 let previous;
 let latest;
+let manuallyReduced = false;
+const reduced = () => preference.matches || manuallyReduced;
+const motionToggle = document.createElement('button');
+motionToggle.className = 'motion-toggle';
+motionToggle.setAttribute('aria-label', 'Reduce motion and use native scrolling');
+document.querySelector('.header-meta').append(motionToggle);
 const counters = ['below', 'coverage'].map(id => {
   const fallback = document.getElementById(id);
   const initial = parseInt(fallback.textContent, 10) || 0;
@@ -25,7 +31,7 @@ function updateNumbers(values) {
   counters.forEach(({ id, initial, root }) => {
     const value = values?.[id] ?? initial;
     const suffix = id === 'coverage' ? '%' : '';
-    root.render(preference.matches
+    root.render(reduced()
       ? <span>{value}{suffix}</span>
       : <CountUp from={initial} to={value} duration={0.32} decimals={0}
           mode="count" easing="easeOut" trigger="load" suffix={suffix} />);
@@ -35,7 +41,7 @@ function updateNumbers(values) {
 function configureScroll() {
   lenis?.destroy();
   lenis = undefined;
-  if (!preference.matches) {
+  if (!reduced()) {
     lenis = new Lenis({
       autoRaf: true,
       duration: 0.7,
@@ -45,7 +51,11 @@ function configureScroll() {
       allowNestedScroll: true
     });
   }
-  document.documentElement.dataset.motion = preference.matches ? 'reduced' : 'enabled';
+  document.documentElement.dataset.motion = reduced() ? 'reduced' : 'enabled';
+  motionToggle.textContent = reduced() ? 'Motion off' : 'Motion on';
+  motionToggle.setAttribute('aria-pressed', String(reduced()));
+  motionToggle.disabled = preference.matches;
+  motionToggle.title = preference.matches ? 'Reduced motion is enabled in your system settings' : 'Toggle animation and smooth scrolling';
   updateNumbers(latest);
 }
 
@@ -53,7 +63,7 @@ function updateMotion(event) {
   const next = event.detail;
   latest = next;
   updateNumbers(next);
-  if (!preference.matches && previous) {
+  if (!reduced() && previous) {
     if (previous.selected !== next.selected) {
       gsap.fromTo('#detail', { opacity: 0.65, y: 4 }, {
         opacity: 1, y: 0, duration: 0.2, ease: 'power2.out', overwrite: true,
@@ -79,15 +89,20 @@ function updateMotion(event) {
 }
 
 document.addEventListener('kanopy:render', updateMotion);
-preference.addEventListener('change', () => {
-  gsap.killTweensOf(['#detail', '#planList', '#clearance-threshold']);
-  gsap.set(['#detail', '#planList'], { clearProps: 'opacity,transform' });
+function syncPreference() {
+  gsap.killTweensOf(['#map', '#detail', '#planList', '#clearance-threshold']);
+  gsap.set(['#map', '#detail', '#planList'], { clearProps: 'opacity,transform' });
   if (latest) gsap.set('#clearance-threshold', {
     attr: { y1: 40 + latest.target * 20, y2: 40 + latest.target * 20 }
   });
   configureScroll();
-});
+}
+preference.addEventListener('change', syncPreference);
+motionToggle.addEventListener('click', () => { manuallyReduced = !manuallyReduced; syncPreference(); });
 configureScroll();
+if (!reduced()) gsap.fromTo('#map', { opacity: 0.6, y: 8 }, {
+  opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', clearProps: 'opacity,transform'
+});
 previous = {
   selected: document.querySelector('.map-node[aria-pressed="true"]')?.dataset.select,
   target: Number(document.getElementById('target').value),
