@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee9da">
+<meta name="description" content="Explore an illustrated solar site and assemble a handoff record. An independent Charge Robotics concept.">
+<link rel="icon" href="data:,">
+<title>Row Record · Independent Charge Robotics concept</title>
+<style>
+:root{--paper:#eee9da;--cream:#faf7ec;--ink:#17282a;--muted:#435459;--line:#a2a69a;--plum:#4b263b;--site:#d8d9c1;--teal:#244650;--yellow:#f9cb64;--mono:ui-monospace,Consolas,monospace;--g:clamp(15px,4vw,64px)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Helvetica Neue",Arial,sans-serif}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer;min-height:44px}button:disabled{opacity:.58;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #952e2b;outline-offset:3px}h1,h2,h3,p{margin:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-inline:var(--g);padding-block:12px;border-bottom:1px solid var(--line);font:12px/1.3 var(--mono)}.top strong{letter-spacing:.08em}.topgroup{display:flex;align-items:center;gap:18px}.topgroup a{display:grid;place-items:center;min-height:44px}
+.lead{display:grid;grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);gap:25px;align-items:end;padding:27px var(--g) 24px}.lead h1{font:900 clamp(4rem,10.7vw,10rem)/.77 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.101em}.lead p{max-width:37ch;color:var(--muted);margin-bottom:3px}
+.work{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,29%);margin:0 var(--g);border:1px solid #858b72;background:var(--site)}
+.stage{position:relative;min-width:0;min-height:clamp(390px,40vw,610px);isolation:isolate;overflow:hidden}.stage canvas,.targets{position:absolute;inset:0;width:100%;height:100%}.targets{pointer-events:none}.stageTop{position:absolute;inset:12px 13px auto 13px;display:flex;justify-content:space-between;gap:10px;align-items:start;pointer-events:none;font:12px/1.3 var(--mono)}.stageTop p{padding:6px 8px;background:#f7f3df;border:1px solid #8b9279}.views{display:flex;gap:6px;pointer-events:auto}.views button{min-width:44px;border:1px solid #748273;background:var(--cream);border-radius:0;font-weight:bold;font-size:17px}.stageBottom{position:absolute;bottom:11px;left:13px;right:13px;display:flex;justify-content:space-between;gap:8px;color:#243b37;pointer-events:none;font:11px/1.25 var(--mono)}.stageBottom span{background:#f4f1df;border:1px solid #8b9279;padding:5px 7px}.spot{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(44px,4.5vw,58px);height:44px;border:0;background:transparent;pointer-events:auto;padding:0;color:#fff;touch-action:manipulation}.spot span{display:grid;place-items:center;min-width:26px;height:23px;padding:0 3px;border:1px solid #afc4b6;background:#203f46;font:11px var(--mono);box-shadow:0 2px 0 #203f4655}.spot[data-state="hold"] span{background:#f9cb64;color:#251729;border-color:#633452}.spot[aria-pressed="true"] span,.spot:hover span,.spot:focus-visible span{background:#fff;color:#17282a;outline:2px solid #331a2b;outline-offset:2px}.spot:focus-visible{outline-offset:-3px}
+.inspect{min-width:0;border-left:1px solid #858b72;background:#f9f5e8;display:flex;flex-direction:column;padding:20px clamp(13px,2.1vw,30px)}.read h2{font:700 clamp(2.3rem,4.1vw,4.5rem)/.95 Georgia,serif;letter-spacing:-.07em;margin:7px 0}.eyebrow{font:11px var(--mono);color:var(--muted);letter-spacing:.05em}.status{font:700 13px/1.3 var(--mono);margin-bottom:15px;color:#224749}.status.hold{color:#792c36}.inspect dl{display:grid;gap:0;margin:15px 0}.inspect dl div{display:grid;grid-template-columns:1fr 1.1fr;gap:7px;align-items:baseline;padding:9px 0;border-top:1px solid #b0b5a6}.inspect dt{font-size:.83rem;color:var(--muted)}.inspect dd{margin:0;font-size:.87rem;font-weight:bold;overflow-wrap:anywhere}.reason{min-height:3.3em;color:var(--muted);font-size:.91rem}.action{margin-top:auto;padding-top:14px}.action button,.export{width:100%;border:1px solid #263d3f;background:#263d3f;color:white;font-weight:bold;padding-inline:8px}.preview{font:12px/1.4 var(--mono);min-height:2.5em;color:var(--muted);margin-top:12px}.jump{display:flex;justify-content:space-between;gap:9px;margin-top:10px}.jump button{border:1px solid #7e8a7c;background:transparent;flex:1;padding:0 6px;font-size:.8rem}
+.handoff{margin:0 var(--g) 38px;padding:23px 0 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(170px,.65fr) minmax(0,1.35fr);gap:21px}.handoff h2{font:700 clamp(2.35rem,5vw,4.7rem)/.9 Georgia,serif;letter-spacing:-.065em}.handoff p{font-size:.9rem;color:var(--muted);margin:8px 0}.handoff .export{width:auto;margin:6px 0 16px;padding:0 14px}.handoff ul{list-style:none;margin:0;padding:0}.handoff li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border-top:1px solid var(--line);font-size:.87rem}.handoff li button{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}.handoff li button:first-child{text-align:left}.foot{display:flex;justify-content:space-between;gap:14px;margin:0 var(--g);padding-bottom:24px;font-size:.81rem;color:var(--muted)}
+@media(max-width:850px){.work{grid-template-columns:minmax(0,1fr) minmax(215px,31%)}.inspect{padding:15px 12px}.lead h1{font-size:clamp(3.8rem,11vw,7rem)}}
+@media(max-width:630px){.lead{display:block;padding-top:20px;padding-bottom:15px}.lead h1{font-size:clamp(3.65rem,13vw,5.4rem)}.lead p{margin-top:12px;font-size:.92rem}.top{padding:5px 0}.topgroup{gap:8px}.topgroup span{display:none}.work{display:block}.stage{min-height:337px}.inspect{border-left:0;border-top:1px solid #858b72}.inspect dl{margin-block:8px}.inspect dl div{padding:6px 0}.reason{min-height:0}.preview{min-height:0}.handoff{display:block}.handoff ul{margin-bottom:14px}.stageTop{inset:8px 8px auto}.stageBottom{bottom:8px;left:8px;right:8px}}
+</style>
+</head>
+<body>
+<header class="top"><strong>ROW RECORD</strong><div class="topgroup"><span>Independent Charge Robotics concept</span><a href="#handoff">Handoff ↓</a></div></header>
+<main>
+<div class="lead"><h1>Row Record.</h1><p>Sweep across a solar field to inspect its assembly records. Open an amber bay to see what’s holding it back.</p></div>
+<section class="work" aria-label="Solar bay evidence explorer">
+  <div class="stage" id="stage">
+    <canvas id="site" aria-hidden="true"></canvas>
+    <div class="targets" id="targets" role="group" aria-label="Choose a bay in the field"></div>
+    <div class="stageTop"><p>JUNIPER FIELD / BLOCK 04</p><div class="views"><button type="button" id="left" aria-label="Rotate field left">↶</button><button type="button" id="right" aria-label="Rotate field right">↷</button></div></div>
+    <div class="stageBottom"><span>Shortcuts ← → rotate</span><span>Amber / needs review</span></div>
+  </div>
+  <aside class="inspect" aria-label="Selected bay record">
+    <div class="read" aria-live="polite"><p class="eyebrow">INSTALLATION HANDOFF</p><h2 id="bay">B2</h2><p id="state" class="status hold">Hold · evidence incomplete</p>
+    <dl><div><dt>Expected serial</dt><dd id="expected"></dd></div><div><dt>Scanned serial</dt><dd id="serial"></dd></div><div><dt>Assembly check</dt><dd id="check"></dd></div><div><dt>Verification photo</dt><dd id="photo"></dd></div></dl>
+    <p id="reason" class="reason"></p></div>
+    <div class="action"><button type="button" id="add">Add to handoff</button><p class="preview" id="preview">Hover or focus a bay to preview it.</p><div class="jump"><button type="button" id="next">Next flagged bay →</button></div></div>
+  </aside>
+</section>
+<section class="handoff" id="handoff"><div><h2>Handoff</h2><p id="summary" aria-live="polite">No bays added.</p><button type="button" class="export" id="export" disabled>Download review CSV</button></div><ul id="list" aria-label="Saved bay records"></ul></section>
+</main>
+<footer class="foot"><span>Fictional evidence for an independent Charge Robotics concept.</span><a href="https://www.chargerobotics.com/">Sunrise Factory ↗</a></footer>
+<script>
+const id = name => document.getElementById(name);
+const rows = Array.from({length:12}, (_, i) => {
+  const bay = 'ABC'[Math.floor(i/4)] + (i%4+1);
+  const expected = 'SR-' + (4220+i);
+  return {bay, expected, scanned:bay==='C3'?'SR-4210':expected, check:'Recorded',
+    photo:bay==='B2'?'Missing':`Photo ${bay}-01`, x:i%4*2.7-4.05, z:Math.floor(i/4)*2.7-2.7};
+});
+const issue = row => row.scanned!==row.expected ? 'Serial mismatch' : row.photo==='Missing' ? 'Missing verification photo' : '';
+const cv = id('site'), cx = cv.getContext('2d'), stage = id('stage');
+let chosen = rows.find(row => row.bay==='B2'), focus = null, angle = -.30, saved = [];
+let w, h, scale;
+const buttons = new Map();
+function choose(row){chosen=row;renderRecord();paint();}
+for(const row of rows){
+  const b = document.createElement('button');
+  b.type='button';b.className='spot';b.dataset.state=issue(row)?'hold':'clear';
+  b.setAttribute('aria-label',`Bay ${row.bay}, ${issue(row)||'record complete'}`);
+  const tag=document.createElement('span');tag.textContent=row.bay;b.append(tag);
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')preview(row);};
+  b.onpointerleave=()=>preview(null);
+  b.onfocus=()=>preview(row);b.onblur=()=>preview(null);
+  b.onclick=()=>choose(row);
+  id('targets').append(b);buttons.set(row,b);
+}
+function preview(row){
+  focus=row;id('preview').textContent=row?`${row.bay} / ${issue(row)||'record complete'}`:'Hover or focus a bay to preview it.';paint();
+}
+function turn(delta){angle=Math.max(-.68,Math.min(.68,angle+delta));paint();}
+id('left').onclick=()=>turn(-.28);id('right').onclick=()=>turn(.28);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowLeft'?-.28:.28);}});
+function point(x,y,z){
+  const across=x*Math.cos(angle)-z*Math.sin(angle);
+  const depth=x*Math.sin(angle)+z*Math.cos(angle);
+  const perspective=1/(1+depth*.014);
+  return [w*.50+across*scale*perspective,h*.54+(depth*.60-y)*scale*perspective,depth];
+}
+function face(coords, fill, stroke, width=1){
+  cx.beginPath();coords.forEach(([x,y,z],i)=>{const [a,b]=point(x,y,z);if(i)cx.lineTo(a,b);else cx.moveTo(a,b);});cx.closePath();
+  if(fill){cx.fillStyle=fill;cx.fill();}if(stroke){cx.lineWidth=width;cx.strokeStyle=stroke;cx.stroke();}
+}
+function segment(a,b,color,width=1){
+  const p=point(...a),q=point(...b);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.strokeStyle=color;cx.lineWidth=width;cx.stroke();
+}
+function board(row){
+  const {x,z}=row, hot=chosen===row || focus===row, flagged=issue(row);
+  const left=x-1.21,right=x+1.21, near=z-.79,far=z+.81, y0=.92,y1=.44;
+  face([[left+.2,0,near+.22],[right+.76,0,near+.36],[right+.53,0,far+.52],[left+.3,0,far+.35]],'#5a67594a');
+  for(const p of [left+.27,right-.27]){
+    segment([p,0,z+.22],[p,.62,z+.22],'#42493b',2.3);segment([p,0,z+.22],[p,.80,z-.46],'#657262',.9);
+  }
+  face([[left,y0,near],[right,y0,near],[right,y1,far],[left,y1,far]],flagged?'#684953':'#315760',hot?'#f9cb64':'#abc0ae',hot?2.8:1);
+  face([[left,y1,far],[right,y1,far],[right,y1-.10,far],[left,y1-.10,far]],'#173339','#646d61',.6);
+  for(let i=1;i<8;i++){const u=left+(right-left)*i/8;segment([u,y0,near],[u,y1,far],flagged?'#b99580':'#82aaac',.65);}
+  for(let j=1;j<4;j++){const f=j/4, a=y0+(y1-y0)*f,b=near+(far-near)*f;segment([left,a,b],[right,a,b],flagged?'#b99580':'#82aaac',.63);}
+  const [a,b,depth]=point(x,.48,z+.56), button=buttons.get(row);
+  button.style.left=a+'px';button.style.top=b+'px';button.style.zIndex=Math.round(50+depth*5);
+}
+function paint(){
+  if(!w||!h)return;
+  cx.clearRect(0,0,w,h);
+  for(let i=-20;i<=20;i++){
+    segment([i*.55,0,-16],[i*.55,0,16],'#aeb59c',.54);
+    segment([-16,0,i*.55],[16,0,i*.55],'#b1b99e',.54);
+  }
+  face([[-5.9,0,-4.0],[5.9,0,-4.0],[5.9,0,4.0],[-5.9,0,4.0]],'#bcc6a7','#74816d');
+  for(const z of [-3.86,-1.35,1.35,3.93])face([[-5.7,0,z-.13],[5.75,0,z-.13],[5.75,0,z+.13],[-5.7,0,z+.13]],'#d4cfaa');
+  for(const z of [-4.0,4.0])for(let i=-5;i<=5;i++)segment([i,0,z],[i,.2,z],'#617b69',.9);
+  const sorted=[...rows].sort((a,b)=>point(a.x,0,a.z)[2]-point(b.x,0,b.z)[2]);
+  sorted.forEach(board);
+  id('left').disabled=angle<=-.68;id('right').disabled=angle>=.68;
+}
+new ResizeObserver(()=>{
+  w=stage.clientWidth;h=stage.clientHeight;const d=Math.min(2,window.devicePixelRatio||1);
+  cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);scale=Math.min(w/13.4,h/8.85);paint();
+}).observe(stage);
+function renderRecord(){
+  const row=chosen,cause=issue(row);
+  id('bay').textContent=row.bay;id('state').textContent=cause?'Hold · '+cause:'Ready · record complete';
+  id('state').classList.toggle('hold',Boolean(cause));
+  id('expected').textContent=row.expected;id('serial').textContent=row.scanned;
+  id('check').textContent=row.check;id('photo').textContent=row.photo;
+  id('reason').textContent=cause==='Serial mismatch'?'The photo exists but the scanned serial does not match the planned bay. Confirm which unit was installed.':cause?'The scan and assembly check are present. Add the missing photo to complete this record.':'The serial matches. The assembly check and verification photo are both present.';
+  id('add').disabled=!cause||saved.includes(row);
+  id('add').textContent=saved.includes(row)?'Added to handoff':'Add to handoff';
+  for(const [record, button] of buttons)button.setAttribute('aria-pressed',String(row===record));
+}
+id('next').onclick=()=>{
+  const held=rows.filter(issue);const i=(held.indexOf(chosen)+1)%held.length;choose(held[i]);buttons.get(held[i]).focus({preventScroll:true});
+};
+function renderList(){
+  id('summary').textContent=saved.length===0?'No bays added.':saved.length===1?'1 bay needs follow-up.':saved.length+' bays need follow-up.';
+  id('export').disabled=saved.length===0;id('list').replaceChildren();
+  for(const row of saved){
+    const li=document.createElement('li'),open=document.createElement('button'),remove=document.createElement('button');
+    open.type=remove.type='button';open.textContent=row.bay+' · '+issue(row);open.onclick=()=>{choose(row);buttons.get(row).focus();};
+    remove.textContent='Remove';remove.setAttribute('aria-label','Remove bay '+row.bay);
+    remove.onclick=()=>{saved=saved.filter(r=>r!==row);renderList();renderRecord();};
+    li.append(open,remove);id('list').append(li);
+  }
+}
+id('add').onclick=()=>{if(issue(chosen)&&!saved.includes(chosen)){saved.push(chosen);renderList();renderRecord();}};
+id('export').onclick=()=>{
+  const header='site,bay,expected_serial,scanned_serial,assembly_check,verification_photo,hold_reason';
+  const csv=[header,...saved.map(r=>['Juniper Block 04',r.bay,r.expected,r.scanned,r.check,r.photo,issue(r)].join(','))].join('\r\n')+'\r\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const anchor=document.createElement('a');anchor.href=url;anchor.download='juniper-handoff.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+renderRecord();
+</script>
+</body>
+</html>
