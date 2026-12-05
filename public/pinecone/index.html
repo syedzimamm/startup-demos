@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7efe3"><title>Swatch Index · Pinecone concept</title>
+<style>
+:root{color-scheme:light;--paper:#f7efe3;--ink:#2e2334;--muted:#605460;--rust:#983427;--line:#b7a4a3;--sage:#e0e3ce;--gut:clamp(15px,5vw,77px);--mono:ui-monospace,Consolas,monospace;--sans:"Helvetica Neue",Arial,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans)}html{scroll-behavior:smooth}button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}button:disabled{opacity:.48;cursor:default}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:6px var(--gut);border-bottom:1px solid var(--line)}header a{font-size:13px}.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:17px;font-weight:750}.brand::before{content:"";width:14px;height:14px;border:1px solid var(--rust);background:repeating-linear-gradient(45deg,transparent 0 3px,var(--rust) 4px 5px,transparent 6px);transform:rotate(-8deg)}
+.catalog{padding:0 var(--gut) clamp(21px,4vw,54px)}.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,19rem);gap:11px 24px;align-items:end;padding:clamp(24px,4.4vw,66px) 0 clamp(13px,2vw,27px);border-bottom:1px solid var(--line)}h1,h2,h3,p{margin-top:0}h1{font:400 clamp(3.1rem,8.9vw,10rem)/.81 var(--serif);letter-spacing:-.09em;margin:0}h1 em{color:var(--rust);font-weight:400}.mast p{margin:0;color:var(--muted);max-width:39ch}
+.search{padding:10px 0 12px;border-bottom:1px solid var(--line)}.search form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end;max-width:730px}.search label{grid-column:1/-1;font-size:12px;font-weight:750}.search input{border:1px solid #836d76;background:#fff9ee;padding:7px 10px;min-height:46px;min-width:0}.search button,.actions button,.tray button,.inspect button{padding:6px 12px;min-height:44px;border:1px solid #977982;background:none;font-size:14px}.search #submit,.inspect #pin{background:var(--rust);color:#fff5e8;border-color:var(--rust);font-weight:750}.search #submit:hover,.inspect #pin:hover{background:#ae4934}.search .samples{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:7px}.samples button{padding:5px 8px;font-size:12px}.samples button:hover,.actions button:hover{background:#eaddd0}.actions{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:10px}.actions button[aria-pressed=true]{background:var(--ink);color:#f9ede0;border-color:var(--ink)}.actions span{font-size:13px;color:var(--muted)}
+.index{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,.30fr);gap:16px 25px;margin-top:14px}.match-count{font-size:13px;color:var(--muted);min-height:21px;margin:0 0 7px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 8px}.swatch{border:1px solid #a48788;background:#fffaef;padding:5px;text-align:left;min-width:0}.swatch[aria-pressed=true]{outline:2px solid var(--rust);outline-offset:-2px}.swatch:hover{background:#eddfd5}.swatch canvas{display:block;width:100%;height:auto;aspect-ratio:1.68;background:#b9a697}.swatch .name,.swatch .tags{display:block;padding:0 3px;overflow-wrap:anywhere}.swatch .name{font:750 14px/1.22 var(--sans);margin-top:6px}.swatch .tags{font:11px/1.22 var(--mono);color:#635665;margin:3px 0 4px}.inspect{padding:12px 0 12px 15px;border-left:1px solid var(--line);align-self:start;position:sticky;top:10px}.inspect h2{font:400 31px/.96 var(--serif);letter-spacing:-.06em;margin:0 0 8px}.inspect p{font-size:14px;color:var(--muted);margin:0 0 9px}.inspect dl{display:grid;grid-template-columns:1fr auto;gap:0;font-size:13px;margin:0 0 9px}.inspect dt,.inspect dd{margin:0;padding:5px 0;border-top:1px solid #b9a4ab}.inspect dd{font-weight:700;text-align:right}.inspect #pin[aria-pressed=true]{background:transparent;color:var(--rust)}.notice{grid-column:1/-1;border:1px dashed var(--line);padding:14px;color:var(--muted)}
+.tray{background:var(--sage);color:#2a3028;border-top:1px solid #909783;padding:clamp(28px,5vw,72px) var(--gut);display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:13px clamp(18px,6vw,94px)}.tray h2{font:400 clamp(2.65rem,7vw,6.8rem)/.86 var(--serif);letter-spacing:-.08em;margin:0 0 10px}.tray p{font-size:14px;max-width:41ch;margin:0 0 10px}.tray button{border-color:#536254}.tray #download{background:#263e2d;color:#fff9e5;border-color:#263e2d;font-weight:750}.tray ol{margin:0;padding:0;list-style:none}.tray li{padding:8px 0;border-top:1px solid #798773;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px}.tray li h3{font-size:16px;margin:0 0 2px}.tray li p{margin:0}.tray li button{font-size:12px}.tray details{font-size:14px;margin-top:10px}.tray summary{cursor:pointer}.tray details p{margin-top:7px}footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.mast,.index,.tray{grid-template-columns:1fr}.mast p{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inspect{position:static;border-left:0;border-top:1px solid var(--line);padding:9px 0}.search .samples{gap:3px}.samples button{padding-inline:5px}.tray{gap:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body id="top">
+<header><a class="brand" href="#top">Swatch Index</a><a href="#shortlist" id="short-link">Sample tray (0) ↓</a></header>
+<main>
+<section class="catalog" aria-labelledby="title">
+<div class="mast"><h1 id="title">Find the <em>fabric.</em></h1><p>Search a fictional textile collection by color and feel. Then rule out samples you can’t use.</p></div>
+<div class="search">
+  <form id="search"><label for="query">Describe a swatch</label><input id="query" type="search" value="warm rust soft weave" maxlength="100" autocomplete="off"><button id="submit" type="submit">Find matches</button></form>
+  <div class="samples" role="group" aria-label="Load an example search"><button type="button" data-query="warm rust soft weave">Soft rust</button><button type="button" data-query="cool blue fine stripe">Fine blue stripe</button><button type="button" data-query="rough natural heavyweight">Heavy natural weave</button></div>
+  <div class="actions" role="group" aria-label="Required sample properties"><button type="button" id="wash" aria-pressed="false">Machine washable</button><button type="button" id="stock" aria-pressed="false">In stock</button><span>Requirements apply before ranking.</span></div>
+</div>
+<div class="index">
+  <div><p class="match-count" id="match-count" role="status"></p><div class="grid" id="grid" aria-label="Ranked textile swatches"></div></div>
+  <aside class="inspect" aria-labelledby="inspect-title"><h2 id="inspect-title">Swatch details</h2><p id="why"></p><dl id="properties"></dl><button type="button" id="pin" aria-pressed="false">Add to tray</button></aside>
+</div>
+</section>
+<section class="tray" id="shortlist" aria-labelledby="tray-title">
+  <div><h2 id="tray-title">Sample tray</h2><p>Keep candidates from different searches together. Download your choices with their care and stock details.</p><button type="button" id="download" disabled>Download shortlist</button></div>
+  <div><ol id="pins" aria-label="Shortlisted swatches"></ol><details><summary>How are samples ranked?</summary><p>Recognized descriptors form a query vector. Cosine similarity ranks eight fictional fabric attributes. The care and stock buttons filter the collection before ranking. Colors, care labels, and inventory in this prototype are illustrative.</p></details></div>
+</section>
+</main>
+<footer><span>Independent concept for Pinecone · Fictional samples</span><a href="https://docs.pinecone.io/guides/search/filter-by-metadata">Pinecone metadata filtering ↗</a></footer>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const attributes=["warm","rust","soft","blue","stripe","fine","rough","heavy","natural"];
+const fabric=[
+ ["T01","Burnt sienna velvet","Velvet","#a84f39","velvet",false,false,[9,10,10,1,1,5,1,6,3]],
+ ["T02","Clay cotton basket","Cotton","#c77b63","basket",true,true,[9,9,7,1,1,3,5,5,4]],
+ ["T03","Cedar brushed twill","Twill","#99452f","twill",true,false,[8,9,8,1,2,5,3,6,2]],
+ ["T04","Dusk pinstripe","Cotton","#5c6e94","stripe",true,true,[1,1,7,10,10,9,1,3,1]],
+ ["T05","Indigo ticking","Cotton","#3a4e7e","stripe",true,false,[1,1,5,10,9,7,2,5,1]],
+ ["T06","Slate chambray","Chambray","#718495","plain",true,true,[1,1,7,9,2,9,1,3,2]],
+ ["T07","Flax sackcloth","Linen","#aa9072","basket",false,true,[5,2,1,1,1,1,10,10,10]],
+ ["T08","Oat canvas","Canvas","#beaa88","plain",true,true,[5,1,3,1,1,2,8,9,10]],
+ ["T09","Fern herringbone","Wool","#747952","twill",false,true,[4,1,5,2,4,4,7,8,7]],
+ ["T10","Shell satin","Satin","#dab99f","velvet",false,true,[6,3,10,1,1,10,1,2,4]],
+ ["T11","Paprika ticking","Linen","#ae6450","stripe",true,true,[9,9,3,1,9,5,5,6,4]],
+ ["T12","Midnight basket","Wool","#414953","basket",false,false,[1,1,5,5,1,2,7,10,4]]
+].map(([id,name,material,color,pattern,wash,stock,vector])=>({id,name,material,color,pattern,wash,stock,vector}));
+const words={warm:"warm",sunset:"warm",rust:"rust",orange:"rust",terracotta:"rust",clay:"rust",red:"rust",soft:"soft",smooth:"soft",velvet:"soft",blue:"blue",cool:"blue",indigo:"blue",navy:"blue",stripe:"stripe",striped:"stripe",pinstripe:"stripe",fine:"fine",lightweight:"fine",rough:"rough",coarse:"rough",textured:"rough",heavy:"heavy",heavyweight:"heavy",thick:"heavy",natural:"natural",linen:"natural",flax:"natural",oat:"natural"};
+const pins=new Set();
+let query="",wash=false,stock=false,selected=null;
+function rank(text,requireWash,requireStock){
+  const recognized=new Set(text.toLowerCase().split(/[^a-z]+/).map(word=>Object.hasOwn(words,word)?words[word]:null).filter(Boolean));
+  const vector=attributes.map(a=>Number(recognized.has(a)));
+  const norm=Math.hypot(...vector);
+  const eligible=f=>!(requireWash&&!f.wash||requireStock&&!f.stock);
+  const similarity=f=>norm?f.vector.reduce((sum,n,i)=>sum+n*vector[i],0)/(Math.hypot(...f.vector)*norm):0;
+  const all=fabric.map(f=>({...f,score:similarity(f)})).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+  return {rows:all.filter(eligible),recognized,removed:all.filter(f=>!eligible(f)),topExcluded:all.length&&!eligible(all[0])?all[0]:null};
+}
+function texture(canvas,f){
+  const c=canvas.getContext("2d");if(!c)return;
+  const w=320,h=190;canvas.width=w;canvas.height=h;
+  c.fillStyle=f.color;c.fillRect(0,0,w,h);
+  let seed=Number(f.id.slice(1))*313337;
+  const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  if(f.pattern==="stripe"){
+    for(let x=11;x<w;x+=23){c.fillStyle="#ffe9cdbb";c.fillRect(x,0,2,h);c.fillStyle="#19112445";c.fillRect(x+3,0,1,h);}
+  }
+  if(f.pattern==="basket"){
+    for(let x=0;x<w;x+=8)for(let y=0;y<h;y+=7){
+      c.fillStyle=(Math.floor(x/8)+Math.floor(y/7))%2?"#ffedc539":"#28172232";c.fillRect(x,y,7,6);
+    }
+  }
+  if(f.pattern==="twill"){
+    for(let i=-h;i<w;i+=7){c.strokeStyle="#f5d2a952";c.lineWidth=1.5;c.beginPath();c.moveTo(i,0);c.lineTo(i+h,h);c.stroke();}
+  }
+  const light=c.createLinearGradient(0,0,w,h);
+  light.addColorStop(0,"#fff7dc4e");light.addColorStop(.53,"#ffefc600");light.addColorStop(1,"#34202c50");c.fillStyle=light;c.fillRect(0,0,w,h);
+  for(let n=0;n<9600;n++){
+    const x=rng()*w,y=rng()*h,v=rng();
+    c.fillStyle=v>.49?"#fff1d329":"#25192736";c.fillRect(x,y,f.pattern==="velvet"?2.9:.85,f.pattern==="velvet"?1.5:2.2);
+  }
+  if(f.pattern!=="velvet"){
+    for(let i=1;i<h;i+=3){c.fillStyle="#e4d7af24";c.fillRect(0,i,w,1);}
+    for(let i=2;i<w;i+=4){c.fillStyle="#31223529";c.fillRect(i,0,1,h);}
+  }
+}
+function tag(f){return (f.wash?"Machine wash":"Specialty care")+" · "+(f.stock?"In stock":"Out of stock");}
+function details(){
+  const x=fabric.find(f=>f.id===selected);
+  get("inspect-title").textContent=x?x.name:"Swatch details";
+  get("pin").hidden=!x;
+  get("properties").replaceChildren();
+  if(!x){get("why").textContent="Select a sample to see its matching attributes.";return;}
+  const result=rank(query,wash,stock),terms=[...result.recognized];
+  const top=terms.filter(word=>x.vector[attributes.indexOf(word)]>=6);
+  get("why").textContent=top.length?"Strong match for "+top.join(", ")+".":terms.length?"Fewer strong matches for the current search.":"Browse the sample or add it to the tray.";
+  for(const [n,value] of [["Material",x.material],["Care",x.wash?"Machine washable":"Specialty care"],["Stock",x.stock?"In stock":"Out of stock"]]){
+    const term=document.createElement("dt"),description=document.createElement("dd");term.textContent=n;description.textContent=value;get("properties").append(term,description);
+  }
+  get("pin").setAttribute("aria-pressed",String(pins.has(x.id)));
+  get("pin").textContent=pins.has(x.id)?"Remove from tray":"Add to tray";
+}
+function render(){
+  const grid=get("grid"),result=rank(query,wash,stock);
+  if(!result.rows.some(f=>f.id===selected))selected=result.rows[0]?.id??null;
+  get("wash").setAttribute("aria-pressed",String(wash));get("stock").setAttribute("aria-pressed",String(stock));
+  get("match-count").textContent=result.rows.length+" swatches"+(result.topExcluded?" · "+result.topExcluded.name+" was filtered out.":result.recognized.size?" · Sorted by similarity.":query.trim()?" · No recognized descriptors. Try a preset.":" · Catalog order.");
+  grid.replaceChildren(...result.rows.map(f=>{
+    const b=document.createElement("button"),canvas=document.createElement("canvas"),name=document.createElement("span"),tags=document.createElement("span");
+    b.type="button";b.className="swatch";b.dataset.id=f.id;b.setAttribute("aria-pressed",String(f.id===selected));
+    canvas.setAttribute("aria-hidden","true");name.className="name";name.textContent=f.name;tags.className="tags";tags.textContent=f.id+" · "+f.material;
+    b.append(canvas,name,tags);texture(canvas,f);
+    b.onclick=()=>{selected=f.id;grid.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.id===selected)));details();};
+    return b;
+  }));
+  if(!result.rows.length){const p=document.createElement("p");p.className="notice";p.textContent="No samples meet both requirements.";grid.append(p);}
+  details();
+}
+function tray(){
+  get("short-link").textContent="Sample tray ("+pins.size+") ↓";get("download").disabled=!pins.size;
+  const list=get("pins");
+  list.replaceChildren(...fabric.filter(f=>pins.has(f.id)).map(f=>{
+    const li=document.createElement("li"),body=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),remove=document.createElement("button");
+    h.textContent=f.name;p.textContent=f.material+" · "+tag(f);remove.textContent="Remove";remove.type="button";remove.setAttribute("aria-label","Remove "+f.name);
+    remove.onclick=()=>{pins.delete(f.id);details();tray();(list.querySelector("button")??get("short-link")).focus({preventScroll:true});};
+    body.append(h,p);li.append(body,remove);return li;
+  }));
+  if(!pins.size){const msg=document.createElement("li");msg.textContent="Your sample tray is empty.";list.append(msg);}
+}
+function search(next){query=next;get("query").value=next;selected=null;render();}
+get("search").onsubmit=e=>{e.preventDefault();search(get("query").value);};
+for(const b of document.querySelectorAll("[data-query]"))b.onclick=()=>search(b.dataset.query);
+get("wash").onclick=()=>{wash=!wash;render();};get("stock").onclick=()=>{stock=!stock;render();};
+get("pin").onclick=()=>{if(pins.has(selected))pins.delete(selected);else if(selected)pins.add(selected);details();tray();};
+get("download").onclick=()=>{
+  const lines=["id,name,material,machine_washable,in_stock",...fabric.filter(f=>pins.has(f.id)).map(f=>[f.id,f.name,f.material,f.wash,f.stock].join(","))];
+  const url=URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="swatch-index-shortlist.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+search(get("query").value);tray();
+</script></body></html>
