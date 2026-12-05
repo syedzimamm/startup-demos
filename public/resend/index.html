@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Return Receipt · Resend concept</title><style>
+:root{--g:clamp(14px,4.8vw,72px);--hot:#e9a571;--line:#665a53;--paper:#f4e7d1;--ink:#221e1b}*{box-sizing:border-box}body{margin:0;background:#29221f;color:#fff4e5;font:16px/1.45 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;min-height:44px}a{color:inherit;text-underline-offset:4px}button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}button:disabled{opacity:.5;cursor:default}header,footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px var(--g);font-size:13px;border-bottom:1px solid var(--line)}h1,h2,p{margin-top:0}.hero{padding:clamp(22px,4vw,62px) var(--g) 19px;display:grid;grid-template-columns:1fr minmax(180px,.42fr);align-items:end;gap:12px}.hero h1{font:720 clamp(3.18rem,8.1vw,8rem)/.84 system-ui,sans-serif;letter-spacing:-.09em;margin:0}.hero em{color:var(--hot);font-style:normal}.hero p{max-width:42ch;margin:0;color:#e2ccbb}.bench{margin:0 var(--g);border:1px solid #a78c77;background:#3a2e27}.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#987660;border-bottom:1px solid #987660}.station{position:relative;padding:12px clamp(7px,2vw,27px);min-height:255px;background:#3b2d26;overflow:hidden}.station h2{font-size:16px;margin:0 0 7px}.station p{font:12px monospace;margin:0;color:#e4c6ab}.station::after{content:"";pointer-events:none;position:absolute;inset:74px 0 auto;height:161px;background:repeating-linear-gradient(90deg,transparent 0 26px,#e6bf921a 27px);border-block:1px solid #a5846840}.letters{position:relative;z-index:1;padding-top:20px;display:grid;gap:4px;align-content:start;min-height:128px}.slip{background:#f8e7c4;color:#34271f;border:1px solid #714b36;box-shadow:0 4px 0 #1f1715;padding:6px;font-size:13px;overflow-wrap:anywhere;animation:arrival .23s ease-out both}.slip strong{display:block}.slip.timeout{background:#efb197}.slip.cached{background:#d7dfad}.slip .token{font:11px monospace}.empty{font:12px monospace;color:#cdb3a2;padding:8px 0}@keyframes arrival{from{transform:translateX(-16px);opacity:.3}to{transform:none;opacity:1}}.transport{display:flex;gap:6px;flex-wrap:wrap;padding:11px clamp(8px,2vw,27px)}.transport button{border:1px solid #b78e76;padding:5px 9px;background:transparent}.transport #first{background:var(--hot);color:#261d17;border-color:var(--hot);font-weight:750}.cue{padding:0 clamp(8px,2vw,27px) 9px;margin:0;color:#f4ddc8;min-height:28px;font-size:14px}.audit{margin-top:24px;padding:clamp(28px,5vw,68px) var(--g);display:grid;grid-template-columns:minmax(170px,.65fr) 1.35fr;gap:13px 32px;background:var(--paper);color:var(--ink)}.audit h2{font:400 clamp(2.4rem,5.9vw,6.5rem)/.86 Georgia;letter-spacing:-.075em;margin:0 0 10px}.audit p{font-size:14px}.audit ol{padding-left:23px;margin:0}.audit li{border-top:1px solid #9f8673;padding:9px 0;font-size:14px}.audit button{border:0;background:#4b3023;color:#fff1dc;padding:4px 10px}.audit button:focus-visible{outline-color:#7b3b23}
+@media(max-width:690px){.hero,.audit{grid-template-columns:1fr}.station{min-height:235px}.station h2{font-size:13px;line-height:1.2}.station p,.slip .token{font-size:10px}.slip{font-size:11px}.transport button{font-size:13px}}@media(prefers-reduced-motion:reduce){.slip{animation:none}}
+</style></head><body><header><strong>Return Receipt</strong><a href="#audit">Delivery log ↓</a></header><main>
+<div class="hero"><h1>Did it <em>send?</em></h1><p>The app timed out after the mailroom accepted its request. Try both retries and check how many messages arrive.</p></div>
+<section class="bench" aria-label="Illustrated mailroom simulation">
+<div class="rack"><section class="station"><h2>01 · App</h2><p>Requests and replies</p><div class="letters" id="requests"></div></section><section class="station"><h2>02 · Mailroom</h2><p>Accepted keys</p><div class="letters" id="keys"></div></section><section class="station"><h2>03 · Inbox</h2><p id="total">0 delivered</p><div class="letters" id="inbox"></div></section></div>
+<div class="transport"><button id="first">Send, then lose reply</button><button id="same" disabled>Retry same key</button><button id="fresh" disabled>Retry new key</button><button id="reset">Reset</button></div>
+<p class="cue" id="cue" role="status">Start with a request that times out after acceptance.</p>
+</section>
+<section class="audit" id="audit"><div><h2>Delivery log</h2><p>Simulated requests only. The log includes the keys, reply outcomes, and deliveries for this run.</p><button id="export" disabled>Download trace</button></div><ol id="events"></ol></section>
+</main><footer><span>Independent concept for Resend · No email is sent by this demo</span><a href="https://resend.com/changelog/idempotency-keys">Resend idempotency keys ↗</a></footer>
+<script>
+"use strict";
+const q=id=>document.getElementById(id);
+let events=[],known=new Map(),inbox=[],attempt=0,cue="Start with a request that times out after acceptance.";
+function send(key,lost){
+ const saved=known.get(key),id=saved??"mail-"+String(inbox.length+1).padStart(2,"0");
+ if(!saved){known.set(key,id);inbox.push({key,id});}
+ const result=lost?"Reply lost":saved?"Original receipt":"New receipt";
+ events.push({request:++attempt,key,id,result,delivered:!saved});
+ cue=lost?"The app saw a timeout. The inbox already received "+id+".":saved?"The same key returned "+id+". No extra delivery.":"The new key produced "+id+" and a second delivery.";
+ draw();
+}
+q("first").onclick=()=>send("welcome/217",true);
+q("same").onclick=()=>send("welcome/217",false);
+q("fresh").onclick=()=>send("welcome/217-retry",false);
+q("reset").onclick=()=>{events=[];known=new Map();inbox=[];attempt=0;cue="Start with a request that times out after acceptance.";draw();};
+function slip(title,token,extra=""){const el=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("span");el.className="slip"+(extra?" "+extra:"");strong.textContent=title;small.className="token";small.textContent=token;el.append(strong,small);return el;}
+function cards(id,rows){const el=q(id);el.replaceChildren(...rows);if(!rows.length){const empty=document.createElement("span");empty.className="empty";empty.textContent="Empty";el.append(empty);}}
+function draw(){
+ cards("requests",events.slice(-3).map(e=>slip("#"+e.request+" · "+e.result,e.key,e.result==="Reply lost"?"timeout":e.delivered?"":"cached")));
+ cards("keys",[...known].map(([k,id])=>slip(id,k)));
+ cards("inbox",inbox.map(e=>slip("Welcome message · "+e.id,e.key)));
+ q("total").textContent=inbox.length+(inbox.length===1?" delivered":" delivered");
+ q("cue").textContent=cue;q("first").disabled=events.length>0;q("same").disabled=!events.length||events.length>=8;q("fresh").disabled=!events.length||known.has("welcome/217-retry")||events.length>=8;q("export").disabled=!events.length;
+ q("events").replaceChildren(...events.map(e=>{const el=document.createElement("li");el.textContent="#"+e.request+" · "+e.key+" · "+e.result+" · "+e.id+(e.delivered?" delivered":" reused");return el;}));
+}
+q("export").onclick=()=>{const uri=URL.createObjectURL(new Blob([JSON.stringify(events,null,2)+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=uri;a.download="resend-mailroom-trace.json";a.click();setTimeout(()=>URL.revokeObjectURL(uri),1000);};
+draw();
+</script></body></html>
