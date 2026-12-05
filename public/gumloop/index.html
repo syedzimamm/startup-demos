@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loose Ends · Gumloop concept</title><style>
+:root{--g:clamp(13px,4.7vw,72px);--ink:#163841;--bg:#e1edec;--line:#a5b6b7;--accent:#a53822;--blue:#255f74}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;min-height:44px}button:disabled{opacity:.5;cursor:default}a{color:inherit;text-underline-offset:4px}button:focus-visible,a:focus-visible{outline:3px solid #923927;outline-offset:3px}header,footer{padding:10px var(--g);display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;font-size:13px;border-bottom:1px solid var(--line)}h1,h2,p{margin-top:0}.intro{padding:clamp(19px,4.5vw,59px) var(--g) 15px;display:grid;grid-template-columns:1fr minmax(160px,.45fr);align-items:end;gap:12px}.intro h1{font:400 clamp(3rem,7.8vw,8.3rem)/.84 Georgia;letter-spacing:-.081em;margin:0}.intro em{color:var(--accent);font-weight:400}.intro p{margin:0;max-width:36ch}.toolbar{margin:0 var(--g);display:flex;gap:4px 9px;flex-wrap:wrap;border-block:1px solid var(--line);padding:7px 0}.toolbar button,.report button{background:#f6f9f3;border:1px solid #668893;padding:5px 8px;font-size:14px}.toolbar button[aria-pressed=true]{background:var(--blue);color:#fffaee;border-color:var(--blue);font-weight:700}.loom{margin:0 var(--g);display:grid;grid-template-columns:minmax(115px,1fr) minmax(36px,.92fr) minmax(115px,1fr);align-items:start;position:relative;isolation:isolate;background-color:#f1f3e6;background-image:repeating-linear-gradient(0deg,transparent 0 21px,#7c98951c 22px);padding:clamp(8px,2vw,25px);gap:5px}.loom canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}.column:last-child{grid-column:3}.column h2{font:700 13px monospace;margin:0 0 8px}.rows{display:grid;gap:5px}.rows button{min-width:0;width:100%;background:#f9faee;border:1px solid #839b99;text-align:left;padding:4px 7px;overflow-wrap:anywhere}.rows button[aria-pressed=true]{border-color:#263e44;box-shadow:inset 4px 0 #bb6748;background:#ffecd2}.rows button strong{display:block;font-size:13px}.rows button span{font:12px monospace}.rows .missing{color:#56666b;font:12px monospace;padding:8px 0;min-height:44px}
+.live{color:#f3f8ee;background:#1e4149;padding:13px var(--g);font-size:14px;min-height:49px;margin:0}.report{padding:clamp(20px,4vw,52px) var(--g);display:grid;grid-template-columns:.64fr 1.36fr;gap:10px 29px}.report h2{font-size:clamp(2.3rem,5.2vw,5.5rem);letter-spacing:-.076em;line-height:.9;margin-bottom:9px}.report p{margin:0 0 9px;font-size:14px}.report ul{margin:0 0 10px;padding-left:21px}.report li{border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+@media(max-width:690px){.intro,.report{grid-template-columns:1fr}.loom{grid-template-columns:minmax(98px,1fr) minmax(28px,.26fr) minmax(98px,1fr)}.rows button strong{font-size:12px}.toolbar button{font-size:13px}}
+</style></head><body><header><strong>Loose Ends</strong><a href="#report">Output rows ↓</a></header><main>
+<section class="intro"><h1>Keep the <em>right pairs.</em></h1><p>Two catalog steps return rows at different speeds. Reorder one list and see whether the combine step still attaches the right tag.</p></section>
+<div class="toolbar" role="group" aria-label="Change join inputs"><button id="position" aria-pressed="true">Pair by position</button><button id="key" aria-pressed="false">Pair by ID</button><button id="scramble" aria-pressed="false">Reorder tags</button><button id="drop" aria-pressed="false">Omit tag T₂</button><button id="reset">Reset</button></div>
+<section class="loom" id="loom" aria-label="Illustrated pairing loom"><canvas aria-hidden="true"></canvas><div class="column"><h2>Catalog rows</h2><div class="rows" id="left"></div></div><div class="column"><h2>Generated tags</h2><div class="rows" id="right"></div></div></section>
+<p class="live" id="status" role="status"></p>
+<section id="report" class="report"><div><h2>Combined output</h2><p>Coral threads connect mismatched IDs. A row with no tag remains available for review.</p><button id="export">Download output CSV</button></div><ul id="results"></ul></section>
+</main><footer><span>Independent concept for Gumloop · Fictional catalog inputs</span><a href="https://docs.gumloop.com/core-concepts/loop_mode">Gumloop loop mode ↗</a></footer>
+<script>
+"use strict";
+const q=id=>document.getElementById(id),loom=q("loom"),canvas=loom.querySelector("canvas"),ctx=canvas.getContext("2d");
+const items=[{id:"T1",name:"Copper bowl"},{id:"T2",name:"Blue linen"},{id:"T3",name:"Oak tray"},{id:"T4",name:"Glass vase"}];
+const tags=[{id:"T1",tag:"Kitchen"},{id:"T2",tag:"Textile"},{id:"T3",tag:"Woodwork"},{id:"T4",tag:"Decor"}];
+let mode="position",scrambled=false,missing=false,selected="T1",matches=[];
+function compute(){
+ let input=scrambled?[tags[2],tags[0],tags[3],tags[1]]:[...tags];
+ if(missing)input=input.filter(t=>t.id!=="T2");
+ matches=items.map((item,i)=>({item,tag:mode==="key"?input.find(t=>t.id===item.id):input[i]}));
+ return input;
+}
+function row(id,type,label,parent){
+ const b=document.createElement("button"),name=document.createElement("strong"),code=document.createElement("span");
+ b.type="button";b.dataset.id=id;b.dataset.side=type;name.textContent=label;code.textContent=id;b.append(name,code);parent.append(b);
+ b.onclick=()=>{selected=type==="right"?(matches.find(m=>m.tag?.id===id)?.item.id??id):id;annotate();};
+}
+function annotate(){
+ document.querySelectorAll(".rows button").forEach(b=>{const match=matches.find(m=>m.item.id===selected);b.setAttribute("aria-pressed",String(b.dataset.side==="left"?b.dataset.id===selected:b.dataset.id===match?.tag?.id));});
+ const pair=matches.find(m=>m.item.id===selected);
+ const errors=matches.filter(m=>m.tag&&m.tag.id!==m.item.id).length,empty=matches.filter(m=>!m.tag).length;
+ let summary=errors+" mismatched · "+empty+" unpaired. ";
+ summary+=pair?.tag?pair.item.name+" → "+pair.tag.tag+(pair.tag.id===pair.item.id?".":" (different ID)."):"Selected row needs a tag.";
+ q("status").textContent=summary;draw();
+}
+function draw(){
+ if(!ctx)return;const r=loom.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);
+ for(const m of matches){
+  if(!m.tag)continue;
+  const a=loom.querySelector("[data-side=left][data-id='"+m.item.id+"']").getBoundingClientRect(),b=loom.querySelector("[data-side=right][data-id='"+m.tag.id+"']").getBoundingClientRect();
+  const x=a.right-r.left,xx=b.left-r.left,y=a.top+a.height/2-r.top,yy=b.top+b.height/2-r.top,mid=(x+xx)/2;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(mid,y,mid,yy,xx,yy);ctx.strokeStyle=m.tag.id===m.item.id?"#2e7280":"#b44d3a";ctx.lineWidth=m.item.id===selected?4:2;ctx.setLineDash(m.item.id===m.tag.id?[]:[5,4]);ctx.stroke();
+ }
+}
+function render(){
+ const input=compute();q("left").replaceChildren();q("right").replaceChildren();
+ items.forEach(m=>row(m.id,"left",m.name,q("left")));input.forEach(m=>row(m.id,"right",m.tag,q("right")));
+ for(const [id,pressed] of Object.entries({position:mode==="position",key:mode==="key",scramble:scrambled,drop:missing}))q(id).setAttribute("aria-pressed",String(pressed));
+ q("results").replaceChildren(...matches.map(m=>{const li=document.createElement("li");li.textContent=m.item.id+" · "+m.item.name+" → "+(m.tag?m.tag.tag+" ("+m.tag.id+")":"Review · missing tag");return li;}));annotate();
+}
+q("position").onclick=()=>{mode="position";render();};q("key").onclick=()=>{mode="key";render();};q("scramble").onclick=()=>{scrambled=!scrambled;render();};q("drop").onclick=()=>{missing=!missing;render();};q("reset").onclick=()=>{mode="position";scrambled=false;missing=false;selected="T1";render();};
+q("export").onclick=()=>{const text=["catalog_id,item,tag_id,tag,status",...matches.map(({item,tag})=>[item.id,item.name,tag?.id??"",tag?.tag??"",!tag?"missing":tag.id===item.id?"match":"mismatch"].join(","))].join("\r\n");const u=URL.createObjectURL(new Blob([text+"\r\n"],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="gumloop-combined-output.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+if(ctx)new ResizeObserver(draw).observe(loom);render();
+</script></body></html>
