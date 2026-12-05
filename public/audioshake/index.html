@@ -17,7 +17,7 @@ main{overflow:hidden}.deck{padding:0 var(--gut) clamp(22px,4vw,56px)}.mast{paddi
   <div class="mast"><h1 id="title">Is the line <span>gone?</span></h1><p>One elevator scene. Listen to the music-and-effects track and check whether the original line slipped through.</p></div>
   <div class="transport">
     <div class="actions"><button type="button" class="control-button play" id="play">▶ Play</button><button type="button" class="control-button" id="cue">Cue the line</button><button type="button" class="control-button" id="loop" aria-pressed="false">Loop line</button></div>
-    <output class="clock" id="clock" aria-label="Playback position">0.0 / 11.0 s</output>
+    <span class="clock" id="clock" aria-label="Playback position">0.0 / 11.0 s</span>
   </div>
   <div class="session">
     <div class="lanes" role="group" aria-label="Listen to a track"><div class="lanes-label">AUDITION</div>
@@ -85,7 +85,7 @@ for(let i=0;i<samples;i++){
 const versions={review:"Review pass",clean:"Clean reference"};
 const colors={mix:"#f4aca0",effects:"#c9e8a2",dialogue:"#c1acf8"};
 let version="review",track="effects",flagged=false,loop=false,position=0;
-let audio=null,source=null,startAt=0,startPosition=0,playing=false,pending=false,animation=0;
+let audio=null,master=null,source=null,startAt=0,startPosition=0,playing=false,pending=false,animation=0;
 const buffers=new Map();
 const tracks=["mix","effects","dialogue"];
 const data=kind=>kind==="mix"?mix:kind==="dialogue"?dialogue:version==="review"?review:effects;
@@ -100,10 +100,9 @@ function newSource(){
     const b=audio.createBuffer(1,samples,rate);b.copyToChannel(values,0);buffers.set(values,b);
   }
   const s=audio.createBufferSource();s.buffer=buffers.get(values);
-  const volume=audio.createGain();volume.gain.value=.84;
-  s.connect(volume);volume.connect(audio.destination);
+  s.connect(master);
   s.onended=()=>{if(source!==s)return;playing=false;position=loop?region.start:duration;
-    s.disconnect();volume.disconnect();source=null;
+    s.disconnect();source=null;
     if(loop)void start();else update();
   };
   return s;
@@ -112,7 +111,7 @@ async function start(){
   if(pending||playing)return;
   pending=true;
   try{
-    if(!audio)audio=new AudioContext();
+    if(!audio){audio=new AudioContext();master=audio.createGain();master.gain.value=.84;master.connect(audio.destination);}
     await audio.resume();
     if(position>=duration||(loop&&(position<region.start||position>=region.end)))position=loop?region.start:0;
     startPosition=position;startAt=audio.currentTime;source=newSource();
