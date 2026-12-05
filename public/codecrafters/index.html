@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parent Line · CodeCrafters concept</title><style>
+:root{color-scheme:dark;--g:clamp(13px,4.4vw,65px);--night:#0e2038;--board:#152d50;--line:#6a88b5;--ink:#f3f1e9;--gold:#ffce77;--mint:#a1e3bd;--muted:#c5d3eb;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:16px/1.43 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;min-height:44px}button:disabled{opacity:.5;cursor:default}a{color:inherit;text-underline-offset:4px}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}header,footer{padding:11px var(--g);border-bottom:1px solid #6883ad69;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}.work{display:grid;grid-template-columns:minmax(213px,.51fr) minmax(0,1.49fr);padding-left:var(--g);border-bottom:1px solid var(--line)}.brief{align-self:center;padding:19px 13px 18px 0}.brief h1{font-size:clamp(3rem,7.3vw,7.9rem);font-weight:770;letter-spacing:-.088em;line-height:.86;margin:0 0 13px}.brief h1 em{font:italic 1em Georgia;color:var(--gold)}.brief p{margin:0 0 12px;color:var(--muted);max-width:33ch}.brief .actions,.dock .controls{display:flex;flex-wrap:wrap;gap:5px}.brief button,.dock button,.transcript button{border:1px solid #8eabc4;background:transparent;padding:4px 8px;font-size:13px}.brief #ff{background:var(--gold);color:#2b261e;border-color:var(--gold);font-weight:700}.stage{min-width:0;background:#142b4a;position:relative}.stage canvas{display:block;width:100%;height:clamp(390px,42vw,620px);cursor:pointer;outline-offset:-5px}.legend{position:absolute;bottom:8px;left:8px;background:#10253deb;padding:5px 7px;color:var(--ink);font:11px var(--mono);pointer-events:none}.dock{padding:13px var(--g) 16px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:11px 22px;border-bottom:1px solid #6a88b584}.dock h2{font-size:17px;margin:0 0 7px}.dock p{margin:0 0 5px;font-size:14px;color:var(--muted)}.dock button[aria-pressed=true]{background:var(--mint);color:#132724;border-color:var(--mint)}.object{border-left:1px solid var(--line);padding-left:13px;min-width:0}.object #parents{font:13px var(--mono)}.transcript{background:#e8e7d8;color:#243447;padding:clamp(24px,4.7vw,61px) var(--g);display:grid;grid-template-columns:.50fr 1.50fr;gap:12px 30px}.transcript h2{font-size:clamp(2.5rem,5.8vw,6rem);letter-spacing:-.085em;line-height:.87;margin:0 0 8px}.transcript p{font-size:14px;margin:0 0 9px}.transcript ol{padding-left:23px;margin:0}.transcript li{border-bottom:1px solid #86949c;padding:7px 0;font:13px var(--mono);overflow-wrap:anywhere}.transcript button{border-color:#475766}
+@media(max-width:710px){.work,.dock,.transcript{grid-template-columns:1fr}.work{padding-left:0}.brief{padding:16px var(--g) 12px}.stage canvas{height:clamp(305px,88vw,430px)}.object{border-left:0;border-top:1px solid var(--line);padding:8px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><header><strong>Parent Line</strong><a href="#trace">History trace ↓</a></header><main>
+<section class="work"><div class="brief"><h1>Follow the <em>parents.</em></h1><p>Walk the commit graph to see whether Git can move <code>main</code> forward without creating a merge commit.</p><div class="actions"><button id="ff">Try fast-forward</button><button id="branch">Diverge main</button><button id="merge" disabled>Create merge commit</button><button id="reset">Reset</button></div></div><div class="stage"><canvas tabindex="0" role="img" aria-label="Commit graph. Select a commit using the buttons below, or press the left and right arrow keys here."></canvas><span class="legend">Gold · walked ancestry &nbsp; Green · selected commit</span></div></section>
+<section class="dock"><div><h2>Inspect a commit</h2><div class="controls" id="nodes" role="group" aria-label="Commit objects"></div></div><div class="object"><h2 id="object"></h2><p id="parents"></p><p id="status" role="status"></p></div></section>
+<section class="transcript" id="trace"><div><h2>History trace</h2><p>Illustrative repository. The trace records the parents visited and any reference updates.</p><button id="export" disabled>Download trace</button></div><ol id="entries"></ol></section>
+</main><footer><span>Independent concept for CodeCrafters · Fictional Git repository</span><a href="https://app.codecrafters.io/courses/git/overview">CodeCrafters Git challenge ↗</a></footer>
+<script>
+"use strict";
+const q=id=>document.getElementById(id),canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d");
+const skeleton=[
+ {id:"a10",name:"Initial print layout",p:[],x:90,y:206},{id:"b27",name:"Set page margins",p:["a10"],x:240,y:206},{id:"c39",name:"Add crop marks",p:["b27"],x:405,y:108},{id:"d51",name:"Adjust the type scale",p:["b27"],x:405,y:302},{id:"e64",name:"Merge artwork changes",p:["d51","c39"],x:570,y:205}
+];
+let main="b27",feature="c39",selected="b27",extra=false,merged=false,walk=[],trace=[],message="Main points to b27. Feature has one new commit.",hits=[];
+const byId=id=>skeleton.find(c=>c.id===id);
+const graph=()=>skeleton.filter(c=>c.id!=="d51"&&c.id!=="e64"||c.id==="d51"&&extra||c.id==="e64"&&merged);
+function lineage(start,goal){
+ const seen=new Set(),queue=[start];
+ while(queue.length){const id=queue.shift();if(seen.has(id))continue;seen.add(id);if(id===goal)return {ok:true,seen:[...seen]};queue.push(...byId(id).p);}
+ return {ok:false,seen:[...seen]};
+}
+function pick(id){selected=id;reflect();}
+function draw(){
+ if(!ctx)return;
+ const b=canvas.getBoundingClientRect(),w=b.width,h=b.height,d=Math.min(devicePixelRatio||1,2),s=Math.min(w/690,h/417);
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle="#152b49";ctx.fillRect(0,0,w,h);
+ const x0=(w-670*s)/2,y0=(h-406*s)/2;ctx.translate(x0,y0);ctx.scale(s,s);
+ for(let x=-700;x<1400;x+=22)for(let y=-400;y<800;y+=22){ctx.fillStyle="#8eaad03b";ctx.fillRect(x,y,1.5,1.5);}
+ for(const c of graph())for(const pid of c.p){
+  const p=byId(pid),highlight=walk.includes(c.id)&&walk.includes(pid);
+  ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.bezierCurveTo((c.x+p.x)/2,c.y,(c.x+p.x)/2,p.y,p.x,p.y);ctx.strokeStyle=highlight?"#ffce77":"#678bb6";ctx.lineWidth=highlight?5:2.8;ctx.stroke();
+ }
+ hits=[];
+ for(const c of graph()){
+  const hot=c.id===selected,visited=walk.includes(c.id);
+  ctx.beginPath();ctx.arc(c.x,c.y,29,0,Math.PI*2);ctx.fillStyle=hot?"#a1e3bd":visited?"#ffce77":"#233f63";ctx.fill();
+  ctx.strokeStyle=hot?"#d8fee1":"#91a8c5";ctx.lineWidth=2;ctx.stroke();
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="700 21px monospace";ctx.fillStyle=hot||visited?"#17293b":"#f2eddf";ctx.fillText(c.id,c.x,c.y);
+  const refs=[c.id===main?"main":"",c.id===feature?"feature":""].filter(Boolean).join(" · ");
+  if(refs){ctx.font="700 18px monospace";ctx.fillStyle=c.id===main?"#ffce77":"#a1e3bd";ctx.fillText(refs,c.x,c.y-46);}
+  hits.push({id:c.id,x:x0+c.x*s,y:y0+c.y*s,r:Math.max(16,31*s)});
+ }
+}
+function reflect(){
+ const c=byId(selected);q("object").textContent=c.id+" · "+c.name;
+ q("parents").textContent=c.p.length?"Parents: "+c.p.join(", "):"Root commit · no parents";
+ q("status").textContent=message;q("export").disabled=!trace.length;
+ q("merge").disabled=!extra||merged;q("branch").disabled=extra||main!=="b27";q("ff").disabled=merged||main===feature;
+ q("nodes").replaceChildren(...graph().map(n=>{const b=document.createElement("button");b.type="button";b.textContent=n.id;b.setAttribute("aria-pressed",String(n.id===selected));b.onclick=()=>{pick(n.id);q("nodes").querySelector("[aria-pressed=true]").focus({preventScroll:true});};return b;}));
+ q("entries").replaceChildren(...trace.map(line=>{const li=document.createElement("li");li.textContent=line;return li;}));draw();
+}
+q("branch").onclick=()=>{extra=true;main="d51";selected=main;walk=[];message="Main moved to d51. Feature and main now share b27, then diverge.";trace.push("Created d51 with parent b27. main → d51");reflect();};
+q("ff").onclick=()=>{
+ const r=lineage(feature,main);walk=r.seen;
+ trace.push("Walked "+walk.join(" → ")+" looking for "+main+".");
+ if(r.ok){main=feature;selected=main;message="Fast-forwarded main to c39. No merge commit was needed.";trace.push("Fast-forward accepted. main → "+main);}
+ else {message="Fast-forward blocked. d51 is not an ancestor of c39.";trace.push("Fast-forward blocked. main remains "+main+".");}
+ reflect();
+};
+q("merge").onclick=()=>{merged=true;main="e64";selected=main;walk=["e64","d51","c39"];message="Created e64. Its two parents preserve both histories.";trace.push("Merge commit e64: parents d51, c39. main → e64.");reflect();};
+q("reset").onclick=()=>{main="b27";selected="b27";extra=false;merged=false;walk=[];trace=[];message="Main points to b27. Feature has one new commit.";reflect();};
+canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),n=hits.find(n=>Math.hypot(e.clientX-r.left-n.x,e.clientY-r.top-n.y)<=n.r);if(n)pick(n.id);};
+canvas.onkeydown=e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const nodes=graph(),i=nodes.findIndex(n=>n.id===selected);pick(nodes[(i+nodes.length+(e.key==="ArrowLeft"?-1:1))%nodes.length].id);};
+q("export").onclick=()=>{const u=URL.createObjectURL(new Blob([trace.join("\n")+"\n"],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="git-parent-line.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+if(ctx)new ResizeObserver(draw).observe(canvas);reflect();
+</script></body></html>
