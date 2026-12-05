@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e6dd">
+<meta name="description" content="An interactive light table for reviewing changes between two recorded UI replays. Independent Meticulous concept.">
+<link rel="icon" href="data:,">
+<title>Contact Sheet — A Meticulous concept</title>
+<style>
+:root{color-scheme:light;--paper:#e9e6dd;--ink:#202018;--sub:#535345;--rule:#b7b4a3;--beam:#dafa67;--room:#25291f;--grid:#a9b38c24;--muted:#c8cead;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:"Iowan Old Style",Baskerville,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ab4a27;outline-offset:4px}.studio button:focus-visible{outline-color:#fff}.shell{max-width:1600px;margin:auto;padding-inline:clamp(17px,4vw,70px)}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--rule);padding-block:13px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.top strong{font-family:var(--mono);letter-spacing:.04em}.top a,footer a{color:inherit;text-underline-offset:4px}.heading{display:flex;align-items:end;justify-content:space-between;gap:25px;padding-block:clamp(17px,3.2vw,44px) clamp(16px,2.5vw,32px)}h1,h2,p{margin:0}h1{font:normal clamp(3.1rem,8.45vw,8.9rem)/.85 var(--serif);letter-spacing:-.081em}h1 em{font-weight:normal;color:#596132}.heading p{max-width:31ch;padding-bottom:.16em;color:var(--sub)}
+.studio{position:relative;isolation:isolate;overflow:hidden;background-color:var(--room);color:#f5f5e6;background-image:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);background-size:29px 29px}.studio:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 57% 47%,#79855a58,transparent 64%)}.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:13px clamp(13px,2.2vw,30px);border-bottom:1px solid #b1ba8550}.bar p,.chip,.region,.readout .label{font:12px/1.4 var(--mono);letter-spacing:.035em}.bar p{color:var(--muted)}.bar b{color:var(--beam);font-weight:normal}.bar button,.readout button,.film button{min-height:42px}.bar button,.readout button{padding:7px 12px;border:1px solid #bdc49486;background:#292e22;color:#fff}.bar button[aria-pressed=true]{background:var(--beam);color:#212719;border-color:var(--beam)}
+.stage{--lift:72px;--roll:-7deg;position:relative;min-height:clamp(384px,38vw,540px);display:grid;place-items:center;perspective:1150px;overflow:hidden}.stage:after{content:"";position:absolute;z-index:-1;bottom:12%;left:23%;width:53%;height:20%;background:#10140cb0;filter:blur(23px);border-radius:50%;pointer-events:none}.rig{width:min(57%,610px);aspect-ratio:1.88;position:relative;transform-style:preserve-3d;transform:rotateX(36deg) rotateY(-14deg) rotateZ(var(--roll));transition:transform .35s ease}.plate{position:absolute;inset:0;padding:4%;border:2px solid #e8f3cfaf;box-shadow:7px 11px 0 #17201474, inset 0 0 0 3px #b6cc893d;transform-style:preserve-3d}.base{background:#cddd9bc7;transform:translateZ(0);pointer-events:none;color:#24251e}.candidate{background:#e9f7bd4d;border-color:#f4fec9;transform:translateZ(var(--lift));transition:transform .25s ease}.stage.dragging .candidate{transition:none}.stage[data-view=baseline] .candidate{visibility:hidden}.stage[data-view=candidate] .base{visibility:hidden}.stage[data-view=baseline] .rig,.stage[data-view=candidate] .rig{transform:rotateX(8deg) rotateY(0) rotateZ(0)}.stage[data-view=candidate] .candidate{transform:translateZ(0)}
+.chip{position:absolute;top:-15px;left:13px;background:#d5dda7;color:#252c17;padding:5px 9px}.candidate .chip{background:var(--beam)}.plane{position:absolute;inset:7% 4%;background:#f5f1e7;border:1px solid #242b1a;color:#181b14;overflow:hidden}.base .plane{background:#d8dfc3}.sampleHead{height:21%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #999e80;padding:0 5%;font-size:clamp(9px,1.18vw,15px);font-family:var(--mono)}.sampleHead b{font-family:var(--serif);font-size:1.28em}.sampleBody{height:79%;position:relative;padding:3.25% 5%}.sampleBody small{font:clamp(8px,.95vw,12px) var(--mono);display:block;color:#5a5645}.sampleBody strong{display:block;font:normal clamp(13px,3.1vw,44px)/1.05 var(--serif);margin:1.2% 0 3%}.sampleBody .stub{display:block;width:43%;height:4px;background:#8c9670;margin:2% 0}.sampleBody .short{width:32%}.ticket{position:absolute;inset:auto 5% 7% auto;min-width:28%;max-width:52%;padding:1.5% 3%;background:#263225;color:#f6f3e8;text-align:center;white-space:nowrap;font-size:clamp(8px,1.1vw,14px)}.ticket.cropped{width:10ch;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;text-align:left}.ticket.cropped:after{position:absolute;content:"";height:100%;width:2px;background:#c04424;right:0;top:0}.region{position:absolute;border:2px dashed #606e37;color:#1f2a12;background:#dafa6724;z-index:4;display:grid;place-items:center;min-width:42px;min-height:42px;border-radius:2px;touch-action:manipulation}.region[data-kind=regression]{border-color:#a82b14;color:#561306;background:#ef956739}.region[aria-pressed=true],.region:hover,.region:focus-visible{border-style:solid;background:#dafa67;outline:2px solid #283318;outline-offset:1px}.region[data-kind=regression][aria-pressed=true],.region[data-kind=regression]:hover{background:#f4a675}.region span{background:#e6efbc;padding:1px 4px}.region[data-kind=regression] span{background:#ffe0c8}.clock{right:5%;top:2%;width:29%;height:22%}.action{right:5%;bottom:4%;width:24%;height:26%}.fare{left:4%;top:33%;width:47%;height:35%}.stage[data-view=baseline] .maps{z-index:9}.maps{position:absolute;inset:7% 4%;pointer-events:none}.maps button{pointer-events:auto}.lift{position:absolute;bottom:-15px;left:12%;z-index:8;display:flex;align-items:center;gap:8px;border:1px solid #111d0b;background:var(--beam);color:#1e2815;font:13px var(--mono);min-height:42px;padding:0 13px;cursor:ns-resize;touch-action:none}.lift:active{cursor:grabbing}.stage[data-view=baseline] .lift,.stage[data-view=candidate] .lift{display:none}.guide{position:absolute;left:15px;bottom:13px;color:#d9e1bb;font:11px/1.38 var(--mono);max-width:22ch;pointer-events:none}.scale{position:absolute;right:19px;bottom:13px;font:11px var(--mono);color:#e4e8ca;pointer-events:none}.readout{min-height:84px;display:grid;grid-template-columns:minmax(125px,1fr) minmax(240px,2.4fr) auto;align-items:center;gap:15px;padding:12px clamp(13px,2.2vw,30px);border-top:1px solid #b1ba8550;background:#2f3526}.readout .label{display:block;color:var(--beam)}.readout strong{display:block}.readout p{font-size:.91rem;color:#e1e6d1}.readout button:disabled{opacity:.55;cursor:default}
+.film{display:flex;gap:0;border:1px solid var(--rule);border-top:0;align-items:stretch}.film button{flex:1;border:0;border-right:1px solid var(--rule);background:#e0decf;padding:10px 10px;display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.2;text-align:left}.film button:last-child{border-right:0}.film button[aria-current=step]{background:var(--beam)}.film button span{font:11px var(--mono);color:#444d28}.film .play{flex:0 0 auto;min-width:84px;background:#282d21;color:#fff}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:25px;margin-block:clamp(30px,5vw,70px);padding-top:22px;border-top:1px solid var(--rule)}.notes h2{font:normal clamp(2.7rem,5vw,5rem)/.92 var(--serif);letter-spacing:-.06em}.notes p{color:var(--sub);margin-top:8px;max-width:54ch}.notes button{border:1px solid #555746;background:transparent;padding:8px 12px;min-height:42px;margin-top:9px}.notes button:hover{background:#dce7ad}.notes button:disabled{opacity:.52;cursor:default}.notes ol{margin:0;padding:0;list-style:none}.notes li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--rule)}.notes li button{margin:0}.notes .clear{border:0;text-decoration:underline;text-underline-offset:4px}footer{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--rule);padding-block:15px 22px;font-size:.82rem;color:var(--sub)}
+@media(max-width:820px){.rig{width:68%}.heading p{font-size:.92rem}.readout{grid-template-columns:1fr auto}.readout p{grid-column:1/-1;grid-row:2}.readout button{grid-column:2;grid-row:1}.notes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.heading{display:block}.heading p{margin-top:12px;max-width:36ch}.stage{min-height:356px;perspective:820px}.rig{width:81%;aspect-ratio:1.6;transform:rotateX(28deg) rotateY(-10deg) rotateZ(-6deg)}.candidate{transform:translateZ(calc(var(--lift) * .77))}.guide{max-width:19ch}.bar p{font-size:10px}.bar button{font-size:12px;padding-inline:8px}.film button{gap:5px;font-size:.78rem;min-height:48px;padding-inline:5px}.film .play{min-width:56px}.film button span{display:none}.notes{grid-template-columns:1fr;gap:14px}.readout{gap:5px 10px}.readout p{font-size:.84rem}.top{font-size:.63rem;letter-spacing:.035em}.region span{font-size:10px}.action{width:30%;bottom:2%}.ticket{min-width:32%}.ticket.cropped{min-width:0;max-width:none}.sampleBody strong{font-size:clamp(20px,6vw,38px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><strong>Contact Sheet / Replay review</strong><a href="#findings">Findings ↓</a></header>
+<div class="heading"><h1>Contact <em>Sheet.</em></h1><p>Two replays of the same booking. Lift the glass, then inspect a marked spot on either capture.</p></div>
+<section class="studio" aria-label="Interactive replay light table">
+<div class="bar"><p><b id="frameCode">FRAME 02</b> <span id="frameLabel">/ CHECKOUT</span></p><div aria-label="Capture view"><button type="button" id="over" aria-pressed="true">Stack</button> <button type="button" id="before" aria-pressed="false">Baseline</button> <button type="button" id="after" aria-pressed="false">Candidate</button></div></div>
+<div class="stage" id="stage" data-view="stack">
+  <div class="rig" id="rig">
+    <div class="plate base"><span class="chip">BASELINE</span><div class="plane" id="basePlane" aria-hidden="true"></div></div>
+    <div class="plate candidate" id="front"><span class="chip">CANDIDATE</span><div class="plane" id="newPlane" aria-hidden="true"></div><div class="maps" id="frontMap" role="group" aria-label="Marked changes"></div><button type="button" class="lift" id="lift" aria-label="Lift glass. Drag to separate the captures, or press Enter.">↕ Lift glass</button></div>
+    <div class="maps" id="baseMap" role="group" aria-label="Marked baseline regions" hidden></div>
+  </div>
+  <p class="guide">Hover a mark to preview. Click or tap to hold it.</p><p class="scale" id="scale">SEPARATION 72 px</p>
+</div>
+<div class="readout"><div><span class="label" id="classify">Checkout</span><strong id="focusName">Move over the glass</strong></div><p id="detail" role="status">Inspect a marked region to compare what appeared in the two replays.</p><button type="button" id="note" disabled>Save finding</button></div>
+</section>
+<nav class="film" aria-label="Replay frames"><button type="button" id="play" class="play" aria-pressed="false">▶ Play</button><button type="button" data-frame="0"><span>00:00</span> Choose a train</button><button type="button" data-frame="1" aria-current="step"><span>00:03</span> Checkout</button><button type="button" data-frame="2"><span>00:06</span> Confirmation</button></nav>
+<section id="findings" class="notes"><div><h2>Findings</h2><p>Save a marked difference with its replay step and both observed values. Open it again from this list.</p><button type="button" id="export" disabled>Download review JSON</button></div><div><p id="empty">No findings saved.</p><ol id="ledger"></ol></div></section>
+<footer><span>Independent concept for Meticulous · Fictional booking replay</span><a href="https://www.ycombinator.com/companies/meticulous">Product background ↗</a></footer>
+</main>
+<script>
+const frames=[
+ {name:'Choose a train',title:'05:42 to Portland',tag:'DEPARTURES / NOV 14',base:['10:42','05:42 to Portland','Choose train'],after:['10:43','05:42 to Portland','Choose train'],issues:[{region:'clock',mark:'Clock',kind:'expected',reason:'The capture timestamps differ by a minute. The departure and booking action match.'}]},
+ {name:'Checkout',title:'05:42 to Portland',tag:'CHECKOUT / SEAT 12A',base:['10:43','$38.00','Confirm booking'],after:['10:44','$38.00','Confirm…'],issues:[{region:'clock',mark:'Clock',kind:'expected',reason:'The timestamp changed between captures. It does not change the booking action.'},{region:'action',mark:'Button',kind:'regression',reason:'The candidate truncates the confirmation button label. The total and selected train stayed the same.'}]},
+ {name:'Confirmation',title:'Seat reserved',tag:'CONFIRMED / CARRIAGE 3',base:['10:44','Seat reserved','Download ticket'],after:['10:45','Seat reserved','Download ticket'],issues:[{region:'clock',mark:'Clock',kind:'expected',reason:'The receipt time moved by a minute. Both replays still reach the same confirmation.'}]}
+];
+const $=id=>document.getElementById(id);
+const viewButtons={stack:$('over'),baseline:$('before'),candidate:$('after')};
+const frameButtons=[...document.querySelectorAll('[data-frame]')];
+let frame=1,view='stack',saved=[],pinned=null,preview=null,height=72,drag=null,played=null;
+function specimen(values,f){
+  return '<div class="sampleHead"><b>Night Line</b><span>'+values[0]+'</span></div><div class="sampleBody"><small>'+f.tag+'</small><strong>'+values[1]+'</strong><span class="stub"></span><span class="stub short"></span><span class="ticket'+(values[2]==='Confirm…'?' cropped':'')+'">'+(values[2]==='Confirm…'?'Confirm booking':values[2])+'</span></div>';
+}
+function valuesFor(f,issue){const j=issue.region==='clock'?0:2;return [f.base[j],f.after[j]];}
+function show(){
+  const issue=preview||pinned,f=frames[frame];
+  $('classify').textContent=issue?(issue.kind==='regression'?'Review · possible regression':'Expected change'):f.name;
+  $('focusName').textContent=issue?issue.mark:'Move over the glass';
+  if(issue){const [previous,next]=valuesFor(f,issue);$('detail').textContent=previous+' → '+next+'. '+issue.reason;}else $('detail').textContent='Inspect a marked region to compare what appeared in the two replays.';
+  $('note').disabled=!pinned||saved.some(x=>x.frame===frame&&x.region===pinned.region);
+  $('note').textContent=$('note').disabled&&pinned?'Finding saved':'Save finding';
+  for(const button of document.querySelectorAll('.region'))button.setAttribute('aria-pressed',String(button.dataset.region===pinned?.region));
+}
+function render(){
+  const f=frames[frame],plane=view==='baseline'?$('baseMap'):$('frontMap');
+  $('frameCode').textContent='FRAME 0'+(frame+1);$('frameLabel').textContent='/ '+f.name.toUpperCase();
+  $('basePlane').innerHTML=specimen(f.base,f);$('newPlane').innerHTML=specimen(f.after,f);
+  $('baseMap').replaceChildren();$('frontMap').replaceChildren();$('baseMap').hidden=view!=='baseline';
+  for(const issue of f.issues){
+    const button=document.createElement('button');button.type='button';button.className='region '+issue.region;button.dataset.region=issue.region;button.dataset.kind=issue.kind;button.setAttribute('aria-label','Inspect '+issue.mark.toLowerCase());const label=document.createElement('span');label.textContent=issue.mark;button.append(label);
+    button.onpointerenter=e=>{if(e.pointerType==='mouse'){preview=issue;show();}};
+    button.onpointerleave=()=>{preview=null;show();};
+    button.onfocus=()=>{preview=issue;show();};button.onblur=()=>{preview=null;show();};
+    button.onclick=()=>{pinned=pinned===issue?null:issue;preview=null;show();};
+    plane.append(button);
+  }
+  for(const [i,b] of frameButtons.entries()){if(i===frame)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');}
+  $('stage').dataset.view=view;
+  for(const [key,b] of Object.entries(viewButtons))b.setAttribute('aria-pressed',String(key===view));
+  $('scale').hidden=view!=='stack';show();
+}
+function updateHeight(value){height=Math.round(Math.min(155,Math.max(30,value)));$('stage').style.setProperty('--lift',height+'px');$('scale').textContent='SEPARATION '+height+' px';}
+const grip=$('lift');
+grip.onpointerdown=e=>{if(e.button!==0)return;drag={start:e.clientY,height,moved:false};grip.setPointerCapture(e.pointerId);$('stage').classList.add('dragging');};
+grip.onpointermove=e=>{if(!drag)return;const delta=drag.start-e.clientY;if(Math.abs(delta)>5)drag.moved=true;if(drag.moved)updateHeight(drag.height+delta*1.55);};
+grip.onpointerup=()=>{$('stage').classList.remove('dragging');};
+grip.onpointercancel=()=>{drag=null;$('stage').classList.remove('dragging');};
+grip.onclick=e=>{if(e.detail===0||!drag?.moved)updateHeight(height<105?140:60);drag=null;};
+grip.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();updateHeight(height+(e.key==='ArrowUp'?12:-12));}};
+for(const [key,button] of Object.entries(viewButtons))button.onclick=()=>{view=key;preview=null;render();};
+function pickFrame(i){frame=i;preview=null;pinned=null;render();}
+for(const [i,button] of frameButtons.entries())button.onclick=()=>{stop();pickFrame(i);};
+function stop(){if(played!==null)clearInterval(played);played=null;$('play').setAttribute('aria-pressed','false');$('play').textContent='▶ Play';}
+$('play').onclick=()=>{
+  if(played!==null){stop();return;}
+  pickFrame(0);$('play').setAttribute('aria-pressed','true');$('play').textContent='Ⅱ Pause';
+  played=setInterval(()=>{pickFrame(frame+1);if(frame===frames.length-1)stop();},1600);
+};
+function renderNotes(){
+  $('empty').hidden=saved.length!==0;$('export').disabled=saved.length===0;
+  $('ledger').replaceChildren();
+  for(const entry of saved){
+    const li=document.createElement('li'),reopen=document.createElement('button'),remove=document.createElement('button');
+    reopen.type=remove.type='button';reopen.textContent=entry.step+' · '+entry.mark+' ↗';
+    reopen.onclick=()=>{stop();pickFrame(entry.frame);pinned=frames[frame].issues.find(x=>x.region===entry.region);show();document.querySelector('.studio').scrollIntoView({block:'start'});document.querySelector('[data-region="'+entry.region+'"]').focus({preventScroll:true});};
+    remove.className='clear';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+entry.step+' '+entry.mark);
+    remove.onclick=()=>{saved=saved.filter(x=>x!==entry);renderNotes();show();const next=$('ledger').querySelector('button');(next||$('note')).focus();};
+    li.append(reopen,remove);$('ledger').append(li);
+  }
+}
+$('note').onclick=()=>{if(!pinned)return;const f=frames[frame],[baseline,candidate]=valuesFor(f,pinned);saved.push({frame,step:f.name,region:pinned.region,mark:pinned.mark,classification:pinned.kind,baseline,candidate,observation:pinned.reason});renderNotes();show();};
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({replay:'Night Line booking',sample:true,findings:saved},null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='contact-sheet-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+render();
+</script>
+</body></html>
