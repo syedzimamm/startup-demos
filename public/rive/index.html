@@ -8,7 +8,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;mi
 .desk{margin-top:17px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(205px,.55fr);gap:13px 25px;align-items:start}.desk h2{font-size:17px;margin:0 0 6px}.controls,.lab-tools{display:flex;flex-wrap:wrap;gap:5px}.controls button,.lab-tools button,.log-tools button{min-height:44px;padding:6px 11px;border:1px solid #8c9b856e;background:#24382d;font-size:14px}.controls button:hover:enabled,.lab-tools button:hover:enabled{background:#3c5445}.controls button.feature{background:var(--yellow);color:#28261b;border-color:var(--yellow);font-weight:750}.controls button.feature:hover:enabled{background:#ffe495}.response{color:#d6deca;font-size:13px;margin:7px 0 0;min-height:2.8em}.lab-tools{border-left:1px solid #7b8e7a80;padding-left:13px}.lab-tools button{background:transparent}
 .log{padding:clamp(27px,6vw,83px) var(--gut);background:#f5ebd2;color:#293229;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:16px clamp(20px,6vw,93px)}.log h2{font-size:clamp(2.65rem,7.1vw,7rem);letter-spacing:-.083em;line-height:.87;margin:0 0 11px}.log p{color:#495544;max-width:42ch;font-size:14px}.log-tools button{background:#21382a;color:#f9f0d8;border-color:#21382a}.log button:focus-visible,.log summary:focus-visible{outline-color:#874131}.log ol{list-style:none;margin:0;padding:0}.log li{border-top:1px solid #9f9d87;padding:9px 0;display:grid;grid-template-columns:33px minmax(0,1fr);column-gap:7px}.log li:last-child{border-bottom:1px solid #9f9d87}.idx{font:11px var(--mono);margin-top:4px}.log h3{font-size:15px;margin:0 0 3px}.log li p{margin:0}.log .blocked h3{color:#8c3f31}.log details{font-size:14px;margin-top:13px}.log details p{margin-top:6px}
 footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:7px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.sr{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:710px){.station{background-size:auto}.mast,.desk,.log{grid-template-columns:1fr}.mast{gap:10px}.mast p{max-width:44ch}.board{padding:9px}.sign{grid-template-columns:51px minmax(0,1fr) 37px;gap:5px}.field{gap:2px}.tile{font-size:clamp(15px,4.25vw,29px);width:1.02em}.status-field .tile{font-size:clamp(15px,4.05vw,24px)}.status-line{gap:6px;margin-top:9px;padding-top:9px}.sign-label,.header-label{font-size:9px}.status-meta{font-size:10px}.lab-tools{border-left:0;padding-left:0}.controls button,.lab-tools button{padding-inline:8px;font-size:13px}}
+@media(max-width:710px){.station{background-size:auto}.mast,.desk,.log{grid-template-columns:1fr}.mast{gap:10px}.mast p{max-width:44ch}.board{padding:9px}.sign{grid-template-columns:61px minmax(0,1fr) 37px;gap:5px}.field{gap:2px}.tile{font-size:clamp(15px,4.25vw,29px);width:1.02em}.status-field .tile{font-size:clamp(15px,4.05vw,24px)}.status-line{gap:6px;margin-top:9px;padding-top:9px}.sign-label,.header-label{font-size:9px}.status-meta{font-size:10px}.lab-tools{border-left:0;padding-left:0}.controls button,.lab-tools button{padding-inline:8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile.flip{animation:none}}
 </style></head><body id="top">
 <header><a class="brand" href="#top">Platform Change</a><a href="#events">Event tape ↓</a></header>
@@ -42,14 +42,14 @@ footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:7p
   <div><ol id="entries" aria-label="Recorded events"></ol><details><summary>What does the test check?</summary><p>Moving tracks closes boarding. A hold blocks boarding and departure until it’s cleared. The trace records each command, the sign state before and after, and the reason when a command is blocked. This is a standalone prototype of an animation state machine.</p></details></div>
 </section>
 </main>
-<footer><span>Independent concept for Rive · Fictional station</span><a href="https://rive.app/docs/editor/state-machine">Rive’s state machine guide ↗</a></footer>
+<footer><span>Independent concept for Rive · Fictional station</span><a href="https://rive.app/docs/editor/state-machine/state-machine">Rive’s state machine guide ↗</a></footer>
 <script>
 "use strict";
 const get=id=>document.getElementById(id);
 const initial={track:"02",phase:"boarding",hold:false};
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
 const captions={move:"Track changed",board:"Boarding opened",hold:"Hold applied",release:"Hold cleared",depart:"Train departed"};
-let state={...initial},entries=[],displayed=null,sequence=null;
+let state={...initial},entries=[],sequence=null;
 function display(current){
   if(current.phase==="departed")return "DEPARTED";
   if(current.hold)return "HOLD";
@@ -96,7 +96,6 @@ function tiles(id,text){
   });
 }
 function render(next,feedback){
-  displayed=next;
   const status=display(next),scheduled=next.hold?"18:30":"18:24";
   tiles("time",scheduled);tiles("track",next.track);tiles("dest","NORTHPORT");tiles("status",status);
   const meta=get("sign-meta");
@@ -146,7 +145,7 @@ function run(queue,record){
   },(i+1)*delay));
 }
 get("test").onclick=()=>run(["move","hold","board","release","board"],true);
-get("replay").onclick=()=>run([...entries],false);
+get("replay").onclick=()=>{document.querySelector(".board").scrollIntoView({block:"center",behavior:reduceMotion.matches?"instant":"smooth"});run([...entries],false);};
 get("reset").onclick=()=>{sequence=null;state={...initial};entries=[];log();render(state,"Train 217 is boarding on track 02.");};
 get("export").onclick=()=>{
   const trace={project:"Platform Change",train:"217",destination:"Northport",events:entries};
