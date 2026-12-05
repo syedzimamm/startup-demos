@@ -8,7 +8,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 .index{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,.30fr);gap:16px 25px;margin-top:14px}.match-count{font-size:13px;color:var(--muted);min-height:21px;margin:0 0 7px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 8px}.swatch{border:1px solid #a48788;background:#fffaef;padding:5px;text-align:left;min-width:0}.swatch[aria-pressed=true]{outline:2px solid var(--rust);outline-offset:-2px}.swatch:hover{background:#eddfd5}.swatch canvas{display:block;width:100%;height:auto;aspect-ratio:1.68;background:#b9a697}.swatch .name,.swatch .tags{display:block;padding:0 3px;overflow-wrap:anywhere}.swatch .name{font:750 14px/1.22 var(--sans);margin-top:6px}.swatch .tags{font:11px/1.22 var(--mono);color:#635665;margin:3px 0 4px}.inspect{padding:12px 0 12px 15px;border-left:1px solid var(--line);align-self:start;position:sticky;top:10px}.inspect h2{font:400 31px/.96 var(--serif);letter-spacing:-.06em;margin:0 0 8px}.inspect p{font-size:14px;color:var(--muted);margin:0 0 9px}.inspect dl{display:grid;grid-template-columns:1fr auto;gap:0;font-size:13px;margin:0 0 9px}.inspect dt,.inspect dd{margin:0;padding:5px 0;border-top:1px solid #b9a4ab}.inspect dd{font-weight:700;text-align:right}.inspect #pin[aria-pressed=true]{background:transparent;color:var(--rust)}.notice{grid-column:1/-1;border:1px dashed var(--line);padding:14px;color:var(--muted)}
 .tray{background:var(--sage);color:#2a3028;border-top:1px solid #909783;padding:clamp(28px,5vw,72px) var(--gut);display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:13px clamp(18px,6vw,94px)}.tray h2{font:400 clamp(2.65rem,7vw,6.8rem)/.86 var(--serif);letter-spacing:-.08em;margin:0 0 10px}.tray p{font-size:14px;max-width:41ch;margin:0 0 10px}.tray button{border-color:#536254}.tray #download{background:#263e2d;color:#fff9e5;border-color:#263e2d;font-weight:750}.tray ol{margin:0;padding:0;list-style:none}.tray li{padding:8px 0;border-top:1px solid #798773;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px}.tray li h3{font-size:16px;margin:0 0 2px}.tray li p{margin:0}.tray li button{font-size:12px}.tray details{font-size:14px;margin-top:10px}.tray summary{cursor:pointer}.tray details p{margin-top:7px}footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 @media(max-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.mast,.index,.tray{grid-template-columns:1fr}.mast p{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inspect{position:static;border-left:0;border-top:1px solid var(--line);padding:9px 0}.search .samples{gap:3px}.samples button{padding-inline:5px}.tray{gap:13px}}
+@media(max-width:650px){.mast,.index,.tray{grid-template-columns:1fr}.mast p{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inspect{position:static;border-left:0;border-top:1px solid var(--line);padding:9px 0}.grid .inspect{grid-column:1/-1;background:#f2e3d8;padding:10px}.search .samples{gap:3px}.samples button{padding-inline:5px}.tray{gap:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body id="top">
 <header><a class="brand" href="#top">Swatch Index</a><a href="#shortlist" id="short-link">Sample tray (0) ↓</a></header>
@@ -27,7 +27,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 </section>
 <section class="tray" id="shortlist" aria-labelledby="tray-title">
   <div><h2 id="tray-title">Sample tray</h2><p>Keep candidates from different searches together. Download your choices with their care and stock details.</p><button type="button" id="download" disabled>Download shortlist</button></div>
-  <div><ol id="pins" aria-label="Shortlisted swatches"></ol><details><summary>How are samples ranked?</summary><p>Recognized descriptors form a query vector. Cosine similarity ranks eight fictional fabric attributes. The care and stock buttons filter the collection before ranking. Colors, care labels, and inventory in this prototype are illustrative.</p></details></div>
+  <div><ol id="pins" aria-label="Shortlisted swatches"></ol><details><summary>How are samples ranked?</summary><p>Recognized descriptors form a query vector. Cosine similarity ranks nine fictional fabric attributes. The care and stock buttons filter the collection before ranking. Colors, care labels, and inventory in this prototype are illustrative.</p></details></div>
 </section>
 </main>
 <footer><span>Independent concept for Pinecone · Fictional samples</span><a href="https://docs.pinecone.io/guides/search/filter-by-metadata">Pinecone metadata filtering ↗</a></footer>
@@ -51,6 +51,8 @@ const fabric=[
 ].map(([id,name,material,color,pattern,wash,stock,vector])=>({id,name,material,color,pattern,wash,stock,vector}));
 const words={warm:"warm",sunset:"warm",rust:"rust",orange:"rust",terracotta:"rust",clay:"rust",red:"rust",soft:"soft",smooth:"soft",velvet:"soft",blue:"blue",cool:"blue",indigo:"blue",navy:"blue",stripe:"stripe",striped:"stripe",pinstripe:"stripe",fine:"fine",lightweight:"fine",rough:"rough",coarse:"rough",textured:"rough",heavy:"heavy",heavyweight:"heavy",thick:"heavy",natural:"natural",linen:"natural",flax:"natural",oat:"natural"};
 const pins=new Set();
+const inspector=document.querySelector(".inspect");
+const narrow=matchMedia("(max-width:650px)");
 let query="",wash=false,stock=false,selected=null;
 function rank(text,requireWash,requireStock){
   const recognized=new Set(text.toLowerCase().split(/[^a-z]+/).map(word=>Object.hasOwn(words,word)?words[word]:null).filter(Boolean));
@@ -90,7 +92,16 @@ function texture(canvas,f){
   }
 }
 function tag(f){return (f.wash?"Machine wash":"Specialty care")+" · "+(f.stock?"In stock":"Out of stock");}
+function placeInspector(){
+  const index=document.querySelector(".index"),grid=get("grid");
+  if(!narrow.matches||!selected){index.append(inspector);return;}
+  const boxes=[...grid.querySelectorAll(".swatch")];
+  const i=boxes.findIndex(b=>b.dataset.id===selected);
+  if(i>=0)boxes[Math.min(boxes.length-1,i+(i%2===0?1:0))].after(inspector);
+}
+narrow.addEventListener("change",placeInspector);
 function details(){
+  placeInspector();
   const x=fabric.find(f=>f.id===selected);
   get("inspect-title").textContent=x?x.name:"Swatch details";
   get("pin").hidden=!x;
