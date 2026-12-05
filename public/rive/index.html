@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14241f"><title>Platform Change · Rive concept</title>
+<style>
+:root{color-scheme:dark;--ink:#14241f;--edge:#3e5547;--paper:#f4ecd5;--muted:#c8d1bd;--yellow:#f7cf6a;--dark:#151e1a;--rust:#8c3f31;--gut:clamp(14px,4.6vw,70px);--mono:ui-monospace,Consolas,monospace;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.42 var(--sans)}html{scroll-behavior:smooth}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}button:disabled{opacity:.48;cursor:default}a{color:inherit;text-underline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:7px var(--gut);border-bottom:1px solid var(--edge)}header a{font-size:13px}.brand{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:17px;font-weight:700}.brand::before{content:"";width:16px;height:12px;border:1px solid var(--yellow);background:linear-gradient(transparent 44%,var(--yellow) 45% 55%,transparent 56%)}
+.station{padding:0 var(--gut) clamp(20px,4vw,55px);background-color:#1d3229;background-image:repeating-linear-gradient(90deg,transparent 0 79px,#9dae9015 80px),repeating-linear-gradient(0deg,transparent 0 46px,#9dae9020 47px)}.mast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(165px,.43fr);align-items:end;gap:7px 20px;padding:clamp(23px,4.4vw,62px) 0 clamp(12px,2vw,25px)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(3.05rem,7.6vw,8.9rem);font-weight:800;letter-spacing:-.09em;line-height:.87;margin:0}h1 em{font-style:normal;color:var(--yellow)}.mast p{max-width:39ch;margin:0;color:var(--muted);font-size:clamp(13px,1.4vw,18px)}
+.board{background:#101914;border:1px solid #788476;box-shadow:0 0 0 4px #202b22,0 7px 18px #0d1b13a0;padding:clamp(12px,2.8vw,36px);min-width:0}.sign{display:grid;grid-template-columns:minmax(56px,.27fr) minmax(0,1fr) minmax(53px,.26fr);gap:6px 12px;align-items:start}.header-label,.sign-label{font:11px/1.3 var(--mono);letter-spacing:.05em;color:#c7ccae;text-transform:uppercase}.field{display:flex;gap:3px;margin-top:4px}.tile{position:relative;display:grid;place-items:center;min-width:0;width:1.05em;height:1.29em;border-radius:2px;border:1px solid #66736566;background:linear-gradient(#364138 49%,#252f27 50%);color:#fcf2d9;font:600 clamp(18px,4.1vw,65px)/1 var(--mono);box-shadow:0 2px 3px #050b07;transform-origin:center}.tile::after{content:"";position:absolute;inset:49% 0 auto;height:1px;background:#0c170eb0}.status-field .tile,.platform .tile{color:var(--yellow)}.status-field .tile{font-size:clamp(17px,2.7vw,42px)}.status-line{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:13px;padding-top:11px;border-top:1px solid #76857472}.status-meta{display:flex;align-items:center;gap:12px;color:#d5d8bd;font:12px var(--mono);flex-wrap:wrap}.status-meta strong{color:#fbdf8a;font-weight:500}.tile.flip{animation:clap .27s ease both;animation-delay:var(--delay,0ms)}@keyframes clap{0%{transform:rotateX(-42deg);filter:brightness(.75)}62%{transform:rotateX(8deg);filter:brightness(1.22)}100%{transform:none;filter:none}}
+.desk{margin-top:17px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(205px,.55fr);gap:13px 25px;align-items:start}.desk h2{font-size:17px;margin:0 0 6px}.controls,.lab-tools{display:flex;flex-wrap:wrap;gap:5px}.controls button,.lab-tools button,.log-tools button{min-height:44px;padding:6px 11px;border:1px solid #8c9b856e;background:#24382d;font-size:14px}.controls button:hover:enabled,.lab-tools button:hover:enabled{background:#3c5445}.controls button.feature{background:var(--yellow);color:#28261b;border-color:var(--yellow);font-weight:750}.controls button.feature:hover:enabled{background:#ffe495}.response{color:#d6deca;font-size:13px;margin:7px 0 0;min-height:2.8em}.lab-tools{border-left:1px solid #7b8e7a80;padding-left:13px}.lab-tools button{background:transparent}
+.log{padding:clamp(27px,6vw,83px) var(--gut);background:#f5ebd2;color:#293229;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:16px clamp(20px,6vw,93px)}.log h2{font-size:clamp(2.65rem,7.1vw,7rem);letter-spacing:-.083em;line-height:.87;margin:0 0 11px}.log p{color:#495544;max-width:42ch;font-size:14px}.log-tools button{background:#21382a;color:#f9f0d8;border-color:#21382a}.log button:focus-visible,.log summary:focus-visible{outline-color:#874131}.log ol{list-style:none;margin:0;padding:0}.log li{border-top:1px solid #9f9d87;padding:9px 0;display:grid;grid-template-columns:33px minmax(0,1fr);column-gap:7px}.log li:last-child{border-bottom:1px solid #9f9d87}.idx{font:11px var(--mono);margin-top:4px}.log h3{font-size:15px;margin:0 0 3px}.log li p{margin:0}.log .blocked h3{color:#8c3f31}.log details{font-size:14px;margin-top:13px}.log details p{margin-top:6px}
+footer{padding:13px var(--gut);display:flex;justify-content:space-between;gap:7px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.sr{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:710px){.station{background-size:auto}.mast,.desk,.log{grid-template-columns:1fr}.mast{gap:10px}.mast p{max-width:44ch}.board{padding:9px}.sign{grid-template-columns:51px minmax(0,1fr) 37px;gap:5px}.field{gap:2px}.tile{font-size:clamp(15px,4.25vw,29px);width:1.02em}.status-field .tile{font-size:clamp(15px,4.05vw,24px)}.status-line{gap:6px;margin-top:9px;padding-top:9px}.sign-label,.header-label{font-size:9px}.status-meta{font-size:10px}.lab-tools{border-left:0;padding-left:0}.controls button,.lab-tools button{padding-inline:8px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile.flip{animation:none}}
+</style></head><body id="top">
+<header><a class="brand" href="#top">Platform Change</a><a href="#events">Event tape ↓</a></header>
+<main>
+<section class="station" aria-labelledby="title">
+  <div class="mast"><h1 id="title">Hold that <em>train.</em></h1><p>Change the platform while passengers are boarding. The sign has to tell them where to go and when to stop.</p></div>
+  <div class="board">
+    <div class="sign" aria-hidden="true">
+      <div><span class="sign-label">Time</span><div class="field" id="time"></div></div>
+      <div><span class="sign-label">Destination</span><div class="field" id="dest"></div></div>
+      <div><span class="sign-label">Track</span><div class="field platform" id="track"></div></div>
+    </div>
+    <div class="status-line" aria-hidden="true">
+      <div><span class="header-label">Status</span><div class="field status-field" id="status"></div></div>
+      <div class="status-meta" id="sign-meta"></div>
+    </div>
+    <p class="sr" role="status" id="board-reader"></p>
+  </div>
+  <div class="desk">
+    <div><h2>Station controls</h2><div class="controls" role="group" aria-label="Send an event to the sign">
+      <button type="button" class="feature" data-act="move" id="move">Move to track 04</button>
+      <button type="button" data-act="board">Open boarding</button>
+      <button type="button" data-act="hold" id="hold">Hold for 6 min</button>
+      <button type="button" data-act="depart">Depart</button>
+    </div><p class="response" id="feedback" role="status">Train 217 is boarding on track 02.</p></div>
+    <div class="lab-tools" role="group" aria-label="Test options"><button type="button" id="test">Run track-change test</button><button type="button" id="reset">Reset sign</button></div>
+  </div>
+</section>
+<section class="log" id="events" aria-labelledby="log-title">
+  <div><h2 id="log-title">Event tape</h2><p>Replay the sign’s changes in order, including commands that were blocked.</p><div class="log-tools"><button type="button" id="replay" disabled>Replay events</button><button type="button" id="export" disabled>Download trace</button></div></div>
+  <div><ol id="entries" aria-label="Recorded events"></ol><details><summary>What does the test check?</summary><p>Moving tracks closes boarding. A hold blocks boarding and departure until it’s cleared. The trace records each command, the sign state before and after, and the reason when a command is blocked. This is a standalone prototype of an animation state machine.</p></details></div>
+</section>
+</main>
+<footer><span>Independent concept for Rive · Fictional station</span><a href="https://rive.app/docs/editor/state-machine">Rive’s state machine guide ↗</a></footer>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const initial={track:"02",phase:"boarding",hold:false};
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+const captions={move:"Track changed",board:"Boarding opened",hold:"Hold applied",release:"Hold cleared",depart:"Train departed"};
+let state={...initial},entries=[],displayed=null,sequence=null;
+function display(current){
+  if(current.phase==="departed")return "DEPARTED";
+  if(current.hold)return "HOLD";
+  return current.phase==="boarding"?"BOARDING":"WAIT";
+}
+function transition(current,action){
+  const unchanged=reason=>({next:{...current},reason});
+  if(current.phase==="departed")return unchanged("Train 217 has already departed.");
+  if(action==="move"){
+    const next={...current,track:current.track==="02"?"04":"02",phase:"waiting"};
+    return {next,reason:current.phase==="boarding"?"Boarding closed for the track change.":"The new track is shown."};
+  }
+  if(action==="hold")return current.hold?unchanged("A hold is already active."):{next:{...current,hold:true,phase:"waiting"},reason:"Boarding is closed until the hold clears."};
+  if(action==="release")return current.hold?{next:{...current,hold:false},reason:"The hold is clear. Boarding can reopen."}:unchanged("There is no active hold.");
+  if(action==="board"){
+    if(current.hold)return unchanged("A train on hold can’t open boarding.");
+    if(current.phase==="boarding")return unchanged("Boarding is already open.");
+    return {next:{...current,phase:"boarding"},reason:"Passengers can board on track "+current.track+"."};
+  }
+  if(action==="depart"){
+    if(current.hold)return unchanged("A train on hold can’t depart.");
+    if(current.phase!=="boarding")return unchanged("Open boarding before marking the train departed.");
+    return {next:{...current,phase:"departed"},reason:"Train 217 has left the station."};
+  }
+  return unchanged("Unknown command.");
+}
+function changed(a,b){return a.track!==b.track||a.phase!==b.phase||a.hold!==b.hold;}
+function tiles(id,text){
+  const parent=get(id);
+  const letters=Array.from(text);
+  if(parent.children.length!==letters.length){
+    parent.replaceChildren(...letters.map(()=>{const span=document.createElement("span");span.className="tile";return span;}));
+  }
+  letters.forEach((c,i)=>{
+    const span=parent.children[i];
+    if(span.textContent===c)return;
+    span.textContent=c;
+    span.classList.remove("flip");
+    if(!reduceMotion.matches){
+      span.style.setProperty("--delay",Math.min(100,i*15)+"ms");
+      void span.offsetWidth;
+      span.classList.add("flip");
+    }
+  });
+}
+function render(next,feedback){
+  displayed=next;
+  const status=display(next),scheduled=next.hold?"18:30":"18:24";
+  tiles("time",scheduled);tiles("track",next.track);tiles("dest","NORTHPORT");tiles("status",status);
+  const meta=get("sign-meta");
+  const id=document.createElement("span"),label=document.createElement("strong");
+  id.textContent="Train 217";label.textContent=next.hold?"+6 min":next.phase==="waiting"?"Await boarding":"";
+  meta.replaceChildren(id,label);
+  get("board-reader").textContent="Northport, "+scheduled+", track "+next.track+", "+status.toLowerCase()+".";
+  get("move").textContent="Move to track "+(next.track==="02"?"04":"02");
+  get("hold").textContent=next.hold?"Clear hold":"Hold for 6 min";
+  if(feedback)get("feedback").textContent=feedback;
+  const locked=sequence!==null;
+  document.querySelectorAll("[data-act], #test").forEach(b=>b.disabled=locked);
+  get("replay").disabled=!entries.length||locked;
+  get("export").disabled=!entries.length||locked;
+}
+function log(){
+  const e=get("entries");
+  if(!entries.length){
+    const li=document.createElement("li"),p=document.createElement("p");
+    p.textContent="Send a station command or run the track-change test.";li.append(p);e.replaceChildren(li);return;
+  }
+  e.replaceChildren(...entries.map((row,i)=>{
+    const li=document.createElement("li"),idx=document.createElement("span"),body=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");
+    idx.className="idx";idx.textContent=String(i+1).padStart(2,"0");h.textContent=row.accepted?captions[row.action]:"Blocked · "+row.action;
+    p.textContent="Track "+row.after.track+" · "+display(row.after)+" · "+row.reason;
+    if(!row.accepted)li.className="blocked";
+    body.append(h,p);li.append(idx,body);return li;
+  }));
+}
+function apply(action){
+  const before={...state},{next,reason}=transition(state,action);
+  const row={action,accepted:changed(before,next),before,after:next,reason};
+  state=next;entries.push(row);log();
+  render(state,(row.accepted?"":"Blocked. ")+reason);
+}
+for(const b of document.querySelectorAll("[data-act]"))b.onclick=()=>apply(b.dataset.act==="hold"&&state.hold?"release":b.dataset.act);
+function run(queue,record){
+  const token={};sequence=token;
+  const origin=record?{...initial}:{...entries[0].before};
+  if(record){state=origin;entries=[];log();}
+  render(origin,record?"Running the track-change test.":"Replaying the event tape.");
+  const delay=reduceMotion.matches?300:650;
+  queue.forEach((item,i)=>setTimeout(()=>{
+    if(sequence!==token)return;
+    if(record)apply(item);else render(item.after,(item.accepted?"":"Blocked. ")+item.reason);
+    if(i===queue.length-1){sequence=null;render(state,record?"Test complete. Review the event tape.":"Replay complete.");}
+  },(i+1)*delay));
+}
+get("test").onclick=()=>run(["move","hold","board","release","board"],true);
+get("replay").onclick=()=>run([...entries],false);
+get("reset").onclick=()=>{sequence=null;state={...initial};entries=[];log();render(state,"Train 217 is boarding on track 02.");};
+get("export").onclick=()=>{
+  const trace={project:"Platform Change",train:"217",destination:"Northport",events:entries};
+  const file=URL.createObjectURL(new Blob([JSON.stringify(trace,null,2)+"\n"],{type:"application/json"}));
+  const a=document.createElement("a");a.href=file;a.download="platform-change-trace.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(file),1000);
+};
+render(state);log();
+</script></body></html>
