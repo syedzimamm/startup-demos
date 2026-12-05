@@ -94,10 +94,13 @@ function texture(canvas,f){
 function tag(f){return (f.wash?"Machine wash":"Specialty care")+" · "+(f.stock?"In stock":"Out of stock");}
 function placeInspector(){
   const index=document.querySelector(".index"),grid=get("grid");
-  if(!narrow.matches||!selected){index.append(inspector);return;}
+  if(!narrow.matches||!selected){if(inspector.parentElement!==index)index.append(inspector);return;}
   const boxes=[...grid.querySelectorAll(".swatch")];
   const i=boxes.findIndex(b=>b.dataset.id===selected);
-  if(i>=0)boxes[Math.min(boxes.length-1,i+(i%2===0?1:0))].after(inspector);
+  if(i>=0){
+    const anchor=boxes[Math.min(boxes.length-1,i+(i%2===0?1:0))];
+    if(anchor.nextElementSibling!==inspector)anchor.after(inspector);
+  }
 }
 narrow.addEventListener("change",placeInspector);
 function details(){
