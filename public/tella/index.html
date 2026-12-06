@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee6f7">
+<link rel="icon" href="data:,">
+<title>Frame Check · Independent Tella concept</title>
+<style>
+:root{color-scheme:light;--ink:#22152d;--muted:#5b4965;--paper:#eee6f7;--line:#aa91ba;--berry:#592569;--lime:#dbf89b;--pink:#f8bfd9;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0}body{color:var(--ink);background:var(--paper);font:16px/1.45 Arial,sans-serif}button{font:inherit;color:inherit;min-height:44px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #94318e;outline-offset:3px}a{color:inherit;text-underline-offset:4px}h1,h2,p{margin:0}main,footer,header{width:min(1350px,100%);margin:auto;padding-inline:clamp(14px,4vw,62px)}
+header{height:55px;display:flex;align-items:center;justify-content:space-between;gap:9px;font:11px var(--mono);text-transform:uppercase}header b{letter-spacing:.14em}.desk{display:grid;grid-template-columns:minmax(180px,.83fr) minmax(0,2.25fr);border-top:1px solid var(--line);min-height:615px}.intro{padding:30px 22px 22px 0;display:flex;flex-direction:column;align-items:start}.intro h1{font:normal clamp(4rem,7vw,7.65rem)/.77 "Book Antiqua",Palatino,Georgia,serif;letter-spacing:-.092em}.intro h1 em{color:#6b3473;font-weight:400}.intro>p{margin-top:19px;max-width:29ch;color:var(--muted)}.progress{margin-top:auto;padding-top:28px;width:100%}.progress>p{font:12px var(--mono);margin-bottom:10px}.meta{border:1px solid var(--line);width:100%;padding:12px;background:#f7effb}.meta strong{display:block;font-size:1.05rem}.meta small{display:block;color:var(--muted);padding-top:4px}
+.projector{padding:22px clamp(10px,3vw,50px) 19px;background:#2a1736;color:#f8effb;overflow:hidden}.projector button:focus-visible{outline-color:#fff}.filmheads,.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2.9vw,36px);max-width:680px;margin:auto}.filmheads{font:11px/1.3 var(--mono);padding-bottom:8px;color:#f1dcee}.filmheads span:last-child{text-align:right}.frame{position:relative;width:min(100%,285px);margin-inline:auto;aspect-ratio:9/16;isolation:isolate;background:#d1b3eb;color:var(--ink);border:2px solid #e2c5ec;overflow:hidden;container-type:inline-size}.screen{position:absolute;inset:0;background:#d1b3eb;overflow:hidden;pointer-events:none}.screen::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4e337429 1px,transparent 1px),linear-gradient(#4e337429 1px,transparent 1px);background-size:14cqw 14cqw}.window{position:absolute;left:7%;top:15%;width:86%;height:63%;padding:9% 6%;background:#fff7e8;border:1px solid #543b6e;box-shadow:5px 6px 0 #733b9055}.window::before{position:absolute;inset:0 0 auto;background:#533b6a;color:#fff4fc;content:"MORNING STUDIO  /  WORKSPACE";font:3cqw var(--mono);padding:3.6% 4%;white-space:nowrap}.window>span{display:block;margin-top:13%;font:700 8.4cqw/.98 Georgia,serif;letter-spacing:-.05em}.window small{display:inline-block;margin-top:8%;font:bold 3.4cqw var(--mono);background:#dcefa9;padding:4%;border:1px solid #626444}.dataset{margin-top:9%;display:grid;gap:4px}.dataset i{height:4.8cqw;background:#d9c8ef}.dataset i:nth-child(2){width:70%}.dataset i:nth-child(3){width:55%}.protected,.mask{position:absolute;pointer-events:none}.protected{left:12%;top:var(--protected-y);width:76%;height:var(--protected-h);display:grid;place-items:center;border:1px dashed #613381;background:#a984d337;font:bold 4cqw var(--mono)}.mask{background:#3a214aeb;color:#f8eafb;display:grid;place-items:center;font:3.7cqw var(--mono);z-index:2}.bottom{inset:auto 0 0;height:var(--bottom);text-align:center}.right{inset:var(--rail-top) 0 var(--bottom) auto;width:14%;font-size:4.6cqw;line-height:2}.caption{position:absolute;z-index:3;left:var(--x);top:var(--y);width:68%;height:14%;transform:translate(-50%,-50%);background:#dbf89b;border:1px solid #29381d;box-shadow:3px 3px 0 #21152d8c;font:bold clamp(9px,4.4cqw,15px)/1.16 Arial,sans-serif;padding:2% 3%;text-align:left;touch-action:none;cursor:grab;min-height:0}.caption:after{content:"";position:absolute;inset:-5px 0}
+.caption:active{cursor:grabbing}.caption[data-bad=true]{background:var(--pink);border-color:#8b254c}.caption small{display:block;font:3.5cqw var(--mono);margin-bottom:3%;letter-spacing:.05em;text-transform:uppercase}
+.frame-status{font:11px/1.4 var(--mono);padding:7px 0 5px;min-height:44px;color:#f6def1}.frame-status[data-clear=true]{color:var(--lime)}.transport{display:flex;flex-wrap:wrap;gap:7px;max-width:680px;margin:6px auto 0}.transport button{background:transparent;color:#fff;border:1px solid #b68bc0;padding:5px 9px;font:11px var(--mono)}.transport button[aria-current=true]{background:var(--lime);color:#20152d;border-color:var(--lime)}.transport .fit{margin-left:auto;background:#6e447a;font-weight:bold}
+.handoff{padding:18px 0 24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.handoff p{font-size:.88rem;color:var(--muted)}.handoff h2{font:normal clamp(1.4rem,2.5vw,2.2rem) Georgia,serif;margin-bottom:3px}.handoff button{padding:6px 13px;background:var(--berry);color:white;border:1px solid var(--berry)}.handoff button:disabled{background:#ded0e7;color:#624c6c;border-color:#ac94b7;cursor:default}footer{display:flex;justify-content:space-between;gap:12px;padding-block:20px;font-size:.8rem;color:var(--muted)}
+@media(max-width:835px){.desk{grid-template-columns:minmax(130px,.65fr) minmax(0,1.8fr);min-height:0}.intro h1{font-size:clamp(3.4rem,7vw,5.6rem)}.projector{padding-inline:12px}}
+@media(max-width:610px){.desk{display:block}.intro{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;padding:18px 0 13px;align-items:end}.intro h1{font-size:clamp(3.4rem,12vw,5rem)}.intro>p{font-size:.84rem;margin:0}.progress{grid-column:1/-1;padding:0}.progress>p{margin:0;line-height:1.4}.meta{display:none}.projector{padding:12px 9px}.filmheads,.frames{gap:8px}.filmheads{font-size:10px}.frame-status{font-size:10px}.transport .fit{margin-left:0}.caption{font-size:max(9px,4.4cqw);padding:2% 3%}.handoff{grid-template-columns:1fr}.handoff button{justify-self:start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><b>Frame Check</b><span>Independent Tella concept</span></header>
+<main>
+<section class="desk" aria-label="Caption layout rehearsal">
+  <div class="intro"><h1>Frame<br><em>Check.</em></h1><p>Drag a caption in either preview. Both frames move together, so you can catch what each one covers.</p>
+    <div class="progress"><p>Arrow keys move a focused caption. <span id="summary" role="status"></span></p><div class="meta"><strong>One cut, two previews</strong><small>The shaded rails are sample player overlays. Dashed bands mark details the caption should leave visible.</small></div></div>
+  </div>
+  <div class="projector">
+    <div class="filmheads"><span>01 / Social preview</span><span>02 / Embedded player</span></div>
+    <div class="frames" id="frames"></div>
+    <nav class="transport" aria-label="Caption cues"><button type="button" data-cue="0" aria-current="true">00:02 Open</button><button type="button" data-cue="1" aria-current="false">00:06 Set</button><button type="button" data-cue="2" aria-current="false">00:10 Schedule</button><button type="button" class="fit" id="fit">Find clear spot</button></nav>
+  </div>
+</section>
+<section class="handoff"><div><h2>Reframing notes</h2><p id="handoff-text">Clear all three captions in both previews to download the placement notes.</p></div><button type="button" id="save" disabled>Download placement JSON</button></section>
+</main>
+<footer><span>Fictional recording and illustrative overlay areas.</span><a href="https://www.tella.com/">Tella product ↗</a></footer>
+<script>
+const cues=[
+ {time:2,title:'Weekly edition',detail:'01 / OPEN DRAFT',text:'Open the draft for Monday.',protect:[.12,.41,.76,.11],x:.55,y:.83},
+ {time:6,title:'Delivery time',detail:'02 / SET FOR 08:30',text:'Set delivery for 8:30.',protect:[.12,.48,.76,.11],x:.53,y:.53},
+ {time:10,title:'Review & send',detail:'03 / CHECK PREVIEW',text:'Schedule the edition.',protect:[.12,.57,.76,.11],x:.53,y:.72}
+];
+const views=[
+ {name:'Social preview',bottom:.20,rail:.47},
+ {name:'Embedded player',bottom:.10,rail:.64}
+];
+let current=0,gesture=null;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const get=id=>document.getElementById(id);
+function intersects(a,b){
+ return a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+}
+function boxes(view,cue){
+ const mask=[['bottom overlay',[0,1-view.bottom,1,view.bottom]],['side rail',[.86,view.rail,.14,1-view.bottom-view.rail]],['protected screen detail',cue.protect]];
+ const caption=[cue.x-.34,cue.y-.07,.68,.14];
+ return mask.filter(([,box])=>intersects(caption,box)).map(([name])=>name);
+}
+const frames=views.map((view,i)=>{
+ const wrap=document.createElement('div');
+ wrap.innerHTML='<div class="frame"><div class="screen" aria-hidden="true"><div class="window"><span></span><small></small><div class="dataset"><i></i><i></i><i></i></div></div></div><div class="protected" aria-hidden="true">Keep visible</div><div class="mask bottom" aria-hidden="true"></div><div class="mask right" aria-hidden="true">●<br>○</div><button type="button" class="caption"><small>Move caption</small><span></span></button></div><p class="frame-status"></p>';
+ get('frames').append(wrap);
+ const frame=wrap.querySelector('.frame'), button=wrap.querySelector('.caption');
+ frame.style.setProperty('--bottom',view.bottom*100+'%');
+ frame.style.setProperty('--rail-top',view.rail*100+'%');
+ wrap.querySelector('.bottom').textContent=i===0?'Player title and controls':'Playback controls';
+ button.addEventListener('pointerdown',e=>{
+  if(e.button!==0||gesture)return;
+  const cue=cues[current];
+  gesture={id:e.pointerId,clientX:e.clientX,clientY:e.clientY,x:cue.x,y:cue.y};
+  button.setPointerCapture(e.pointerId);
+ });
+ button.addEventListener('pointermove',e=>{
+  if(gesture?.id!==e.pointerId)return;
+  const rect=frame.getBoundingClientRect();
+  move(gesture.x+(e.clientX-gesture.clientX)/rect.width,gesture.y+(e.clientY-gesture.clientY)/rect.height);
+ });
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,()=>{gesture=null;});
+ button.addEventListener('keydown',e=>{
+  const deltas={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(!deltas[e.key])return;
+  e.preventDefault();const [x,y]=deltas[e.key],step=e.shiftKey?.08:.025,c=cues[current];
+  move(c.x+x*step,c.y+y*step);
+ });
+ return {frame,button,wrap,view};
+});
+function move(x,y){
+ const cue=cues[current];cue.x=Math.round(clamp(x,.35,.65)*1000)/1000;cue.y=Math.round(clamp(y,.09,.91)*1000)/1000;
+ render();
+}
+function render(){
+ const cue=cues[current];let count=0;
+ for(const {frame,button,wrap,view} of frames){
+  const hits=boxes(view,cue);if(hits.length)count++;
+  frame.style.setProperty('--x',cue.x*100+'%');frame.style.setProperty('--y',cue.y*100+'%');
+  frame.style.setProperty('--protected-y',cue.protect[1]*100+'%');frame.style.setProperty('--protected-h',cue.protect[3]*100+'%');
+  wrap.querySelector('.window span').textContent=cue.title;wrap.querySelector('.window small').textContent=cue.detail;
+  button.querySelector('span').textContent=cue.text;
+  button.setAttribute('aria-label',view.name+' caption. '+cue.text+' Use arrow keys to move.');
+  button.dataset.bad=Boolean(hits.length);
+  const status=wrap.querySelector('.frame-status');
+  status.dataset.clear=!hits.length;status.textContent=hits.length?'Overlap · '+hits.join(' + '):'Clear · caption visible';
+ }
+ const summary=count?count+' of 2 previews need adjustment.':'Both previews are clear.';
+ if(get('summary').textContent!==summary)get('summary').textContent=summary;
+ const clear=cues.filter(c=>views.every(v=>boxes(v,c).length===0)).length;
+ get('save').disabled=clear!==cues.length;
+ get('handoff-text').textContent=clear+' of '+cues.length+' captions clear in both previews.';
+ for(const b of document.querySelectorAll('[data-cue]'))b.setAttribute('aria-current',String(+b.dataset.cue===current));
+}
+for(const b of document.querySelectorAll('[data-cue]'))b.onclick=()=>{current=+b.dataset.cue;render();};
+get('fit').onclick=()=>{
+ const cue=cues[current];
+ const candidates=[.70,.75,.63,.34,.27,.20,.13].map(y=>({...cue,x:.50,y}));
+ const result=candidates.find(c=>views.every(v=>!boxes(v,c).length));
+ if(result)move(result.x,result.y);
+};
+get('save').onclick=()=>{
+ const result={recording:'Morning Studio · fictional',format:'9:16',positions:'normalized caption center',cues:cues.map(c=>({seconds:c.time,caption:c.text,x:c.x,y:c.y,review:views.map(v=>({preview:v.name,overlaps:boxes(v,c)}))}))};
+ const blob=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}));
+ const link=document.createElement('a');link.href=blob;link.download='frame-check-placements.json';link.click();setTimeout(()=>URL.revokeObjectURL(blob),1200);
+};
+render();
+</script>
+</body></html>
